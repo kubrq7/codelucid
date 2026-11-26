@@ -1,6 +1,7 @@
 from app.content.content_data import ABOUT_ME_PARAGRAPHS, COMMUNITY_CHANNELS
 from flask import Blueprint, render_template, jsonify
 from app.questions import QUIZ_DATA
+from flask import Response
 
 main_bp = Blueprint("main", __name__)
 
