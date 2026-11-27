@@ -1,4 +1,4 @@
-# 🚀 CodeLucid — Learn Python Like a Software Engineer
+# 🚀 CodeLucid — Learn Python By Building.
 
 **CodeLucid**, It is an interactive e-learning platform designed for individuals looking to learn Python. Instead of wasting time watching videos, it enables you to learn by writing code directly and putting concepts into practice.
 
