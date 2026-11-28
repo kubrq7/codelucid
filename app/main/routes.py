@@ -368,3 +368,12 @@ def privacy():
 @main_bp.route("/terms")
 def terms():
     return render_template("terms.html")
+
+
+
+# GOOGLE İÇİN
+from flask import send_from_directory
+
+@main_bp.route("google.html")  # Tırnak içine kendi dosya adını yaz
+def google_verify_file():
+    return send_from_directory("static", "google123456789.html")
