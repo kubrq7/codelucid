@@ -314,3 +314,78 @@ textarea.code-editor:focus { outline: none; }
     font-size:15px !important;
 }
 
+
+/* ===========================
+   LANGUAGE SWITCH (TR / EN)
+=========================== */
+
+.lang-switch{
+    position:fixed;
+    top:14px;
+    right:16px;
+    z-index:10000;
+
+    display:inline-flex;
+    align-items:center;
+    gap:2px;
+    padding:3px;
+
+    background:rgba(13, 15, 20, 0.88);
+    border:1px solid rgba(124, 144, 96, 0.35);
+    border-radius:999px;
+
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    box-shadow:0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.lang-btn{
+    display:inline-block;
+    min-width:38px;
+    padding:6px 12px;
+    text-align:center;
+
+    font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    line-height:1;
+
+    color:#8A96A8;
+    text-decoration:none;
+    border-radius:999px;
+
+    transition:background .2s ease, color .2s ease;
+}
+
+.lang-btn:hover{
+    color:#ffffff;
+    background:rgba(124, 144, 96, 0.18);
+}
+
+.lang-btn:focus-visible{
+    outline:2px solid #7C9060;
+    outline-offset:2px;
+}
+
+.lang-btn.active,
+.lang-btn.active:hover{
+    background:#7C9060;
+    color:#0D0F14;
+    cursor:default;
+}
+
+@media (max-width:768px){
+
+    .lang-switch{
+        top:12px;
+        right:12px;
+    }
+
+    .lang-btn{
+        min-width:34px;
+        padding:6px 10px;
+        font-size:11px;
+    }
+   
+}

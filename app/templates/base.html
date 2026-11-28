@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
+    <meta name="google-site-verification" content="RvnvCeZtiN6SvJlniVwQAqLhb1pjKAGexbc3JRUYLSI" />
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7091123904156687"
      crossorigin="anonymous"></script>
 
-    <meta name="<meta name="google-adsense-account" content="ca-pub-7091123904156687">
+    <meta name="google-adsense-account" content="ca-pub-7091123904156687">
 
-
-    <title>CodeLucid | Enterprise Workspace</title>
+    <title>{{ t('site_title') }}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
@@ -19,7 +19,56 @@
 
 <body>
 
+    <!-- TR / EN dil seçici (sağ üst) -->
+    <div class="lang-switch" role="group" aria-label="{{ t('lang_switch_label') }}">
+        <a href="{{ url_for('main.set_language', lang_code='tr', next=request.path) }}"
+           class="lang-btn{% if lang == 'tr' %} active{% endif %}"
+           data-lang="tr"
+           data-set-url="{{ url_for('main.set_language', lang_code='tr') }}"
+           hreflang="tr" lang="tr"
+           title="{{ t('lang_tr_title') }}"
+           {% if lang == 'tr' %}aria-current="true"{% endif %}>TR</a>
+        <a href="{{ url_for('main.set_language', lang_code='en', next=request.path) }}"
+           class="lang-btn{% if lang == 'en' %} active{% endif %}"
+           data-lang="en"
+           data-set-url="{{ url_for('main.set_language', lang_code='en') }}"
+           hreflang="en" lang="en"
+           title="{{ t('lang_en_title') }}"
+           {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+    </div>
+
     {% block content %}{% endblock %}
+
+    <!-- Dil verileri (JavaScript metinleri) ve dil değiştirme -->
+    <script>
+        window.CODELUCID_LANG = {{ lang|tojson }};
+        window.I18N = {{ js_i18n|tojson }};
+
+        (function () {
+            var buttons = document.querySelectorAll('.lang-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener('click', function (event) {
+                    // fetch yoksa normal link çalışır (sunucu aynı sayfaya geri yönlendirir)
+                    if (!window.fetch) { return; }
+                    event.preventDefault();
+
+                    var target = this.getAttribute('data-lang');
+                    if (target === window.CODELUCID_LANG) { return; }
+
+                    var fallbackUrl = this.href;
+                    fetch(this.getAttribute('data-set-url'), {
+                        credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'fetch' }
+                    }).then(function () {
+                        // Aynı sayfayı yenile: adresteki #bölüm ve sayfa konumu korunur
+                        window.location.reload();
+                    }).catch(function () {
+                        window.location.href = fallbackUrl;
+                    });
+                });
+            }
+        })();
+    </script>
 
     <!-- Monaco Editor Loader -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>

@@ -144,33 +144,33 @@
 <div class="app-shell">
     <aside class="sidebar" style="display: flex; flex-direction: column;">
         <div class="brand">CODELUCID</div>
-        <button class="nav-btn active" onclick="show('home', this)">Home </button>
-        <button class="nav-btn" onclick="show('whatis', this)">What is Python?</button>
-        <button class="nav-btn" onclick="show('lessons', this)">Lessons</button>
-        <button class="nav-btn" onclick="show('quizzes', this)">Quiz Lab</button>
-        <button class="nav-btn" onclick="show('learn', this)">Learn with Code</button>
-        <button class="nav-btn" onclick="show('about', this)">About Me & Contact</button>
+        <button class="nav-btn active" onclick="show('home', this)">{{ L("Home ", "Ana Sayfa ") }}</button>
+        <button class="nav-btn" onclick="show('whatis', this)">{{ L("What is Python?", "Python Nedir?") }}</button>
+        <button class="nav-btn" onclick="show('lessons', this)">{{ L("Lessons", "Dersler") }}</button>
+        <button class="nav-btn" onclick="show('quizzes', this)">{{ L("Quiz Lab", "Quiz Laboratuvarı") }}</button>
+        <button class="nav-btn" onclick="show('learn', this)">{{ L("Learn with Code", "Kod Yazarak Öğren") }}</button>
+        <button class="nav-btn" onclick="show('about', this)">{{ L("About Me & Contact", "Hakkımda ve İletişim") }}</button>
     </aside>
     <main class="main-content">
         
 <div id="home" class="section-container active">
     <div style="text-align: center; padding: 120px 20px;">
         <h1 style="font-size: 56px; color: #fff; margin-bottom: 20px;">
-            Learn Python.<br>
-            <span style="color: #7C9060;">By Building.</span>
+            {{ L("Learn Python.", "Python Öğren.") }}<br>
+            <span style="color: #7C9060;">{{ L("By Building.", "İnşa Ederek.") }}</span>
         </h1>
         <p style="font-size: 22px; color: #8A96A8; margin-bottom: 40px; font-weight: 300;">
-            Master the fundamentals. Build the future.
+            {{ L("Master the fundamentals. Build the future.", "Temellerde ustalaş. Geleceği inşa et.") }}
         </p>
         <button onclick="show('lessons', document.querySelector('[onclick*=\'lessons\']'))" 
                 style="padding: 18px 50px; background: #7C9060; border: none; color: white; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s;">
-            Start Learning
+            {{ L("Start Learning", "Öğrenmeye Başla") }}
         </button>
         <footer style="text-align: center; padding: 40px; color: #4A5568; font-size: 14px; border-top: 1px solid #1E232D; margin-top: 50px;">
-    <p>Created by <strong>Kübra Aktaş</strong> | July 2026</p>
+    <p>{{ L("Created by", "Hazırlayan") }} <strong>Kübra Aktaş</strong> | {{ L("July 2026", "Temmuz 2026") }}</p>
     <p style="margin-top: 10px;">
-        <a href="{{ url_for('main.privacy') }}" style="color: #7C9060; text-decoration: none; margin: 0 10px;">Privacy Policy</a> | 
-        <a href="{{ url_for('main.terms') }}" style="color: #7C9060; text-decoration: none; margin: 0 10px;">Terms of Service</a>
+        <a href="{{ url_for('main.privacy') }}" style="color: #7C9060; text-decoration: none; margin: 0 10px;">{{ L("Privacy Policy", "Gizlilik Politikası") }}</a> | 
+        <a href="{{ url_for('main.terms') }}" style="color: #7C9060; text-decoration: none; margin: 0 10px;">{{ L("Terms of Service", "Kullanım Koşulları") }}</a>
     </p>
 </footer>
     </div>
@@ -178,187 +178,187 @@
 
 
         <div id="whatis" class="section-container">
-            <h1 class="doc-title">1. WHAT IS PYTHON? WHY AND WHERE IS IT USED?</h1>
+            <h1 class="doc-title">{{ L("1. WHAT IS PYTHON? WHY AND WHERE IS IT USED?", "1. PYTHON NEDİR? NEDEN VE NEREDE KULLANILIR?") }}</h1>
             
             <div class="doc-card">
-                <div class="doc-text">Python is a high-level, interpreted programming language known for its readability and simplicity.</div>
+                <div class="doc-text">{{ L("Python is a high-level, interpreted programming language known for its readability and simplicity.", "Python, okunabilirliği ve sadeliğiyle bilinen, yüksek seviyeli ve yorumlanan bir programlama dilidir.") }}</div>
                 
-                <div class="doc-subtitle">WHY PYTHON?</div>
+                <div class="doc-subtitle">{{ L("WHY PYTHON?", "NEDEN PYTHON?") }}</div>
                 <div class="doc-text">
-                    • It has a clean syntax; it does not use complex rules or curly braces for code blocks.<br>
-                    • It has one of the largest communities in the world, making it very easy to find resources.
+                    {{ L("• It has a clean syntax; it does not use complex rules or curly braces for code blocks.", "• Temiz bir söz dizimine sahiptir; kod blokları için karmaşık kurallar veya süslü parantezler kullanmaz.") }}<br>
+                    {{ L("• It has one of the largest communities in the world, making it very easy to find resources.", "• Dünyanın en büyük topluluklarından birine sahiptir; bu sayede kaynak bulmak oldukça kolaydır.") }}
                 </div>
 
-                <div class="doc-subtitle">WHERE IS IT USED?</div>
+                <div class="doc-subtitle">{{ L("WHERE IS IT USED?", "NERELERDE KULLANILIR?") }}</div>
                 <div class="doc-text">
-                    • Artificial Intelligence & Data Science (Machine Learning, Deep Learning)<br>
-                    • Web Development (Backend management using frameworks like Django and Flask)<br>
-                    • Game Development (Basic and 2D games with libraries like Pygame)<br>
-                    • Cyber Security & Automation (Writing scripts to automate repetitive tasks)
-                </div>
-            </div>
-
-            <div class="doc-card">
-                <div class="doc-subtitle">2. ESSENTIAL SYMBOLS AND THEIR MEANINGS</div>
-                <div class="doc-text">
-                    <p><span class="doc-highlight">[ Curly Braces { } ]</span><br>In other languages (C++, Java, C#): Used to define the boundaries of code blocks.<br>In Python: NEVER used for code blocks (Python uses indentation instead). It is only used for Dictionaries, Sets, or string formatting (f-strings). Example: <span style="color:#8FBF8F;">my_dict = {"name": "Kubra", "age": 19}</span></p>
-                    
-                    <p><span class="doc-highlight">[ Colon : ]</span><br>It signals the start of a code block (a condition, a loop, or a function). The lines following a colon must always be INDENTED (shifted to the right). Example: <span style="color:#8FBF8F;">if x > 5:</span></p>
-                    
-                    <p><span class="doc-highlight">[ Hash / Pound Sign # ]</span><br>Used to write comments. Python ignores lines starting with this symbol.</p>
-                    
-                    <p><span class="doc-highlight">[ Equals Signs (= vs ==) ]</span><br>Single Equals (=): Used for assignment (putting a value inside a variable).<br>Double Equals (==): Used for comparison (checks if two values are equal).</p>
-                    
-                    <p><span class="doc-highlight">[ Parentheses ( ) ]</span><br>Used to call/execute functions (like print(), input()) or for math priority.</p>
-                    
-                    <p><span class="doc-highlight">[ Square Brackets [ ] ]</span><br>Used to create Lists to store multiple items in a specific order. Example: <span style="color:#8FBF8F;">languages = ["Python", "HTML", "CSS"]</span></p>
+                    {{ L("• Artificial Intelligence & Data Science (Machine Learning, Deep Learning)", "• Yapay Zekâ ve Veri Bilimi (Makine Öğrenmesi, Derin Öğrenme)") }}<br>
+                    {{ L("• Web Development (Backend management using frameworks like Django and Flask)", "• Web Geliştirme (Django ve Flask gibi frameworklerle backend yönetimi)") }}<br>
+                    {{ L("• Game Development (Basic and 2D games with libraries like Pygame)", "• Oyun Geliştirme (Pygame gibi kütüphanelerle temel ve 2D oyunlar)") }}<br>
+                    {{ L("• Cyber Security & Automation (Writing scripts to automate repetitive tasks)", "• Siber Güvenlik ve Otomasyon (Tekrarlayan görevleri otomatikleştiren betikler yazma)") }}
                 </div>
             </div>
 
             <div class="doc-card">
-                <div class="doc-subtitle">4. PYTHON INSTALL AND QUICKSTART</div>
+                <div class="doc-subtitle">{{ L("2. ESSENTIAL SYMBOLS AND THEIR MEANINGS", "2. TEMEL SEMBOLLER VE ANLAMLARI") }}</div>
                 <div class="doc-text">
-                    If Python is not installed on your computer, you can download it for free from the official website: https://www.python.org/<br>
-                    Python is an interpreted programming language; this means that as a developer you write Python (.py) files in a text editor and then put those files into the python interpreter to be executed. Let's write our first Python file, called hello.py:
+                    <p><span class="doc-highlight">{{ L("[ Curly Braces { } ]", "[ Süslü Parantezler { } ]") }}</span><br>{{ L("In other languages (C++, Java, C#): Used to define the boundaries of code blocks.", "Diğer dillerde (C++, Java, C#): Kod bloklarının sınırlarını belirlemek için kullanılır.") }}<br>{{ L("In Python: NEVER used for code blocks (Python uses indentation instead). It is only used for Dictionaries, Sets, or string formatting (f-strings). Example:", "Python’da: Kod blokları için ASLA kullanılmaz (Python bunun yerine girintileme kullanır). Yalnızca sözlükler, kümeler veya metin biçimlendirme (f-string) için kullanılır. Örnek:") }} <span style="color:#8FBF8F;">my_dict = {"name": "Kubra", "age": 19}</span></p>
+                    
+                    <p><span class="doc-highlight">{{ L("[ Colon : ]", "[ İki Nokta : ]") }}</span><br>{{ L("It signals the start of a code block (a condition, a loop, or a function). The lines following a colon must always be INDENTED (shifted to the right). Example:", "Bir kod bloğunun (koşul, döngü veya fonksiyon) başladığını belirtir. İki noktadan sonraki satırlar mutlaka GİRİNTİLİ olmalıdır (sağa kaydırılmalıdır). Örnek:") }} <span style="color:#8FBF8F;">if x > 5:</span></p>
+                    
+                    <p><span class="doc-highlight">{{ L("[ Hash / Pound Sign # ]", "[ Diyez / Kare İşareti # ]") }}</span><br>{{ L("Used to write comments. Python ignores lines starting with this symbol.", "Yorum satırları yazmak için kullanılır. Python bu sembolle başlayan satırları yok sayar.") }}</p>
+                    
+                    <p><span class="doc-highlight">{{ L("[ Equals Signs (= vs ==) ]", "[ Eşittir İşaretleri (= ve ==) ]") }}</span><br>{{ L("Single Equals (=): Used for assignment (putting a value inside a variable).", "Tek eşittir (=): Atama yapmak (bir değişkene değer vermek) için kullanılır.") }}<br>{{ L("Double Equals (==): Used for comparison (checks if two values are equal).", "Çift eşittir (==): Karşılaştırma yapmak (iki değerin eşit olup olmadığını kontrol etmek) için kullanılır.") }}</p>
+                    
+                    <p><span class="doc-highlight">{{ L("[ Parentheses ( ) ]", "[ Normal Parantezler ( ) ]") }}</span><br>{{ L("Used to call/execute functions (like print(), input()) or for math priority.", "Fonksiyonları (print(), input() gibi) çağırmak/çalıştırmak veya matematiksel işlem önceliğini belirtmek için kullanılır.") }}</p>
+                    
+                    <p><span class="doc-highlight">{{ L("[ Square Brackets [ ] ]", "[ Köşeli Parantezler [ ] ]") }}</span><br>{{ L("Used to create Lists to store multiple items in a specific order. Example:", "Birden fazla öğeyi belirli bir sırayla saklayan listeler oluşturmak için kullanılır. Örnek:") }} <span style="color:#8FBF8F;">languages = ["Python", "HTML", "CSS"]</span></p>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-subtitle">{{ L("4. PYTHON INSTALL AND QUICKSTART", "4. PYTHON KURULUMU VE HIZLI BAŞLANGIÇ") }}</div>
+                <div class="doc-text">
+                    {{ L("If Python is not installed on your computer, you can download it for free from the official website: https://www.python.org/", "Bilgisayarınızda Python yüklü değilse resmî web sitesinden ücretsiz olarak indirebilirsiniz: https://www.python.org/") }}<br>
+                    {{ L("Python is an interpreted programming language; this means that as a developer you write Python (.py) files in a text editor and then put those files into the python interpreter to be executed. Let's write our first Python file, called hello.py:", "Python yorumlanan bir programlama dilidir. Yani geliştirici olarak Python (.py) dosyalarını bir metin düzenleyicide yazar, ardından çalıştırılmaları için Python yorumlayıcısına verirsiniz. hello.py adlı ilk Python dosyamızı yazalım:") }}
                 </div>
                 <code class="doc-code"># hello.py:
 print("Hello, World!")</code>
-                <div class="doc-text">Save your file. Open your command line, navigate to the directory where you saved your file, and run: The output should be: Hello, World! Congratulations, you have written and executed your first Python program.</div>
+                <div class="doc-text">{{ L("Save your file. Open your command line, navigate to the directory where you saved your file, and run: The output should be: Hello, World! Congratulations, you have written and executed your first Python program.", "Dosyanızı kaydedin. Komut satırını açın, dosyanızı kaydettiğiniz klasöre gidin ve dosyayı çalıştırın. Çıktı şu olmalıdır: Hello, World! Tebrikler, ilk Python programınızı yazdınız ve çalıştırdınız.") }}</div>
             </div>
 
             <div class="doc-card">
-                <div class="doc-subtitle">6. CHECKING PYTHON VERSION & HOW IT WORKS</div>
+                <div class="doc-subtitle">{{ L("6. CHECKING PYTHON VERSION & HOW IT WORKS", "6. PYTHON SÜRÜMÜNÜ KONTROL ETME VE ÇALIŞMA ŞEKLİ") }}</div>
                 <div class="doc-text">
-                    - sys.version: A built-in variable that holds your Python version info.<br>
-                    - print(): The tool used to display any data or text on the terminal screen.<br>
-                    - Together: print(sys.version) fetches the version info and displays it.
+                    {{ L("- sys.version: A built-in variable that holds your Python version info.", "- sys.version: Python sürüm bilgilerinizi tutan yerleşik bir değişkendir.") }}<br>
+                    {{ L("- print(): The tool used to display any data or text on the terminal screen.", "- print(): Herhangi bir veriyi veya metni terminal ekranında görüntülemek için kullanılan araçtır.") }}<br>
+                    {{ L("- Together: print(sys.version) fetches the version info and displays it.", "- Birlikte kullanıldığında: print(sys.version), sürüm bilgisini alır ve görüntüler.") }}
                 </div>
                 <code class="doc-code">import sys             #Imported at the top according to professional standards (PEP 8)
 print(sys.version)</code>
             </div>
 
             <div class="note-box">
-                <h2 style="color: #fff; margin-top:0;">💡 CURIOUS NOTE</h2>
+                <h2 style="color: #fff; margin-top:0;">{{ L("💡 CURIOUS NOTE", "💡 MERAK EDENLERE NOT") }}</h2>
                 <div class="doc-text">
-                    When you run the code above, you will see a date in the terminal (e.g., Jun 7 2023).<br>
-                    <strong>Q: Why does it show a past date (like 2023) even though not this time?</strong><br>
-                    <strong>A:</strong> That date has nothing to do with today's date or your computer's clock! It is the official "Release/Production Date" of that specific Python version. It tells you exactly when the Python team packaged and released this version to the world.
+                    {{ L("When you run the code above, you will see a date in the terminal (e.g., Jun 7 2023).", "Yukarıdaki kodu çalıştırdığınızda terminalde bir tarih görürsünüz (ör. 7 Haz 2023).") }}<br>
+                    <strong>{{ L("Q: Why does it show a past date (like 2023) even though not this time?", "S: Şu an o tarih olmadığı hâlde neden geçmiş bir tarihi (örneğin 2023) gösteriyor?") }}</strong><br>
+                    <strong>{{ L("A:", "C:") }}</strong> {{ L("That date has nothing to do with today's date or your computer's clock! It is the official \"Release/Production Date\" of that specific Python version. It tells you exactly when the Python team packaged and released this version to the world.", "Bu tarihin bugünün tarihiyle veya bilgisayarınızın saatiyle hiçbir ilgisi yoktur! Bu, ilgili Python sürümünün resmî \"Yayın/Üretim Tarihi\"dir. Python ekibinin bu sürümü tam olarak ne zaman paketleyip yayımladığını gösterir.") }}
                 </div>
             </div>
         </div>
 
         <div id="lessons" class="section-container">
-            <h1 class="doc-title">Lessons & Curriculum</h1>
+            <h1 class="doc-title">{{ L("Lessons & Curriculum", "Dersler ve Müfredat") }}</h1>
             
             <div class="sub-layout">
                 <nav class="sub-sidebar">
-                    <div class="unit-title">Unit 1: Python Core</div>
-                    <a href="{{ url_for('main.temel_bilgiler_dersi') }}" class="sub-nav-link">01. Basic Information </a>
-                    <a href="{{ url_for('main.kod_calisma_sirasi_dersi') }}" class="sub-nav-link">02. Variables</a>
-                    <a href="{{ url_for('main.veri_tipleri_dersi') }}" class="sub-nav-link">03. Data Types Overview</a>
-                    <a href="{{ url_for('main.sayilar_ve_rastgele_dersi') }}" class="sub-nav-link">04. Numbers and Random</a>
-                    <a href="{{ url_for('main.strings_dersi') }}" class="sub-nav-link">05. Strings</a>
-                    <a href="{{ url_for('main.booleans_dersi') }}" class="sub-nav-link">06. Booleans</a>
-                    <a href="{{ url_for('main.operatorler_dersi') }}" class="sub-nav-link">07. Operators</a>
-                    <a href="{{ url_for('main.listeler_dersi') }}" class="sub-nav-link">08. Lists</a>
-                    <a href="{{ url_for('main.tuple_dersi') }}" class="sub-nav-link">09. Tuples</a>
-                    <a href="{{ url_for('main.setler_dersi') }}" class="sub-nav-link">10. Sets</a>
-                    <a href="{{ url_for('main.dictionary_dersi') }}" class="sub-nav-link">11. Dictionaries</a>
-                    <a href="{{ url_for('main.kosullar_dersi') }}" class="sub-nav-link">12. Conditions</a>
-                    <a href="{{ url_for('main.donguler_ve_match_dersi') }}" class="sub-nav-link">13. Loops and Match</a>
-                    <a href="{{ url_for('main.fonksiyonlar_dersi') }}" class="sub-nav-link">14. Functions</a>
-                    <a href="{{ url_for('main.diziler_dersi') }}" class="sub-nav-link">15. Sequences and Arrays</a>
-                    <a href="{{ url_for('main.iterators_and_modules_dersi') }}" class="sub-nav-link">16. Iterators and Modules</a>
-                    <a href="{{ url_for('main.datetime_math_json_dersi') }}" class="sub-nav-link">17. Datetime, Math, and JSON</a>
-                    <a href="{{ url_for('main.regex_dersi') }}" class="sub-nav-link">18. RegEx</a>
-                    <a href="{{ url_for('main.pip_exceptions_dersi') }}" class="sub-nav-link">19. PIP and Exceptions</a>
-                    <a href="{{ url_for('main.string_formatlama_dersi') }}" class="sub-nav-link">20. String Formatting</a>
-                    <a href="{{ url_for('main.none_input_venv_dersi') }}" class="sub-nav-link">21. None, Input, and venv</a>
+                    <div class="unit-title">{{ L("Unit 1: Python Core", "Ünite 1: Python Temelleri") }}</div>
+                    <a href="{{ url_for('main.temel_bilgiler_dersi') }}" class="sub-nav-link">{{ L("01. Basic Information ", "01. Temel Bilgiler ") }}</a>
+                    <a href="{{ url_for('main.kod_calisma_sirasi_dersi') }}" class="sub-nav-link">{{ L("02. Variables", "02. Değişkenler") }}</a>
+                    <a href="{{ url_for('main.veri_tipleri_dersi') }}" class="sub-nav-link">{{ L("03. Data Types Overview", "03. Veri Tiplerine Genel Bakış") }}</a>
+                    <a href="{{ url_for('main.sayilar_ve_rastgele_dersi') }}" class="sub-nav-link">{{ L("04. Numbers and Random", "04. Sayılar ve Rastgelelik") }}</a>
+                    <a href="{{ url_for('main.strings_dersi') }}" class="sub-nav-link">{{ L("05. Strings", "05. Metinler (String)") }}</a>
+                    <a href="{{ url_for('main.booleans_dersi') }}" class="sub-nav-link">{{ L("06. Booleans", "06. Mantıksal Değerler (Boolean)") }}</a>
+                    <a href="{{ url_for('main.operatorler_dersi') }}" class="sub-nav-link">{{ L("07. Operators", "07. Operatörler") }}</a>
+                    <a href="{{ url_for('main.listeler_dersi') }}" class="sub-nav-link">{{ L("08. Lists", "08. Listeler") }}</a>
+                    <a href="{{ url_for('main.tuple_dersi') }}" class="sub-nav-link">{{ L("09. Tuples", "09. Demetler (Tuple)") }}</a>
+                    <a href="{{ url_for('main.setler_dersi') }}" class="sub-nav-link">{{ L("10. Sets", "10. Kümeler (Set)") }}</a>
+                    <a href="{{ url_for('main.dictionary_dersi') }}" class="sub-nav-link">{{ L("11. Dictionaries", "11. Sözlükler (Dictionary)") }}</a>
+                    <a href="{{ url_for('main.kosullar_dersi') }}" class="sub-nav-link">{{ L("12. Conditions", "12. Koşullar") }}</a>
+                    <a href="{{ url_for('main.donguler_ve_match_dersi') }}" class="sub-nav-link">{{ L("13. Loops and Match", "13. Döngüler ve Match") }}</a>
+                    <a href="{{ url_for('main.fonksiyonlar_dersi') }}" class="sub-nav-link">{{ L("14. Functions", "14. Fonksiyonlar") }}</a>
+                    <a href="{{ url_for('main.diziler_dersi') }}" class="sub-nav-link">{{ L("15. Sequences and Arrays", "15. Diziler ve Sıralı Yapılar") }}</a>
+                    <a href="{{ url_for('main.iterators_and_modules_dersi') }}" class="sub-nav-link">{{ L("16. Iterators and Modules", "16. Yineleyiciler ve Modüller") }}</a>
+                    <a href="{{ url_for('main.datetime_math_json_dersi') }}" class="sub-nav-link">{{ L("17. Datetime, Math, and JSON", "17. Datetime, Math ve JSON") }}</a>
+                    <a href="{{ url_for('main.regex_dersi') }}" class="sub-nav-link">{{ L("18. RegEx", "18. Düzenli İfadeler (RegEx)") }}</a>
+                    <a href="{{ url_for('main.pip_exceptions_dersi') }}" class="sub-nav-link">{{ L("19. PIP and Exceptions", "19. PIP ve İstisnalar") }}</a>
+                    <a href="{{ url_for('main.string_formatlama_dersi') }}" class="sub-nav-link">{{ L("20. String Formatting", "20. Metin Biçimlendirme") }}</a>
+                    <a href="{{ url_for('main.none_input_venv_dersi') }}" class="sub-nav-link">{{ L("21. None, Input, and venv", "21. None, Input ve venv") }}</a>
 
-                    <div class="unit-title">Unit 2: Classes</div>
-                    <a href="{{ url_for('main.oop_architecture_dersi') }}" class="sub-nav-link">01. OOP Architecture</a>
+                    <div class="unit-title">{{ L("Unit 2: Classes", "Ünite 2: Sınıflar") }}</div>
+                    <a href="{{ url_for('main.oop_architecture_dersi') }}" class="sub-nav-link">{{ L("01. OOP Architecture", "01. Nesne Yönelimli Programlama Mimarisi") }}</a>
 
-                    <div class="unit-title">Unit 3: File Operations</div>
-                    <a href="{{ url_for('main.file_handling_dersi') }}" class="sub-nav-link">01. File Handling</a>
+                    <div class="unit-title">{{ L("Unit 3: File Operations", "Ünite 3: Dosya İşlemleri") }}</div>
+                    <a href="{{ url_for('main.file_handling_dersi') }}" class="sub-nav-link">{{ L("01. File Handling", "01. Dosya İşlemleri") }}</a>
 
-                    <div class="unit-title">Unit 4: Built-in Modules</div>
-                    <a href="{{ url_for('main.modules_concept_dersi') }}" class="sub-nav-link">01. Modules Concept</a>
-                    <a href="{{ url_for('main.math_and_random_dersi') }}" class="sub-nav-link">02 . Math and Random</a>
-                    <a href="{{ url_for('main.advanced_ecosystem_dersi') }}" class="sub-nav-link">03. Advanced Ecosystem Preview</a>
+                    <div class="unit-title">{{ L("Unit 4: Built-in Modules", "Ünite 4: Yerleşik Modüller") }}</div>
+                    <a href="{{ url_for('main.modules_concept_dersi') }}" class="sub-nav-link">{{ L("01. Modules Concept", "01. Modül Kavramı") }}</a>
+                    <a href="{{ url_for('main.math_and_random_dersi') }}" class="sub-nav-link">{{ L("02 . Math and Random", "02. Math ve Random") }}</a>
+                    <a href="{{ url_for('main.advanced_ecosystem_dersi') }}" class="sub-nav-link">{{ L("03. Advanced Ecosystem Preview", "03. Gelişmiş Ekosisteme Genel Bakış") }}</a>
 
-                    <div class="unit-title">Unit 5: Data & ML Preview</div>
-                    <a href="{{ url_for('main.matplotlib_visualization_dersi') }}" class="sub-nav-link">01. Matplotlib Visualization</a>
-                    <a href="{{ url_for('main.ml_stats_dersi') }}" class="sub-nav-link">02. Machine Learning Stats</a>
-                    <a href="{{ url_for('main.predictive_ml_dersi') }}" class="sub-nav-link">03. Predictive Machine Learning</a>
+                    <div class="unit-title">{{ L("Unit 5: Data & ML Preview", "Ünite 5: Veri ve Makine Öğrenmesine Bakış") }}</div>
+                    <a href="{{ url_for('main.matplotlib_visualization_dersi') }}" class="sub-nav-link">{{ L("01. Matplotlib Visualization", "01. Matplotlib ile Görselleştirme") }}</a>
+                    <a href="{{ url_for('main.ml_stats_dersi') }}" class="sub-nav-link">{{ L("02. Machine Learning Stats", "02. Makine Öğrenmesi İstatistikleri") }}</a>
+                    <a href="{{ url_for('main.predictive_ml_dersi') }}" class="sub-nav-link">{{ L("03. Predictive Machine Learning", "03. Tahmine Dayalı Makine Öğrenmesi") }}</a>
 
-                    <div class="unit-title">Unit 6: Data Structures & Algo</div>
-                    <a href="{{ url_for('main.linear_data_structures_dersi') }}" class="sub-nav-link">01. Linear Data Structures</a>
-                    <a href="{{ url_for('main.nonlinear_structures_dersi') }}" class="sub-nav-link">02. Nonlinear & Hash Structures</a>
-                    <a href="{{ url_for('main.searching_and_basic_sorting_dersi') }}" class="sub-nav-link">03. Searching & Basic Sorting</a>
-                    <a href="{{ url_for('main.advanced_algorithms_dersi') }}" class="sub-nav-link">04. Advanced Sorting Algorithms</a>
+                    <div class="unit-title">{{ L("Unit 6: Data Structures & Algo", "Ünite 6: Veri Yapıları ve Algoritmalar") }}</div>
+                    <a href="{{ url_for('main.linear_data_structures_dersi') }}" class="sub-nav-link">{{ L("01. Linear Data Structures", "01. Doğrusal Veri Yapıları") }}</a>
+                    <a href="{{ url_for('main.nonlinear_structures_dersi') }}" class="sub-nav-link">{{ L("02. Nonlinear & Hash Structures", "02. Doğrusal Olmayan ve Hash Yapıları") }}</a>
+                    <a href="{{ url_for('main.searching_and_basic_sorting_dersi') }}" class="sub-nav-link">{{ L("03. Searching & Basic Sorting", "03. Arama ve Temel Sıralama") }}</a>
+                    <a href="{{ url_for('main.advanced_algorithms_dersi') }}" class="sub-nav-link">{{ L("04. Advanced Sorting Algorithms", "04. Gelişmiş Sıralama Algoritmaları") }}</a>
 
-                    <div class="unit-title">Unit 7: Database Management</div>
-                    <a href="{{ url_for('main.mongodb_crud') }}" class="sub-nav-link">1. MongoDB CRUD Operations</a>
-                    <a href="{{ url_for('main.mysql_operations') }}" class="sub-nav-link">2. MySQL Relational Operations</a>
+                    <div class="unit-title">{{ L("Unit 7: Database Management", "Ünite 7: Veritabanı Yönetimi") }}</div>
+                    <a href="{{ url_for('main.mongodb_crud') }}" class="sub-nav-link">{{ L("1. MongoDB CRUD Operations", "1. MongoDB CRUD İşlemleri") }}</a>
+                    <a href="{{ url_for('main.mysql_operations') }}" class="sub-nav-link">{{ L("2. MySQL Relational Operations", "2. MySQL İlişkisel İşlemleri") }}</a>
 
-                    <div class="unit-title">Unit 8: Python References</div>
-                    <a href="{{ url_for('main.string_and_list_methods') }}" class="sub-nav-link">1. String and List Methods</a>
-                    <a href="{{ url_for('main.dict_tuple_and_set_methods') }}" class="sub-nav-link">2. Dict, Tuple and Set Methods</a>
-                    <a href="{{ url_for('main.file_methods_and_exceptions') }}" class="sub-nav-link">3. File Methods and Exceptions</a>
+                    <div class="unit-title">{{ L("Unit 8: Python References", "Ünite 8: Python Başvuru Kaynakları") }}</div>
+                    <a href="{{ url_for('main.string_and_list_methods') }}" class="sub-nav-link">{{ L("1. String and List Methods", "1. String ve List Metotları") }}</a>
+                    <a href="{{ url_for('main.dict_tuple_and_set_methods') }}" class="sub-nav-link">{{ L("2. Dict, Tuple and Set Methods", "2. Dict, Tuple ve Set Metotları") }}</a>
+                    <a href="{{ url_for('main.file_methods_and_exceptions') }}" class="sub-nav-link">{{ L("3. File Methods and Exceptions", "3. Dosya Metotları ve İstisnalar") }}</a>
 
-                    <div class="unit-title">Unit 9: Module References</div>
-                    <a href="{{ url_for('main.built_in_and_math_modules') }}" class="sub-nav-link">1. Built in and Math Modules</a>
-                    <a href="{{ url_for('main.requests_module') }}" class="sub-nav-link">2. Requests Module</a>
+                    <div class="unit-title">{{ L("Unit 9: Module References", "Ünite 9: Modül Başvuru Kaynakları") }}</div>
+                    <a href="{{ url_for('main.built_in_and_math_modules') }}" class="sub-nav-link">{{ L("1. Built in and Math Modules", "1. Yerleşik ve Math Modülleri") }}</a>
+                    <a href="{{ url_for('main.requests_module') }}" class="sub-nav-link">{{ L("2. Requests Module", "2. Requests Modülü") }}</a>
 
-                    <div class="unit-title">Unit 10: Python How To</div>
-                    <a href="{{ url_for('main.how_to_basic_recipes') }}" class="sub-nav-link">1. How to Basic Recipes</a>
+                    <div class="unit-title">{{ L("Unit 10: Python How To", "Ünite 10: Python Nasıl Yapılır Rehberleri") }}</div>
+                    <a href="{{ url_for('main.how_to_basic_recipes') }}" class="sub-nav-link">{{ L("1. How to Basic Recipes", "1. Temel Uygulama Örnekleri") }}</a>
                 </nav>
             </div>
         </div>
 
 
         <div id="quizzes" class="section-container">
-    <h1 class="doc-title">Course Quizzes</h1>
+    <h1 class="doc-title">{{ L("Course Quizzes", "Kurs Sınavları") }}</h1>
     
         <nav class="quiz-bar">
-                <div class="unit-title">Unit 1: Python Core Quizzes</div>
-                <a href="{{ url_for('main.quiz_basic_info') }}" class="sub-nav-link">01. Basic Information Quiz</a>
-                <a href="{{ url_for('main.quiz_variables') }}" class="sub-nav-link">02. Variables Quiz</a>
-                <a href="{{ url_for('main.quiz_types_numbers') }}" class="sub-nav-link">03. Types & Numbers Quiz</a>
-                <a href="{{ url_for('main.quiz_numbers_random') }}" class="sub-nav-link">04. Numbers and Random Quiz</a>
-                <a href="{{ url_for('main.quiz_strings') }}" class="sub-nav-link">05. Strings Quiz</a>
-                <a href="{{ url_for('main.quiz_booleans') }}" class="sub-nav-link">06. Booleans Quiz</a>
-                <a href="{{ url_for('main.quiz_operators') }}" class="sub-nav-link">07. Operators Quiz</a>
-                <a href="{{ url_for('main.quiz_lists') }}" class="sub-nav-link">08. Lists Quiz</a>
-                <a href="{{ url_for('main.quiz_tuples') }}" class="sub-nav-link">09. Tuples Quiz</a>
-                <a href="{{ url_for('main.quiz_sets') }}" class="sub-nav-link">10. Sets Quiz</a>
-                <a href="{{ url_for('main.quiz_dictionaries') }}" class="sub-nav-link">11. Dictionaries Quiz</a>
-                <a href="{{ url_for('main.quiz_conditions') }}" class="sub-nav-link">12. Conditions Quiz</a>
-                <a href="{{ url_for('main.quiz_loops') }}" class="sub-nav-link">13. Loops Quiz</a>
-                <a href="{{ url_for('main.quiz_functions') }}" class="sub-nav-link">14. Functions Quiz</a>
-                <a href="{{ url_for('main.quiz_sequences') }}" class="sub-nav-link">15. Sequences Quiz</a>
-                <a href="{{ url_for('main.quiz_iterators_modules') }}" class="sub-nav-link">16. Iterators and Modules Quiz</a>
-                <a href="{{ url_for('main.quiz_datetime_math_json') }}" class="sub-nav-link">17. Datetime, Math, and JSON Quiz</a>
-                <a href="{{ url_for('main.quiz_regex') }}" class="sub-nav-link">18. RegEx Quiz</a>
-                <a href="{{ url_for('main.quiz_pip_exceptions') }}" class="sub-nav-link">19. PIP and Exceptions Quiz</a>
-                <a href="{{ url_for('main.quiz_string_formatting') }}" class="sub-nav-link">20. String Formatting Quiz</a>
-                <a href="{{ url_for('main.quiz_none_input_venv') }}" class="sub-nav-link">21. None, Input, and venv Quiz</a>
+                <div class="unit-title">{{ L("Unit 1: Python Core Quizzes", "Ünite 1: Python Temelleri Sınavları") }}</div>
+                <a href="{{ url_for('main.quiz_basic_info') }}" class="sub-nav-link">{{ L("01. Basic Information Quiz", "01. Temel Bilgiler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_variables') }}" class="sub-nav-link">{{ L("02. Variables Quiz", "02. Değişkenler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_types_numbers') }}" class="sub-nav-link">{{ L("03. Types & Numbers Quiz", "03. Veri Tipleri ve Sayılar Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_numbers_random') }}" class="sub-nav-link">{{ L("04. Numbers and Random Quiz", "04. Sayılar ve Rastgelelik Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_strings') }}" class="sub-nav-link">{{ L("05. Strings Quiz", "05. Metinler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_booleans') }}" class="sub-nav-link">{{ L("06. Booleans Quiz", "06. Mantıksal Değerler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_operators') }}" class="sub-nav-link">{{ L("07. Operators Quiz", "07. Operatörler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_lists') }}" class="sub-nav-link">{{ L("08. Lists Quiz", "08. Listeler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_tuples') }}" class="sub-nav-link">{{ L("09. Tuples Quiz", "09. Demetler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_sets') }}" class="sub-nav-link">{{ L("10. Sets Quiz", "10. Kümeler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_dictionaries') }}" class="sub-nav-link">{{ L("11. Dictionaries Quiz", "11. Sözlükler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_conditions') }}" class="sub-nav-link">{{ L("12. Conditions Quiz", "12. Koşullar Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_loops') }}" class="sub-nav-link">{{ L("13. Loops Quiz", "13. Döngüler Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_functions') }}" class="sub-nav-link">{{ L("14. Functions Quiz", "14. Fonksiyonlar Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_sequences') }}" class="sub-nav-link">{{ L("15. Sequences Quiz", "15. Sıralı Yapılar Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_iterators_modules') }}" class="sub-nav-link">{{ L("16. Iterators and Modules Quiz", "16. Yineleyiciler ve Modüller Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_datetime_math_json') }}" class="sub-nav-link">{{ L("17. Datetime, Math, and JSON Quiz", "17. Datetime, Math ve JSON Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_regex') }}" class="sub-nav-link">{{ L("18. RegEx Quiz", "18. RegEx Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_pip_exceptions') }}" class="sub-nav-link">{{ L("19. PIP and Exceptions Quiz", "19. PIP ve İstisnalar Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_string_formatting') }}" class="sub-nav-link">{{ L("20. String Formatting Quiz", "20. Metin Biçimlendirme Sınavı") }}</a>
+                <a href="{{ url_for('main.quiz_none_input_venv') }}" class="sub-nav-link">{{ L("21. None, Input, and venv Quiz", "21. None, Input ve venv Sınavı") }}</a>
 
-                <div class="unit-title" style="margin-top: 20px;">Unit 2: Advanced Topics Quizzes</div>
-                <a href="{{ url_for('main.quiz_oop') }}" class="sub-nav-link">01. OOP Quiz</a>
+                <div class="unit-title" style="margin-top: 20px;">{{ L("Unit 2: Advanced Topics Quizzes", "Ünite 2: İleri Konular Sınavları") }}</div>
+                <a href="{{ url_for('main.quiz_oop') }}" class="sub-nav-link">{{ L("01. OOP Quiz", "01. Nesne Yönelimli Programlama Sınavı") }}</a>
 
-                <div class="unit-title" style="margin-top: 20px;">Unit 3: File Systems Quizzes</div>
-                <a href="{{ url_for('main.quiz_file_handling') }}" class="sub-nav-link">01. File Handling Quiz</a>
+                <div class="unit-title" style="margin-top: 20px;">{{ L("Unit 3: File Systems Quizzes", "Ünite 3: Dosya Sistemleri Sınavları") }}</div>
+                <a href="{{ url_for('main.quiz_file_handling') }}" class="sub-nav-link">{{ L("01. File Handling Quiz", "01. Dosya İşlemleri Sınavı") }}</a>
         </nav>
     </div>
 
         <div id="learn" class="section-container">
-            <h1 class="doc-title">Learn with Code</h1>
+            <h1 class="doc-title">{{ L("Learn with Code", "Kod Yazarak Öğren") }}</h1>
             
             <div style="display: flex; gap: 20px; height: 500px; width: 100%; box-sizing: border-box;">
                 <div class="doc-card" style="flex: 1; margin-bottom: 0; display: flex; flex-direction: column; box-sizing: border-box;">
-                    <h2 style="color: #A3C78B; font-size: 18px; margin-top: 0; margin-bottom: 10px;">✍️ Write your code</h2>
-                    <div class="doc-text" style="margin-bottom: 15px;">You can write your Python code here:</div>
+                    <h2 style="color: #A3C78B; font-size: 18px; margin-top: 0; margin-bottom: 10px;">{{ L("✍️ Write your code", "✍️ Kodunu yaz") }}</h2>
+                    <div class="doc-text" style="margin-bottom: 15px;">{{ L("You can write your Python code here:", "Python kodunu buraya yazabilirsin:") }}</div>
                     
                     <div style="display: flex; flex-grow: 1; background: #0D0F14; border: 1px solid #2D3748; border-radius: 8px; overflow: hidden; height: 100%;">
                         <div id="lineNumbers" style="width: 40px; background: #090B0E; color: #4A5568; padding: 15px 8px 15px 0; text-align: right; user-select: none; border-right: 1px solid #1E232D; overflow: hidden; font-family: 'Consolas', monospace; font-size: 15px; line-height: 22px; box-sizing: border-box;">1<br>2<br>3</div>
@@ -368,37 +368,37 @@ print("Hello")</textarea>
                 </div>
 
                 <div class="doc-card" style="flex: 1; margin-bottom: 0; border-left: 4px solid #7C9060; display: flex; flex-direction: column; box-sizing: border-box;">
-                    <h2 style="color: #A3C78B; font-size: 18px; margin-top: 0; margin-bottom: 10px;">🖥️ Console Output</h2>
-                    <div class="doc-text" style="margin-bottom: 15px;">You will see the output of your code here:</div>
+                    <h2 style="color: #A3C78B; font-size: 18px; margin-top: 0; margin-bottom: 10px;">{{ L("🖥️ Console Output", "🖥️ Konsol Çıktısı") }}</h2>
+                    <div class="doc-text" style="margin-bottom: 15px;">{{ L("You will see the output of your code here:", "Kodunun çıktısını burada göreceksin:") }}</div>
                     
                     <pre id="consoleOutput" style="background: #000; color: #7C9060; padding: 15px; border-radius: 6px; font-family: 'Consolas', monospace; flex-grow: 1; margin: 0; overflow-y: auto; white-space: pre-wrap; font-size: 15px; border: 1px solid #1A1D24;">> </pre>
                     
-                    <button onclick="executePythonSimulation()" style="margin-top: 15px; background: #7C9060; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px;">Run Code</button>
+                    <button onclick="executePythonSimulation()" style="margin-top: 15px; background: #7C9060; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px;">{{ L("Run Code", "Kodu Çalıştır") }}</button>
                 </div>
             </div>
         </div>
 
         <div id="about" class="section-container">
-    <h1 class="doc-title">About Me & Contact</h1>
+    <h1 class="doc-title">{{ L("About Me & Contact", "Hakkımda ve İletişim") }}</h1>
 
     <div class="doc-card">
-        <h2 style="color: #A3C78B;">About the author</h2>
+        <h2 style="color: #A3C78B;">{{ L("About the author", "Yazar hakkında") }}</h2>
         <div class="doc-text">
-            Hello, I'm Kübra Aktaş, 19 years old. I'm a developer focused on growing in software and building real projects. While preparing for the university entrance exam, I develop projects on the side and push myself one step further with each one. I'm always open to learning, feedback, and collaborative work.
+            {{ L("Hello, I'm Kübra Aktaş, 19 years old. I'm a developer focused on growing in software and building real projects. While preparing for the university entrance exam, I develop projects on the side and push myself one step further with each one. I'm always open to learning, feedback, and collaborative work.", "Merhaba, ben Kübra Aktaş. 19 yaşındayım. Yazılım alanında gelişmeye ve gerçek projeler oluşturmaya odaklanan bir geliştiriciyim. Üniversite sınavına hazırlanırken bir yandan projeler geliştiriyor ve her projeyle kendimi bir adım ileri taşıyorum. Öğrenmeye, geri bildirime ve iş birliğine her zaman açığım.") }}
         </div>
     </div>
 
     <div class="doc-card">
-        <h2 style="color: #A3C78B;">Let's Connect</h2>
+        <h2 style="color: #A3C78B;">{{ L("Let's Connect", "İletişime Geçelim") }}</h2>
         <div class="doc-text" style="margin-bottom: 20px;">
-            For any suggestions, feedback, collaboration inquiries, or technical support, feel free to connect with me through my official channels:
+            {{ L("For any suggestions, feedback, collaboration inquiries, or technical support, feel free to connect with me through my official channels:", "Öneri, geri bildirim, iş birliği talepleri veya teknik destek için resmî kanallarımdan benimle iletişime geçebilirsin:") }}
         </div>
         <ul style="list-style: none; padding: 0; line-height: 2.2;">
             <li>📸 <strong>Instagram:</strong> <a href="https://instagram.com/codelucid_" target="_blank" style="color:#7C9060; text-decoration:none;">@codelucid_</a></li>
             <li>🎵 <strong>TikTok:</strong> <a href="https://tiktok.com/@codelucid_" target="_blank" style="color:#7C9060; text-decoration:none;">@codelucid_</a></li>
             <li>💻 <strong>GitHub:</strong> <a href="https://github.com/kubrq7/codelucid_" target="_blank" style="color:#7C9060; text-decoration:none;">kubrq7/codelucid_</a></li>
             <li>💼 <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/kubra-aktas" target="_blank" style="color:#7C9060; text-decoration:none;">Kübra Aktaş</a></li>
-            <li>📧 <strong>E-Mail:</strong> <a href="mailto:codelucid.contact@gmail.com" style="color:#7C9060; text-decoration:none;">codelucid.contact@gmail.com</a></li>
+            <li>📧 <strong>{{ L("E-Mail:", "E-posta:") }}</strong> <a href="mailto:codelucid.contact@gmail.com" style="color:#7C9060; text-decoration:none;">codelucid.contact@gmail.com</a></li>
         </ul>
     </div>
 </div>
@@ -494,10 +494,10 @@ print("Hello")</textarea>
                 } 
             }
             if (outputs.length > 0) { consoleDisplay.innerText = outputs.map(o => `> ${o}`).join("\n"); }
-            else { consoleDisplay.innerText = "> Code executed successfully."; }
+            else { consoleDisplay.innerText = "> " + window.I18N.playground_ok; }
         } catch (error) {
             consoleDisplay.style.color = "#FF6B6B";
-            consoleDisplay.innerText = `> Error occurred.`;
+            consoleDisplay.innerText = "> " + window.I18N.playground_error;
         }
     }
     

@@ -1,9 +1,59 @@
 from app.content.content_data import ABOUT_ME_PARAGRAPHS, COMMUNITY_CHANNELS
-from flask import Blueprint, render_template, jsonify
-from app.questions import QUIZ_DATA
+from flask import Blueprint, render_template, jsonify, redirect, request, session, url_for
 from flask import Response
+from urllib.parse import urlparse, parse_qsl, urlencode
+
+from app.questions import QUIZ_DATA
+from app.translations import get_current_lang, get_translation, normalize_lang
 
 main_bp = Blueprint("main", __name__)
+
+
+# ==========================================
+# DİL (TR / EN)
+# ==========================================
+
+def _safe_next_url(target):
+    """Dil değişince dönülecek adresi güvenli şekilde üretir (sadece bu sitenin içi)."""
+    default = "/"
+    if not target:
+        return default
+
+    parts = urlparse(target)
+    if parts.netloc and parts.netloc != request.host:
+        return default
+
+    path = parts.path or "/"
+    if not path.startswith("/") or path.startswith("//") or "\\" in path:
+        return default
+
+    query = [
+        (key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if key != "lang"
+    ]
+    if query:
+        path = path + "?" + urlencode(query)
+    return path
+
+
+@main_bp.route("/set-lang/<lang_code>")
+def set_language(lang_code):
+    lang = normalize_lang(lang_code)
+    if lang:
+        session["lang"] = lang
+        session.permanent = True
+
+    # JavaScript (fetch) ile çağrıldıysa sadece "tamam" de, sayfayı JS yeniler
+    if request.headers.get("X-Requested-With") == "fetch":
+        return ("", 204)
+
+    return redirect(_safe_next_url(request.args.get("next") or request.referrer))
+
+
+# ==========================================
+# ANA SAYFA
+# ==========================================
 
 @main_bp.route("/")
 @main_bp.route("/dashboard")
@@ -20,12 +70,18 @@ def ads_txt():
     return "google.com, pub-7091123904156687, DIRECT, f08c47fec0942fa0", 200, {'Content-Type': 'text/plain'}
 
 
-
 @main_bp.route("/get-quiz/<category>")
 def get_quiz(category):
     questions = QUIZ_DATA.get(category, [])
-    return jsonify(questions if questions else {"error": "Soru bulunamadı"})
+    return jsonify(
+        questions if questions
+        else {"error": get_translation(get_current_lang(), "quiz_not_found")}
+    )
 
+
+# ==========================================
+# DERSLER
+# ==========================================
 
 @main_bp.route("/basic-info")
 def temel_bilgiler_dersi():
@@ -97,7 +153,8 @@ def datetime_math_json_dersi():
 
 @main_bp.route("/lessons/unit-1/regex")
 def regex_dersi():
-    return render_template("lessons/regex.html")
+    # Dosya adı regEx.html (büyük E). Linux/Vercel büyük-küçük harfe duyarlı olduğu için ikisi de denenir.
+    return render_template(["lessons/regEx.html", "lessons/regex.html"])
 
 @main_bp.route("/lessons/unit-1/pip-and-exceptions")
 def pip_exceptions_dersi():
@@ -149,7 +206,11 @@ def linear_data_structures_dersi():
 
 @main_bp.route("/lessons/unit-6/nonlinear-structures")
 def nonlinear_structures_dersi():
-    return render_template("lessons/nonlinear_hash_structures.html")
+    # Klasördeki gerçek dosya adı nonlinear_and_hash_structures.html; eski ad da yedek olarak denenir.
+    return render_template([
+        "lessons/nonlinear_and_hash_structures.html",
+        "lessons/nonlinear_hash_structures.html",
+    ])
 
 @main_bp.route("/lessons/unit-6/searching-and-basic-sorting")
 def searching_and_basic_sorting_dersi():
@@ -192,8 +253,7 @@ def how_to_basic_recipes():
     return render_template("lessons/how_to_basic_recipes.html")
 
 
-
-
+# ==========================================
 # QUIZZES
 # ==========================================
 # UNIT 1 QUIZZES
@@ -296,7 +356,11 @@ def quiz_oop():
 def quiz_file_handling():
     return render_template('quizzes/unit3/01_file_handling.html')
 
-#GİZLİLİK POLİTİKASI İÇİN
+
+# ==========================================
+# GİZLİLİK POLİTİKASI VE KULLANIM KOŞULLARI
+# ==========================================
+
 @main_bp.route("/privacy")
 def privacy():
     return render_template("privacy.html")
