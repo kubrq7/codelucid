@@ -374,6 +374,6 @@ def terms():
 # GOOGLE İÇİN
 from flask import send_from_directory
 
-@main_bp.route("google.html")  # Tırnak içine kendi dosya adını yaz
+@main_bp.route("google474c685fde08a1ba (1).html")  # Tırnak içine kendi dosya adını yaz
 def google_verify_file():
     return send_from_directory("static", "google123456789.html")
