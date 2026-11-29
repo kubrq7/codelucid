@@ -12,8 +12,36 @@
 </style>
 
 <div class="policy-container">
-    <a href="/" class="back-btn">← Back to Home</a>
+    <a href="/" class="back-btn">{{ t('back_to_home') }}</a>
     <div class="doc-card">
+        {% if lang == 'tr' %}
+        <h1 class="doc-title">Kullanım Koşulları</h1>
+        
+        <div class="doc-text">Son güncelleme: Kasım 2026</div>
+        <div class="doc-text">
+            <strong>CodeLucid</strong>'e erişerek ve kullanarak bu sözleşmenin şart ve hükümleriyle bağlı olmayı kabul etmiş olursunuz.
+        </div>
+
+        <div class="doc-subtitle">1. Fikri Mülkiyet Hakları</div>
+        <div class="doc-text">
+            Bu web sitesindeki metinler, eğitim materyalleri, quizler, kaynak kodlar ve grafikler dahil ancak bunlarla sınırlı olmamak üzere tüm içerik <strong>Kübra Aktaş</strong>'a aittir ve telif hakkı yasalarıyla korunmaktadır. İçeriği yalnızca kişisel ve ticari olmayan eğitim amaçlarıyla görüntüleyebilir ve kullanabilirsiniz. Açık yazılı izin olmadan bu web sitesinin hiçbir bölümünü kopyalayamaz, çoğaltamaz, dağıtamaz veya satamazsınız.
+        </div>
+
+        <div class="doc-subtitle">2. Playground Kullanımı</div>
+        <div class="doc-text">
+            "Kodla Öğren" özelliğimiz Python kodu yazmanıza ve çalıştırmanıza olanak tanır. Bu özelliği kötü amaçlı kod çalıştırmak, güvenliği ihlal etmeye çalışmak veya hizmeti aksatmak için kullanmayacağınızı kabul edersiniz.
+        </div>
+
+        <div class="doc-subtitle">3. Sorumluluk Reddi</div>
+        <div class="doc-text">
+            CodeLucid'deki materyaller "olduğu gibi" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz ve diğer tüm garantileri reddediyoruz. Web sitesinin kesintisiz, hatasız veya virüssüz olacağını garanti etmiyoruz.
+        </div>
+
+        <div class="doc-subtitle">4. Değişiklikler</div>
+        <div class="doc-text">
+            CodeLucid bu Kullanım Koşulları'nı önceden haber vermeksizin istediği zaman değiştirebilir. Bu web sitesini kullanarak Kullanım Koşulları'nın o andaki güncel sürümüyle bağlı olmayı kabul etmiş olursunuz.
+        </div>
+        {% else %}
         <h1 class="doc-title">Terms of Service</h1>
         
         <div class="doc-text">Last updated: November 2026</div>
@@ -40,6 +68,7 @@
         <div class="doc-text">
             CodeLucid may revise these Terms of Service at any time without notice. By using this website, you are agreeing to be bound by the then-current version of these Terms of Service.
         </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

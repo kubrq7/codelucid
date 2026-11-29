@@ -1,5 +1,6 @@
 from app.content.content_data import ABOUT_ME_PARAGRAPHS, COMMUNITY_CHANNELS
 from flask import Blueprint, render_template, jsonify, redirect, request, session, url_for
+from flask import send_from_directory, current_app
 from flask import Response
 from urllib.parse import urlparse, parse_qsl, urlencode
 
@@ -7,6 +8,7 @@ from app.questions import QUIZ_DATA
 from app.translations import get_current_lang, get_translation, normalize_lang
 
 main_bp = Blueprint("main", __name__)
+
 
 
 # ==========================================
@@ -371,9 +373,10 @@ def terms():
 
 
 
-# GOOGLE İÇİN
-from flask import send_from_directory
 
-@main_bp.route("/google474c685fde08a1ba.html")
-def google_verify_file():
-    return send_from_directory("static", "google474c685fde08a1ba.html")
+@main_bp.route('/google474c685fde08a1ba.html')
+def google_site_verification():
+    return send_from_directory(
+        current_app.static_folder,
+        'google474c685fde08a1ba.html'
+    )
