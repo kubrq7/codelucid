@@ -443,3 +443,15 @@ def sitemap():
         xml_content,
         mimetype="application/xml"
     )
+
+@main_bp.route("/robots.txt", methods=["GET"])
+def robots_txt():
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://codelucid.onrender.com/sitemap.xml
+"""
+    return Response(
+        content,
+        mimetype="text/plain"
+    )
