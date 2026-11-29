@@ -1,3 +1,4 @@
+import xml.etree.ElementTree as ET
 from app.content.content_data import ABOUT_ME_PARAGRAPHS, COMMUNITY_CHANNELS
 from flask import Blueprint, render_template, jsonify, redirect, request, session, url_for
 from flask import send_from_directory, current_app
@@ -379,4 +380,66 @@ def google_site_verification():
     return send_from_directory(
         current_app.static_folder,
         'google474c685fde08a1ba.html'
+    )
+
+
+@main_bp.route("/sitemap.xml", methods=["GET"])
+def sitemap():
+    base_url = "https://codelucid.onrender.com"
+
+    # XML sitemap ana elementi
+    urlset = ET.Element(
+        "urlset",
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    )
+
+    added_urls = set()
+
+    # Flask uygulamasındaki kayıtlı URL rotalarını tara
+    for rule in current_app.url_map.iter_rules():
+
+        # Yalnızca ana sitenin herkese açık sayfalarını al
+        if not rule.endpoint.startswith("main."):
+            continue
+
+        # Parametre isteyen URL'leri atla
+        if rule.arguments:
+            continue
+
+        # GET isteği kabul etmeyen rotaları atla
+        if "GET" not in rule.methods:
+            continue
+
+        path = rule.rule
+
+        # Sitemap'e dahil edilmemesi gereken adresler
+        if path in (
+            "/dashboard",
+            "/ads.txt",
+            "/sitemap.xml",
+            "/google474c685fde08a1ba.html"
+        ):
+            continue
+
+        full_url = base_url + path
+
+        # Aynı URL'yi iki kez ekleme
+        if full_url in added_urls:
+            continue
+
+        added_urls.add(full_url)
+
+        url_element = ET.SubElement(urlset, "url")
+        ET.SubElement(url_element, "loc").text = full_url
+
+    # XML çıktısını oluştur
+    xml_content = ET.tostring(
+        urlset,
+        encoding="utf-8",
+        xml_declaration=True
+    )
+
+    return Response(
+        xml_content,
+        mimetype="application/xml"
     )
