@@ -56,7 +56,7 @@ TRANSLATIONS = {
         "lang_tr_title": "Türkçeye geç",
         "back_to_home": "← Ana Sayfaya Dön",
         "back_to_lessons": "← Derslere Dön",
-        "back_to_quiz_lab": "← Quiz Laboratuvarına Dön",
+        "back_to_quiz_lab": "← Soru Laboratuvarı Dön",
         # Quiz arayüzü
         "quiz_question": "Soru",
         "quiz_of": "/",
