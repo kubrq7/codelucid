@@ -1,62 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7091123904156687"
      crossorigin="anonymous"></script>
 
-    <!-- SEO Title -->
     <title>{{ t('site_title') }}</title>
 
-    <!-- SEO Description -->
-    {% if lang == 'tr' %}
-    <meta name="description" content="CodeLucid ile Python, programlama, algoritmalar ve yazılım geliştirme konularını öğren. Eğitim içeriklerini keşfet ve yazılım becerilerini geliştir.">
-    {% else %}
-    <meta name="description" content="Learn Python, programming, algorithms and software development with CodeLucid. Explore educational content and improve your coding skills.">
-    {% endif %}
-
-    <!-- Search Engine Indexing -->
-    <meta name="robots" content="index, follow">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://codelucid.onrender.com{{ request.path }}">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="CodeLucid">
-    <meta property="og:title" content="{{ t('site_title') }}">
-    {% if lang == 'tr' %}
-    <meta property="og:description" content="CodeLucid ile Python, programlama, algoritmalar ve yazılım geliştirme konularını öğren.">
-    <meta property="og:locale" content="tr_TR">
-    {% else %}
-    <meta property="og:description" content="Learn Python, programming, algorithms and software development with CodeLucid.">
-    <meta property="og:locale" content="en_US">
-    {% endif %}
-    <meta property="og:url" content="https://codelucid.onrender.com{{ request.path }}">
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ t('site_title') }}">
-    {% if lang == 'tr' %}
-    <meta name="twitter:description" content="CodeLucid ile Python ve yazılım geliştirmeyi öğren.">
-    {% else %}
-    <meta name="twitter:description" content="Learn Python and software development with CodeLucid.">
-    {% endif %}
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ static_version }}">
 
     {% block head %}{% endblock %}
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
-    <!-- TR / EN dil seçici -->
+    <!-- TR / EN dil seçici (sağ üst) -->
     <div class="lang-switch" role="group" aria-label="{{ t('lang_switch_label') }}">
         <a href="{{ url_for('main.set_language', lang_code='tr', next=request.path) }}"
            class="lang-btn{% if lang == 'tr' %} active{% endif %}"
@@ -65,7 +25,6 @@
            hreflang="tr" lang="tr"
            title="{{ t('lang_tr_title') }}"
            {% if lang == 'tr' %}aria-current="true"{% endif %}>TR</a>
-
         <a href="{{ url_for('main.set_language', lang_code='en', next=request.path) }}"
            class="lang-btn{% if lang == 'en' %} active{% endif %}"
            data-lang="en"
@@ -77,31 +36,59 @@
 
     {% block content %}{% endblock %}
 
-    <!-- Dil verileri ve dil değiştirme -->
+    <!-- Dil verileri (JavaScript metinleri) ve dil değiştirme -->
     <script>
         window.CODELUCID_LANG = {{ lang|tojson }};
         window.I18N = {{ js_i18n|tojson }};
 
         (function () {
-            var buttons = document.querySelectorAll('.lang-btn');
+            var SCROLL_KEY = 'codelucid:scroll:' + window.location.pathname;
 
+            function scroller() { return document.querySelector('.main-content'); }
+
+            // Dil değişince sayfa yenilenir; kaydırma konumu ve (varsa) quiz ilerlemesi korunur
+            function saveScroll() {
+                try {
+                    var inner = scroller();
+                    sessionStorage.setItem(SCROLL_KEY, JSON.stringify({
+                        y: window.pageYOffset || 0,
+                        m: inner ? inner.scrollTop : 0
+                    }));
+                } catch (e) { /* depolama kapalı olabilir */ }
+            }
+
+            function restoreScroll() {
+                try {
+                    var raw = sessionStorage.getItem(SCROLL_KEY);
+                    if (!raw) { return; }
+                    sessionStorage.removeItem(SCROLL_KEY);
+                    var pos = JSON.parse(raw);
+                    window.scrollTo(0, pos.y || 0);
+                    var inner = scroller();
+                    if (inner && pos.m) { inner.scrollTop = pos.m; }
+                } catch (e) { /* yoksay */ }
+            }
+            window.addEventListener('load', restoreScroll);
+
+            var buttons = document.querySelectorAll('.lang-btn');
             for (var i = 0; i < buttons.length; i++) {
                 buttons[i].addEventListener('click', function (event) {
-
+                    // fetch yoksa normal link çalışır (sunucu aynı sayfaya geri yönlendirir)
                     if (!window.fetch) { return; }
-
                     event.preventDefault();
 
                     var target = this.getAttribute('data-lang');
-
                     if (target === window.CODELUCID_LANG) { return; }
 
                     var fallbackUrl = this.href;
+                    saveScroll();
+                    try { document.dispatchEvent(new CustomEvent('codelucid:beforelangchange')); } catch (e) { /* yoksay */ }
 
                     fetch(this.getAttribute('data-set-url'), {
                         credentials: 'same-origin',
                         headers: { 'X-Requested-With': 'fetch' }
                     }).then(function () {
+                        // Aynı sayfayı yenile: adresteki #bölüm korunur
                         window.location.reload();
                     }).catch(function () {
                         window.location.href = fallbackUrl;
@@ -111,11 +98,11 @@
         })();
     </script>
 
-    <!-- Monaco Editor Loader -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+    <!-- Monaco Editor Loader (sayfa yüklenmesini engellemesin diye defer) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
 
     <!-- Main JavaScript -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v={{ static_version }}"></script>
 
     {% block scripts %}{% endblock %}
 

@@ -161,83 +161,19 @@ textarea.code-editor:focus { outline: none; }
 .status-indicator.success { color: var(--accent-olive); }
 .status-indicator.error { color: var(--error); }
 
-
-
 /* ===========================
-   MOBILE
+   ORTAK PARÇALAR
 =========================== */
 
-.menu-toggle{
-    display:none;
-}
-
-@media (max-width:768px){
-
-    .menu-toggle{
-        display:block;
-        position:fixed;
-        top:18px;
-        left:18px;
-        z-index:9999;
-
-        background:#111827;
-        color:white;
-
-        border:none;
-
-        width:46px;
-        height:46px;
-
-        border-radius:10px;
-
-        font-size:24px;
-
-        cursor:pointer;
-    }
-@media (max-width:768px){
-
-    .brand{
-        margin-top:70px;
-    }
-
-}
-
-    .sidebar{
-
-        position:fixed;
-
-        left:-270px;
-
-        top:0;
-
-        height:100vh;
-
-        transition:.3s;
-
-        z-index:999;
-    }
-
-    .sidebar.active{
-
-        left:0;
-
-    }
-
-    .main-content{
-
-        margin-left:0;
-
-        width:100%;
-
-        padding:90px 25px;
-
-    }
-
+.page-nav{
+    max-width:850px;
+    margin:0 auto 14px auto;
 }
 
 .back-button{
     display:inline-block;
     margin:0 auto 20px;
+    padding:6px 0;
     color:#b5c937;
     text-decoration:none;
     font-size:16px;
@@ -248,57 +184,9 @@ textarea.code-editor:focus { outline: none; }
 .back-button:hover{
     color:#d6ec57;
 }
-@media (max-width:768px){
 
-    .container{
-        padding:24px;
-    }
-
-    h1{
-        font-size:36px;
-        line-height:1.2;
-    }
-
-    h2{
-        font-size:28px;
-    }
-
-    h3{
-        font-size:22px;
-    }
-
-    p,
-    li{
-        font-size:18px;
-    }
-
-    pre{
-        font-size:15px;
-    }
-
-}
-
-@media (max-width:768px){
-
-    #learn > div{
-        display:flex !important;
-        flex-direction:column !important;
-        height:auto !important;
-        gap:20px !important;
-    }
-
-    #learn .doc-card{
-        width:100% !important;
-    }
-
-    #codeEditor{
-        min-height:260px !important;
-    }
-
-    #consoleOutput{
-        min-height:180px !important;
-    }
-
+.page-nav .back-button{
+    margin:0;
 }
 
 .quiz-page{
@@ -314,6 +202,11 @@ textarea.code-editor:focus { outline: none; }
     font-size:15px !important;
 }
 
+/* Mobil menü düğmesi ve arka plan perdesi: masaüstünde görünmez */
+.menu-toggle,
+.sidebar-backdrop{
+    display:none;
+}
 
 /* ===========================
    LANGUAGE SWITCH (TR / EN)
@@ -375,17 +268,335 @@ textarea.code-editor:focus { outline: none; }
     cursor:default;
 }
 
+/* ===========================
+   MOBİL (TABLET VE TELEFON)
+=========================== */
+
 @media (max-width:768px){
 
+    /* ---- Dil seçici ---- */
     .lang-switch{
         top:12px;
         right:12px;
     }
 
     .lang-btn{
-        min-width:34px;
-        padding:6px 10px;
+        min-width:36px;
+        padding:8px 10px;
         font-size:11px;
     }
-   
+
+    /* ---- Dashboard: açılır menü ---- */
+    .menu-toggle{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        position:fixed;
+        top:12px;
+        left:12px;
+        z-index:10001;
+        width:46px;
+        height:46px;
+        padding:0;
+        background:#111827;
+        color:#fff;
+        border:1px solid #2D3748;
+        border-radius:10px;
+        font-size:22px;
+        line-height:1;
+        cursor:pointer;
+        -webkit-tap-highlight-color:transparent;
+    }
+
+    .menu-toggle:focus-visible{
+        outline:2px solid #7C9060;
+        outline-offset:2px;
+    }
+
+    .sidebar-backdrop{
+        display:block;
+        position:fixed;
+        inset:0;
+        z-index:999;
+        background:rgba(0, 0, 0, 0.6);
+        opacity:0;
+        visibility:hidden;
+        transition:opacity .3s ease, visibility .3s ease;
+    }
+
+    .sidebar-backdrop.active{
+        opacity:1;
+        visibility:visible;
+    }
+
+    html body .app-shell{
+        width:100%;
+        height:100vh;
+        height:100dvh;
+    }
+
+    html body .sidebar{
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:1000;
+        width:min(84vw, 300px);
+        height:100vh;
+        height:100dvh;
+        padding:20px 16px;
+        overflow-y:auto;
+        transform:translateX(-105%);
+        visibility:hidden;
+        transition:transform .3s ease, visibility .3s ease;
+    }
+
+    html body .sidebar.active{
+        transform:translateX(0);
+        visibility:visible;
+    }
+
+    html body .sidebar .brand{
+        margin-top:56px;
+        margin-bottom:28px;
+    }
+
+    html body .sidebar .nav-btn{
+        padding:15px 14px;
+        font-size:16px;
+        -webkit-tap-highlight-color:transparent;
+    }
+
+    html body .main-content{
+        width:100%;
+        min-width:0;
+        height:100vh;
+        height:100dvh;
+        padding:72px 16px 24px;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    /* ---- Dashboard: içerik ---- */
+    html body .section-container{
+        padding-bottom:48px;
+    }
+
+    html body .doc-title{
+        font-size:24px;
+        line-height:1.3;
+        margin-bottom:20px;
+        padding-left:12px;
+        overflow-wrap:anywhere;
+    }
+
+    html body .doc-subtitle{
+        font-size:18px;
+    }
+
+    html body .doc-card{
+        padding:18px;
+        margin-bottom:18px;
+    }
+
+    html body .doc-text{
+        font-size:15px;
+        line-height:1.7;
+        overflow-wrap:anywhere;
+    }
+
+    html body .doc-code{
+        font-size:13px;
+        padding:12px;
+        overflow-x:auto;
+        white-space:pre;
+        max-width:100%;
+    }
+
+    html body .note-box{
+        padding:18px;
+    }
+
+    html body .doc-card li,
+    html body .doc-card a{
+        overflow-wrap:anywhere;
+    }
+
+    /* Ders ve quiz listeleri */
+    html body .sub-layout{
+        flex-direction:column;
+        height:auto;
+        gap:12px;
+    }
+
+    html body .sub-nav-link{
+        padding:14px 12px;
+        min-height:46px;
+        font-size:15px;
+        overflow-wrap:anywhere;
+    }
+
+    html body #lessons .link-grid,
+    html body #lessons .lesson-links-list{
+        grid-template-columns:1fr !important;
+    }
+
+    html body #quizzes .sub-sidebar{
+        max-height:none !important;
+        overflow-y:visible !important;
+    }
+
+    html body .quiz-page{
+        padding:14px !important;
+    }
+
+    /* Ana sayfa */
+    html body .home-hero{
+        padding:56px 4px 24px;
+    }
+
+    html body .home-title{
+        font-size:clamp(32px, 10vw, 44px);
+        line-height:1.15;
+    }
+
+    html body .home-sub{
+        font-size:17px;
+        margin-bottom:28px;
+    }
+
+    html body .home-cta{
+        width:100%;
+        max-width:340px;
+        padding:16px 24px;
+        font-size:17px;
+    }
+
+    html body .home-footer{
+        padding:28px 8px;
+        margin-top:36px;
+        line-height:1.8;
+    }
+
+    /* Kod Yazarak Öğren: editör ve konsol alt alta */
+    html body .learn-grid{
+        flex-direction:column;
+        height:auto;
+        gap:16px;
+    }
+
+    html body .learn-grid .doc-card{
+        width:100%;
+        min-width:0;
+    }
+
+    html body .editor-box{
+        height:auto;
+        min-height:260px;
+    }
+
+    html body #codeEditor{
+        min-height:260px;
+        font-size:16px;   /* iOS'ta odaklanınca otomatik yakınlaştırmayı önler */
+    }
+
+    html body #lineNumbers{
+        font-size:16px;
+    }
+
+    html body #consoleOutput{
+        min-height:180px;
+        max-height:320px;
+        font-size:14px;
+    }
+
+    html body .run-btn{
+        width:100%;
+        padding:14px 20px;
+    }
+
+    /* ---- Ders sayfaları (/lessons/...) ---- */
+    html body:not(.page-dashboard){
+        padding:64px 12px 28px;
+    }
+
+    html body .container{
+        padding:20px 16px;
+        border-radius:10px;
+        max-width:100%;
+        overflow-wrap:break-word;
+    }
+
+    .container h1{
+        font-size:26px;
+        line-height:1.25;
+        padding-bottom:12px;
+    }
+
+    .container h2{
+        font-size:20px;
+        line-height:1.3;
+        margin-top:26px;
+    }
+
+    .container h3{
+        font-size:18px;
+    }
+
+    .container p,
+    .container li{
+        font-size:16px;
+        line-height:1.7;
+    }
+
+    .container ul,
+    .container ol{
+        padding-left:20px;
+    }
+
+    .container pre{
+        font-size:13px;
+        padding:14px;
+        max-width:100%;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .container p code,
+    .container li code{
+        overflow-wrap:anywhere;
+    }
+
+    .container .important{
+        padding:12px;
+    }
+
+    .page-nav{
+        margin-bottom:10px;
+    }
+}
+
+@media (max-width:480px){
+
+    html body:not(.page-dashboard){
+        padding:60px 10px 24px;
+    }
+
+    html body .main-content{
+        padding:68px 12px 20px;
+    }
+
+    html body .container{
+        padding:16px 12px;
+    }
+
+    .container h1{
+        font-size:22px;
+    }
+
+    .container h2{
+        font-size:18px;
+    }
+
+    .container pre{
+        font-size:12.5px;
+        padding:12px;
+    }
 }

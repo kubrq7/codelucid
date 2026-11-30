@@ -63,9 +63,13 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>03. Advanced Machine Learning Models: Regression, Scaling, and Classification</h1>
-    <p>A comprehensive technical exploration of predictive modeling systems utilizing scikit-learn, scipy, and pandas.</p>
+    <h1>{% if lang == 'tr' %}03. İleri Düzey Makine Öğrenmesi Modelleri: Regresyon, Ölçekleme ve Sınıflandırma{% else %}03. Advanced Machine Learning Models: Regression, Scaling, and Classification{% endif %}</h1>
+    <p>{% if lang == 'tr' %}scikit-learn, scipy ve pandas kullanan tahmine dayalı modelleme sistemlerinin kapsamlı bir teknik incelemesi.{% else %}A comprehensive technical exploration of predictive modeling systems utilizing scikit-learn, scipy, and pandas.{% endif %}</p>
 
     <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
 <span class="keyword">from</span> scipy <span class="keyword">import</span> stats
@@ -75,31 +79,31 @@
 <span class="keyword">from</span> sklearn <span class="keyword">import</span> tree
 <span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</pre>
 
-    <h2>1. Linear Regression & Future Predictions</h2>
-    <p>Linear regression handles tracking correlations and fitting an optimized trendline across numeric variables. The predictive architecture maps relationships via the classical line equation:</p>
+    <h2>{% if lang == 'tr' %}1. Doğrusal Regresyon ve Gelecek Tahminleri{% else %}1. Linear Regression & Future Predictions{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Doğrusal regresyon, sayısal değişkenler arasındaki korelasyonları izler ve bu değişkenlere en uygun eğilim çizgisini uydurur. Tahmin mimarisi, ilişkileri klasik doğru denklemiyle eşler:{% else %}Linear regression handles tracking correlations and fitting an optimized trendline across numeric variables. The predictive architecture maps relationships via the classical line equation:{% endif %}</p>
     $$y = mx + c$$
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Executive Linear Regression Training & R-Correlation ---"</span>)
 
-<span class="comment"># Data: Car Age (x) vs Registered Max Speed (y)</span>
+<span class="comment">{% if lang == 'tr' %}# Veri: Araç Yaşı (x) ve Kayıtlı Maksimum Hız (y){% else %}# Data: Car Age (x) vs Registered Max Speed (y){% endif %}</span>
 car_age = [<span class="number">5</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">7</span>, <span class="number">2</span>, <span class="number">17</span>, <span class="number">2</span>, <span class="number">9</span>, <span class="number">4</span>, <span class="number">11</span>, <span class="number">12</span>, <span class="number">9</span>, <span class="number">6</span>]
 car_speed = [<span class="number">99</span>, <span class="number">86</span>, <span class="number">87</span>, <span class="number">88</span>, <span class="number">111</span>, <span class="number">86</span>, <span class="number">103</span>, <span class="number">87</span>, <span class="number">94</span>, <span class="number">78</span>, <span class="number">77</span>, <span class="number">85</span>, <span class="number">86</span>]
 
-<span class="comment"># linregress calculates the slope, intercept, and the critical r-correlation coefficient</span>
+<span class="comment">{% if lang == 'tr' %}# linregress; eğimi, kesişim noktasını ve kritik r korelasyon katsayısını hesaplar{% else %}# linregress calculates the slope, intercept, and the critical r-correlation coefficient{% endif %}</span>
 slope, intercept, r_value, p_value, std_err = stats.linregress(car_age, car_speed)
 
-<span class="comment"># Naming correlation validity: r ranges from -1 to 1. 0 means no relationship.</span>
-<span class="keyword">print</span>(<span class="string">f"R-Correlation Coefficient: {r_value:.4f}"</span>) <span class="comment"># Approx -0.76 indicates strong negative correlation</span>
+<span class="comment">{% if lang == 'tr' %}# Korelasyon geçerliliğini adlandırma: r, -1 ile 1 arasında değişir. 0 ilişki olmadığı anlamına gelir.{% else %}# Naming correlation validity: r ranges from -1 to 1. 0 means no relationship.{% endif %}</span>
+<span class="keyword">print</span>(<span class="string">f"R-Correlation Coefficient: {r_value:.4f}"</span>) <span class="comment">{% if lang == 'tr' %}# Yaklaşık -0,76 güçlü bir negatif korelasyonu gösterir{% else %}# Approx -0.76 indicates strong negative correlation{% endif %}</span>
 
-<span class="comment"># Prediction function using the mathematical line equation</span>
+<span class="comment">{% if lang == 'tr' %}# Matematiksel doğru denklemini kullanan tahmin fonksiyonu{% else %}# Prediction function using the mathematical line equation{% endif %}</span>
 <span class="keyword">def</span> <span class="text">predict_speed_by_age</span>(age):
     <span class="keyword">return</span> slope * age + intercept
 
-<span class="comment"># Predicting a 10-year old vehicle speed threshold</span>
+<span class="comment">{% if lang == 'tr' %}# 10 yaşındaki bir aracın hız eşiğini tahmin etme{% else %}# Predicting a 10-year old vehicle speed threshold{% endif %}</span>
 predicted_speed_10 = predict_speed_by_age(<span class="number">10</span>)
 <span class="keyword">print</span>(<span class="string">f"Predicted speed of a 10-year-old vehicle: {predicted_speed_10:.2f} km/h"</span>)
 
-<span class="comment"># Visualizing regression line mapping over scatter points</span>
+<span class="comment">{% if lang == 'tr' %}# Regresyon çizgisinin dağılım noktaları üzerindeki eşlemesini görselleştirme{% else %}# Visualizing regression line mapping over scatter points{% endif %}</span>
 plt.figure(figsize=(<span class="number">6</span>, <span class="number">4</span>))
 plt.scatter(car_age, car_speed, color=<span class="string">"blue"</span>, label=<span class="string">"Original Data"</span>)
 regression_line_model = list(map(predict_speed_by_age, car_age))
@@ -109,53 +113,53 @@ plt.title(<span class="string">"Age vs Speed Linear Regression"</span>)
 plt.savefig(<span class="string">"07_linear_regression.png"</span>, dpi=<span class="number">300</span>)
 plt.close()</pre>
 
-    <h2>2. Multiple Regression Analysis</h2>
-    <p>Multiple regression establishes structural predictive lines when a target variable depends on more than one independent feature framework.</p>
+    <h2>{% if lang == 'tr' %}2. Çoklu Regresyon Analizi{% else %}2. Multiple Regression Analysis{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Çoklu regresyon, hedef değişken birden fazla bağımsız özelliğe bağlı olduğunda yapısal tahmin çizgileri oluşturur.{% else %}Multiple regression establishes structural predictive lines when a target variable depends on more than one independent feature framework.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 2. Executing Multiple Regression Models ---"</span>)
 
-<span class="comment"># Simulating data.csv internal structure for standalone execution safety</span>
+<span class="comment">{% if lang == 'tr' %}# Bağımsız çalıştırma güvenliği için data.csv iç yapısını simüle etme{% else %}# Simulating data.csv internal structure for standalone execution safety{% endif %}</span>
 car_dataframe = pd.DataFrame({
     <span class="string">'Weight'</span>: [<span class="number">790</span>, <span class="number">1160</span>, <span class="number">929</span>, <span class="number">865</span>, <span class="number">1140</span>, <span class="number">929</span>, <span class="number">1109</span>, <span class="number">1365</span>, <span class="number">1112</span>, <span class="number">1150</span>, <span class="number">980</span>, <span class="number">990</span>],
     <span class="string">'Volume'</span>: [<span class="number">1000</span>, <span class="number">1200</span>, <span class="number">1000</span>, <span class="number">900</span>, <span class="number">1500</span>, <span class="number">1000</span>, <span class="number">1400</span>, <span class="number">1500</span>, <span class="number">1500</span>, <span class="number">1600</span>, <span class="number">1100</span>, <span class="number">1300</span>],
     <span class="string">'CO2'</span>: [<span class="number">99</span>, <span class="number">95</span>, <span class="number">95</span>, <span class="number">90</span>, <span class="number">105</span>, <span class="number">105</span>, <span class="number">90</span>, <span class="number">92</span>, <span class="number">98</span>, <span class="number">99</span>, <span class="number">99</span>, <span class="number">101</span>]
 })
 
-<span class="comment"># Splitting independent input features (X) from the dependent target column (y)</span>
+<span class="comment">{% if lang == 'tr' %}# Bağımsız girdi özelliklerini (X) bağımlı hedef sütundan (y) ayırma{% else %}# Splitting independent input features (X) from the dependent target column (y){% endif %}</span>
 X_features = car_dataframe[[<span class="string">'Weight'</span>, <span class="string">'Volume'</span>]]
 y_target = car_dataframe[<span class="string">'CO2'</span>]
 
-<span class="comment"># Instantiating the LinearRegression object engine from Sklearn</span>
+<span class="comment">{% if lang == 'tr' %}# Sklearn'den LinearRegression nesne motorunu oluşturma{% else %}# Instantiating the LinearRegression object engine from Sklearn{% endif %}</span>
 multiple_regr_model = linear_model.LinearRegression()
 multiple_regr_model.fit(X_features, y_target)
 
-<span class="comment"># Coefficients tell us how changing one feature affects the target</span>
+<span class="comment">{% if lang == 'tr' %}# Katsayılar, bir özelliği değiştirmenin hedefi nasıl etkilediğini söyler{% else %}# Coefficients tell us how changing one feature affects the target{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Feature Coefficients [Weight, Volume]: {multiple_regr_model.coef_}"</span>)
 
-<span class="comment"># Predicting CO2 metrics for a vehicle weighting 2300kg with an engine volume of 1300cm3</span>
+<span class="comment">{% if lang == 'tr' %}# 2300 kg ağırlığında ve 1300 cm3 motor hacmine sahip bir aracın CO2 değerlerini tahmin etme{% else %}# Predicting CO2 metrics for a vehicle weighting 2300kg with an engine volume of 1300cm3{% endif %}</span>
 predicted_co2 = multiple_regr_model.predict([[<span class="number">2300</span>, <span class="number">1300</span>]])
 <span class="keyword">print</span>(<span class="string">f"Predicted CO2 Emission Metrics: {predicted_co2[0]:.4f} g/km"</span>)</pre>
 
-    <h2>3. Data Scaling, Train/Test Validation, & Decision Trees</h2>
+    <h2>{% if lang == 'tr' %}3. Veri Ölçekleme, Eğitim/Test Doğrulaması ve Karar Ağaçları{% else %}3. Data Scaling, Train/Test Validation, & Decision Trees{% endif %}</h2>
     
-    <h3>A) Data Scaling</h3>
-    <p>When dataset features encompass drastically unaligned scales (e.g., Weights averaging 1500 against Volumes averaging 1.2), gradient-descent algorithms struggle to optimize parameters. The <code>StandardScaler</code> structural infrastructure normalizes features to a uniform distribution where mean $\mu = 0$ and standard deviation $\sigma = 1$.</p>
+    <h3>{% if lang == 'tr' %}A) Veri Ölçekleme{% else %}A) Data Scaling{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Veri kümesi özellikleri birbiriyle kökten uyumsuz ölçekler içerdiğinde (ör. ortalaması 1500 olan Ağırlıklar ile ortalaması 1,2 olan Hacimler), gradyan iniş algoritmaları parametreleri optimize etmekte zorlanır. <code>StandardScaler</code> yapısal altyapısı, özellikleri ortalaması $\mu = 0$ ve standart sapması $\sigma = 1$ olan tekdüze bir dağılıma normalleştirir.{% else %}When dataset features encompass drastically unaligned scales (e.g., Weights averaging 1500 against Volumes averaging 1.2), gradient-descent algorithms struggle to optimize parameters. The <code>StandardScaler</code> structural infrastructure normalizes features to a uniform distribution where mean $\mu = 0$ and standard deviation $\sigma = 1$.{% endif %}</p>
 
-    <h3>B) Train/Test Split Methodology</h3>
-    <p>To explicitly counter model overfitting risks, production validation sets partition data. Training subsets (e.g., 80%) educate predictive engines, while completely separate testing layers (e.g., 20%) act as unseen test telemetry pools to grade operational generalization performance.</p>
+    <h3>{% if lang == 'tr' %}B) Eğitim/Test Ayırma Yöntemi{% else %}B) Train/Test Split Methodology{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Modelin aşırı öğrenme (overfitting) risklerine karşı koymak için, üretim doğrulama kümeleri veriyi böler. Eğitim alt kümeleri (ör. %80) tahmin motorlarını eğitirken, tamamen ayrı test katmanları (ör. %20) operasyonel genelleme performansını derecelendiren, daha önce görülmemiş test verisi havuzları olarak görev yapar.{% else %}To explicitly counter model overfitting risks, production validation sets partition data. Training subsets (e.g., 80%) educate predictive engines, while completely separate testing layers (e.g., 20%) act as unseen test telemetry pools to grade operational generalization performance.{% endif %}</p>
 
-    <h3>C) Decision Trees & Confusion Matrices</h3>
-    <p>Decision tree models dynamically route input observations down localized conditional feature branch questions until reaching localized logical classification leaves. Performance optimization checks are routinely plotted via tabular <strong>Confusion Matrices</strong>, sorting predictions across True Positives versus False Negatives grids.</p>
+    <h3>{% if lang == 'tr' %}C) Karar Ağaçları ve Karışıklık Matrisleri{% else %}C) Decision Trees & Confusion Matrices{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Karar ağacı modelleri, girdi gözlemlerini yerel koşullu özellik dalı sorularından geçirerek mantıksal sınıflandırma yapraklarına ulaşana kadar dinamik olarak yönlendirir. Performans optimizasyonu kontrolleri, tahminleri Doğru Pozitifler ve Yanlış Negatifler ızgaralarına ayıran tablo biçimli <strong>Karışıklık Matrisleri (Confusion Matrix)</strong> ile düzenli olarak çizilir.{% else %}Decision tree models dynamically route input observations down localized conditional feature branch questions until reaching localized logical classification leaves. Performance optimization checks are routinely plotted via tabular <strong>Confusion Matrices</strong>, sorting predictions across True Positives versus False Negatives grids.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 3. Scaling & Advanced Model Architecture Overview ---"</span>)
 
-<span class="comment"># --- DATA SCALING EXECUTION ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- VERİ ÖLÇEKLEME UYGULAMASI ---{% else %}# --- DATA SCALING EXECUTION ---{% endif %}</span>
 scale_engine = StandardScaler()
 scaled_X = scale_engine.fit_transform(X_features)
 <span class="keyword">print</span>(<span class="string">f"First scaled entry array row: {scaled_X[0]}"</span>)
 
-<span class="comment"># --- DECISION TREE CLASSIFIER CONFIGURATION ---</span>
-<span class="comment"># Sample structural initialization of a mock classifier tree structure</span>
+<span class="comment">{% if lang == 'tr' %}# --- KARAR AĞACI SINIFLANDIRICI YAPILANDIRMASI ---{% else %}# --- DECISION TREE CLASSIFIER CONFIGURATION ---{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# Sahte bir sınıflandırıcı ağaç yapısının örnek yapısal başlatılması{% else %}# Sample structural initialization of a mock classifier tree structure{% endif %}</span>
 mock_features = [[<span class="number">0</span>, <span class="number">0</span>], [<span class="number">1</span>, <span class="number">1</span>], [<span class="number">2</span>, <span class="number">2</span>]]
 mock_labels = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>]
 tree_classifier = tree.DecisionTreeClassifier()

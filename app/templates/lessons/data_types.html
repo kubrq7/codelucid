@@ -59,11 +59,15 @@
             margin: 20px 0;
         }
     </style>
-<div class="container">
-    <h1>03. Comprehensive Map of Built-in Data Types in Python</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. The Python Data Type Map</h2>
-    <p>Python has several built-in data types grouped into specific categories. You can check the data type of any object by passing it into the <code>type()</code> function.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}03. Python'daki Yerleşik Veri Tiplerinin Kapsamlı Haritası{% else %}03. Comprehensive Map of Built-in Data Types in Python{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Python Veri Tipi Haritası{% else %}1. The Python Data Type Map{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python'da belirli kategorilerde gruplanmış birçok yerleşik veri tipi vardır. Herhangi bir nesnenin veri tipini <code>type()</code> fonksiyonuna vererek kontrol edebilirsiniz.{% else %}Python has several built-in data types grouped into specific categories. You can check the data type of any object by passing it into the <code>type()</code> function.{% endif %}</p>
     
     <pre>
 1. Text Type:     str
@@ -75,38 +79,38 @@
 7. Binary Types:  bytes, bytearray, memoryview
 8. None Type:     NoneType</pre>
     
-    <p>Quick verification example:</p>
+    <p>{% if lang == 'tr' %}Hızlı doğrulama örneği:{% else %}Quick verification example:{% endif %}</p>
     <pre>x = 2
 print(type(x))  # Output: &lt;class 'int'&gt;</pre>
 
-    <h2>2. Detailed Category Examples</h2>
+    <h2>{% if lang == 'tr' %}2. Ayrıntılı Kategori Örnekleri{% else %}2. Detailed Category Examples{% endif %}</h2>
 
-    <h3>Category A: Text & Numeric Types</h3>
-    <p>Fundamental types for storing words, whole numbers, decimals, and imaginary coordinates.</p>
+    <h3>{% if lang == 'tr' %}Kategori A: Metin ve Sayısal Tipler{% else %}Category A: Text & Numeric Types{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Kelimeleri, tam sayıları, ondalıklı sayıları ve sanal koordinatları saklamak için temel tipler.{% else %}Fundamental types for storing words, whole numbers, decimals, and imaginary coordinates.{% endif %}</p>
     <pre>string_data = "Hello World"  # str: Textual data enclosed in quotes
 integer_data = 20            # int: Whole numbers without decimals
 float_data = 20.5            # float: Numbers containing decimal points
 complex_data = 1j            # complex: Written with a "j" as the imaginary part</pre>
 
-    <h3>Category B: Sequence Types</h3>
-    <p>Used to store multiple values in an ordered format.</p>
+    <h3>{% if lang == 'tr' %}Kategori B: Dizi (Sequence) Tipleri{% else %}Category B: Sequence Types{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Birden fazla değeri sıralı bir biçimde saklamak için kullanılır.{% else %}Used to store multiple values in an ordered format.{% endif %}</p>
     <pre>my_list = ["apple", "banana", "cherry"]   # list: Mutable (changeable) and ordered collection
 my_tuple = ("apple", "banana", "cherry")  # tuple: Immutable (unchangeable) and ordered collection
 my_range = range(6)                       # range: Generates a fixed sequence of numbers</pre>
 
-    <h3>Category C: Mapping & Set Types</h3>
-    <p>Used to store collections of unique items or key-value structures.</p>
+    <h3>{% if lang == 'tr' %}Kategori C: Eşleme (Mapping) ve Küme Tipleri{% else %}Category C: Mapping & Set Types{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Benzersiz öğelerden oluşan koleksiyonları veya anahtar-değer yapılarını saklamak için kullanılır.{% else %}Used to store collections of unique items or key-value structures.{% endif %}</p>
     <pre>my_dict = {"name": "John", "age": 36}              # dict: Changeable key-value pairs
 my_set = {"apple", "banana", "cherry"}             # set: Unordered, unindexed, unique items
 my_frozenset = frozenset({"apple", "banana"})      # frozenset: An unchangeable (immutable) version of a set</pre>
 
-    <h3>Category D: Boolean & Special Types</h3>
-    <p>Used for condition logic handling and representing empty states.</p>
+    <h3>{% if lang == 'tr' %}Kategori D: Boolean ve Özel Tipler{% else %}Category D: Boolean & Special Types{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Koşul mantığını yönetmek ve boş durumları temsil etmek için kullanılır.{% else %}Used for condition logic handling and representing empty states.{% endif %}</p>
     <pre>is_active = True       # bool: Represents logical state: True or False
 empty_value = None      # NoneType: A special constant representing the absence of a value</pre>
 
-    <h3>Category E: Binary Types</h3>
-    <p>Used to manipulate raw binary data/bytes of information.</p>
+    <h3>{% if lang == 'tr' %}Kategori E: İkili (Binary) Tipler{% else %}Category E: Binary Types{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Ham ikili veriyi/baytları işlemek için kullanılır.{% else %}Used to manipulate raw binary data/bytes of information.{% endif %}</p>
     <pre>binary_bytes = b"Hello"                # bytes: Immutable sequence of bytes
 binary_array = bytearray(5)             # bytearray: Mutable sequence of bytes
 binary_view = memoryview(bytes(5))      # memoryview: Directly accesses internal object buffers</pre>

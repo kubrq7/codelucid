@@ -60,25 +60,29 @@
     }
 </style>
 
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>19. Master Guide to PIP Package Manager and Robust Exception Handling</h1>
+    <h1>{% if lang == 'tr' %}19. PIP Paket Yöneticisi ve Sağlam İstisna Yönetimi İçin Ustalık Rehberi{% else %}19. Master Guide to PIP Package Manager and Robust Exception Handling{% endif %}</h1>
 
-    <h2>PART 1: The PIP Package Manager (Terminal Commands & Usage)</h2>
-    <p>PIP is the official package installer for Python, connecting to the PyPI registry. Below are the vital terminal CLI operations (Execute these in your terminal shell):</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 1: PIP Paket Yöneticisi (Terminal Komutları ve Kullanım){% else %}PART 1: The PIP Package Manager (Terminal Commands & Usage){% endif %}</h2>
+    <p>{% if lang == 'tr' %}PIP, PyPI kayıt defterine bağlanan Python'un resmî paket yükleyicisidir. Aşağıda hayati terminal (CLI) işlemleri yer almaktadır (Bunları terminal kabuğunuzda çalıştırın):{% else %}PIP is the official package installer for Python, connecting to the PyPI registry. Below are the vital terminal CLI operations (Execute these in your terminal shell):{% endif %}</p>
     <ul>
-        <li><strong>Check version:</strong> <code>pip --version</code></li>
-        <li><strong>Install package:</strong> <code>pip install camelcase</code></li>
-        <li><strong>Uninstall package:</strong> <code>pip uninstall camelcase</code></li>
-        <li><strong>List active environment packages:</strong> <code>pip list</code></li>
+        <li>{% if lang == 'tr' %}<strong>Sürümü kontrol et:</strong> <code>pip --version</code>{% else %}<strong>Check version:</strong> <code>pip --version</code>{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Paket yükle:</strong> <code>pip install camelcase</code>{% else %}<strong>Install package:</strong> <code>pip install camelcase</code>{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Paketi kaldır:</strong> <code>pip uninstall camelcase</code>{% else %}<strong>Uninstall package:</strong> <code>pip uninstall camelcase</code>{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Aktif ortamdaki paketleri listele:</strong> <code>pip list</code>{% else %}<strong>List active environment packages:</strong> <code>pip list</code>{% endif %}</li>
     </ul>
 
-    <h3>Advanced Industry Practice: Dependency Management</h3>
+    <h3>{% if lang == 'tr' %}İleri Düzey Sektör Uygulaması: Bağımlılık Yönetimi{% else %}Advanced Industry Practice: Dependency Management{% endif %}</h3>
     <ul>
-        <li><strong>Generate list of dependencies:</strong> <code>pip freeze &gt; requirements.txt</code></li>
-        <li><strong>Install from requirements file:</strong> <code>pip install -r requirements.txt</code></li>
+        <li>{% if lang == 'tr' %}<strong>Bağımlılık listesi oluştur:</strong> <code>pip freeze &gt; requirements.txt</code>{% else %}<strong>Generate list of dependencies:</strong> <code>pip freeze &gt; requirements.txt</code>{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Requirements dosyasından yükle:</strong> <code>pip install -r requirements.txt</code>{% else %}<strong>Install from requirements file:</strong> <code>pip install -r requirements.txt</code>{% endif %}</li>
     </ul>
 
-    <pre><span class="comment"># --- Consuming an Installed Package Example ---</span>
+    <pre><span class="comment">{% if lang == 'tr' %}# --- Yüklü Bir Paketi Kullanma Örneği ---{% else %}# --- Consuming an Installed Package Example ---{% endif %}</span>
 <span class="keyword">try</span>:
     <span class="keyword">import</span> camelcase
     formatter = camelcase.CamelCase()
@@ -87,14 +91,14 @@
 <span class="keyword">except</span> <span class="keyword">ImportError</span>:
     <span class="keyword">print</span>(<span class="string">"[SYSTEM NOTE] Package 'camelcase' is not installed in this environment."</span>)</pre>
 
-    <h2>PART 2: The Robust Exception Handling Engine (try-except-else-finally)</h2>
-    <p>Exception handling ensures your code can intercept operational errors gracefully instead of crashing the interpreter abruptly.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 2: Sağlam İstisna Yönetimi Motoru (try-except-else-finally){% else %}PART 2: The Robust Exception Handling Engine (try-except-else-finally){% endif %}</h2>
+    <p>{% if lang == 'tr' %}İstisna yönetimi, kodunuzun yorumlayıcıyı aniden çökertmek yerine operasyonel hataları zarifçe yakalayabilmesini sağlar.{% else %}Exception handling ensures your code can intercept operational errors gracefully instead of crashing the interpreter abruptly.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- Structural Execution Flow Control Matrix ---"</span>)
 
-<span class="comment"># A) Handling Targeted Specific Exceptions vs Fallbacks</span>
+<span class="comment">{% if lang == 'tr' %}# A) Belirli İstisnaları Yakalama ve Yedek (Fallback) Yöntemler{% else %}# A) Handling Targeted Specific Exceptions vs Fallbacks{% endif %}</span>
 <span class="keyword">try</span>:
-    <span class="comment"># Triggering an intentional error (NameError) by referencing an undefined variable</span>
+    <span class="comment">{% if lang == 'tr' %}# Tanımsız bir değişkene başvurarak kasıtlı bir hata (NameError) tetikleme{% else %}# Triggering an intentional error (NameError) by referencing an undefined variable{% endif %}</span>
     <span class="keyword">print</span>(undefined_workspace_variable)
 <span class="keyword">except</span> <span class="keyword">NameError</span> <span class="keyword">as</span> name_err:
     <span class="keyword">print</span>(<span class="string">f"[INTERCEPTED] A strict Variable Lookup Error occurred: {</span>name_err<span class="string">}"</span>)
@@ -103,22 +107,24 @@
 <span class="keyword">except</span> <span class="keyword">Exception</span> <span class="keyword">as</span> global_err:
     <span class="keyword">print</span>(<span class="string">f"[FALLBACK] An unclassified high-level exception occurred: {</span>global_err<span class="string">}"</span>)</pre>
 
-    <pre><span class="comment"># B) Complete Architecture Sequence (try -> except -> else -> finally)</span>
+    <pre><span class="comment">{% if lang == 'tr' %}# B) Tam Mimari Sıralaması (try -> except -> else -> finally){% else %}# B) Complete Architecture Sequence (try -> except -> else -> finally){% endif %}</span>
 <span class="keyword">try</span>:
     computed_vector = <span class="number">100</span> / <span class="number">4</span>
     <span class="keyword">print</span>(<span class="string">f"Calculated Target Vector: {</span>computed_vector<span class="string">}"</span>)
 <span class="keyword">except</span> <span class="keyword">ZeroDivisionError</span>:
     <span class="keyword">print</span>(<span class="string">"[ERROR] Mathematical division by zero aborted."</span>)
 <span class="keyword">not</span> <span class="keyword">else</span>:
-    <span class="comment"># Executes ONLY if the try block encounters absolutely zero exceptions</span>
+    <span class="comment">{% if lang == 'tr' %}# YALNIZCA try bloğu hiçbir istisnayla karşılaşmazsa çalışır{% else %}# Executes ONLY if the try block encounters absolutely zero exceptions{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">"[SUCCESS] No errors triggered. Executing post-computation sequence."</span>)
 <span class="keyword">finally</span>:
-    <span class="comment"># Executes ALWAYS, completely independent of previous success or crash states</span>
+    <span class="comment">{% if lang == 'tr' %}# Önceki başarı veya çökme durumlarından bağımsız olarak HER ZAMAN çalışır{% else %}# Executes ALWAYS, completely independent of previous success or crash states{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">"[CLEANUP] Flushing calculation pipelines. Sequence complete."</span>)</pre>
 
-    <pre><span class="comment"># C) Resource Safety (Optimized via Context Manager 'with')
+    <pre><span class="comment">{% if lang == 'tr' %}# C) Kaynak Güvenliği (Bağlam Yöneticisi 'with' ile Optimize Edilmiş)
+# DÜZELTİLDİ: Savunmasız elle aç/kapat işlemi ve iç içe try-finally yapısı 'with open()' ile değiştirildi.
+# Bağlam yöneticisi, akışın kapatılmasını tüm koşullarda otomatik ve güvenli şekilde yönetir.{% else %}# C) Resource Safety (Optimized via Context Manager 'with')
 # FIXED: Replaced vulnerable manual open/close and nested try-finally with 'with open()'.
-# The context manager automatically handles closing the stream safely under all conditions.</span>
+# The context manager automatically handles closing the stream safely under all conditions.{% endif %}</span>
 <span class="keyword">try</span>:
     <span class="keyword">with</span> <span class="keyword">open</span>(<span class="string">"runtime_log.txt"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> file_stream:
         file_stream.write(<span class="string">"Telemetry stream transmission checkpoint."</span>)
@@ -128,32 +134,32 @@
 <span class="keyword">except</span> <span class="keyword">FileNotFoundError</span>:
     <span class="keyword">print</span>(<span class="string">"[DISK ERROR] Targeted document path does not exist."</span>)</pre>
 
-    <h2>PART 3: Intentional Exception Propagation (raise Keyword)</h2>
-    <p>Programmers use the <code>raise</code> statement to manually enforce operational boundaries.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 3: Kasıtlı İstisna Yayma (raise Anahtar Kelimesi){% else %}PART 3: Intentional Exception Propagation (raise Keyword){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Programcılar, operasyonel sınırları elle uygulamak için <code>raise</code> deyimini kullanır.{% else %}Programmers use the <code>raise</code> statement to manually enforce operational boundaries.{% endif %}</p>
 
     <pre><span class="keyword">def</span> validate_system_threshold(metric_value: <span class="keyword">int</span>):
-    <span class="comment"># Validation Rule 1: Structural Boundary Range Verification</span>
+    <span class="comment">{% if lang == 'tr' %}# Doğrulama Kuralı 1: Yapısal Sınır Aralığı Doğrulaması{% else %}# Validation Rule 1: Structural Boundary Range Verification{% endif %}</span>
     <span class="keyword">if</span> metric_value &lt; <span class="number">0</span>:
         <span class="keyword">raise</span> <span class="keyword">ValueError</span>(<span class="string">"Metric failure: Value cannot drop below zero boundaries."</span>)
     
-    <span class="comment"># Validation Rule 2: Datatype Format Verification</span>
+    <span class="comment">{% if lang == 'tr' %}# Doğrulama Kuralı 2: Veri Tipi Biçimi Doğrulaması{% else %}# Validation Rule 2: Datatype Format Verification{% endif %}</span>
     <span class="keyword">if</span> <span class="keyword">not</span> <span class="keyword">isinstance</span>(metric_value, <span class="keyword">int</span>):
         <span class="keyword">raise</span> <span class="keyword">TypeError</span>(<span class="string">"System allocation failure: Input parameters must be strictly integers."</span>)
     
     <span class="keyword">return</span> <span class="string">f"Metric checkpoint passed: {</span>metric_value<span class="string">}"</span>
 
-<span class="comment"># FIXED: Separated execution paths so that a raised exception doesn't prevent subsequent tests.</span>
+<span class="comment">{% if lang == 'tr' %}# DÜZELTİLDİ: Yürütme yolları ayrılarak, fırlatılan bir istisnanın sonraki testleri engellemesi önlendi.{% else %}# FIXED: Separated execution paths so that a raised exception doesn't prevent subsequent tests.{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"\n--- Running Isolated Validation Tests ---"</span>)
 
-<span class="comment"># Test Run A: Valid Input Evaluation</span>
+<span class="comment">{% if lang == 'tr' %}# Test Çalıştırması A: Geçerli Girdi Değerlendirmesi{% else %}# Test Run A: Valid Input Evaluation{% endif %}</span>
 <span class="keyword">try</span>:
     <span class="keyword">print</span>(validate_system_threshold(<span class="number">45</span>))   
 <span class="keyword">except</span> (<span class="keyword">ValueError</span>, <span class="keyword">TypeError</span>) <span class="keyword">as</span> boundary_exception:
     <span class="keyword">print</span>(<span class="string">f"[TRAPPED TEST A] Caught unexpected exception: {</span>boundary_exception<span class="string">}"</span>)
 
-<span class="comment"># Test Run B: Boundary Violation Input Evaluation (Intentional Trigger)</span>
+<span class="comment">{% if lang == 'tr' %}# Test Çalıştırması B: Sınır İhlali Girdi Değerlendirmesi (Kasıtlı Tetikleme){% else %}# Test Run B: Boundary Violation Input Evaluation (Intentional Trigger){% endif %}</span>
 <span class="keyword">try</span>:
-    <span class="keyword">print</span>(validate_system_threshold(-<span class="number">12</span>))  <span class="comment"># Throws ValueError cleanly</span>
+    <span class="keyword">print</span>(validate_system_threshold(-<span class="number">12</span>))  <span class="comment">{% if lang == 'tr' %}# ValueError'u temiz biçimde fırlatır{% else %}# Throws ValueError cleanly{% endif %}</span>
 <span class="keyword">except</span> (<span class="keyword">ValueError</span>, <span class="keyword">TypeError</span>) <span class="keyword">as</span> boundary_exception:
     <span class="keyword">print</span>(<span class="string">f"[TRAPPED TEST B] Custom validation block caught expected error: {</span>boundary_exception<span class="string">}"</span>)</pre>
 </div>

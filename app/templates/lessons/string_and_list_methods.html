@@ -55,23 +55,27 @@
         .string { color: #9ece6a; }
         .number { color: #ff9e64; }
     </style>
-<div class="container">
-    <h1>01. Python Core Reference Unit - String & List Methods</h1>
-    <p>A comprehensive master cheat sheet detailing production-grade string transformation algorithms, validation routines, list sequence manipulation, and memory management mechanics.</p>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Advanced String Manipulation & Formatting Methods</h2>
-    <p><strong>Academic Overview:</strong></p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}01. Python Çekirdek Başvuru Ünitesi - String ve Liste Metotları{% else %}01. Python Core Reference Unit - String & List Methods{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Üretim düzeyinde string dönüştürme algoritmalarını, doğrulama rutinlerini, liste dizisi düzenlemelerini ve bellek yönetimi mekaniklerini ayrıntılı biçimde anlatan kapsamlı bir ana kopya kâğıdı.{% else %}A comprehensive master cheat sheet detailing production-grade string transformation algorithms, validation routines, list sequence manipulation, and memory management mechanics.{% endif %}</p>
+
+    <h2>{% if lang == 'tr' %}1. Gelişmiş String Düzenleme ve Biçimlendirme Metotları{% else %}1. Advanced String Manipulation & Formatting Methods{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Immutability Fact:</strong> Python strings are strictly immutable sequences. Every modification method yields a brand-new string allocated in memory rather than transforming the existing sequence in place.</li>
-        <li><strong>Casing Paradigms:</strong> <code>.title()</code> dynamically capitalizes the first letter of every isolated token word, whereas <code>.capitalize()</code> handles sentence-level orchestration by restricting uppercase formatting strictly to index 0.</li>
+        <li>{% if lang == 'tr' %}<strong>Değiştirilemezlik Gerçeği:</strong> Python string'leri kesinlikle değiştirilemez (immutable) dizilerdir. Her değiştirme metodu, mevcut diziyi yerinde dönüştürmek yerine bellekte ayrılmış yepyeni bir string üretir.{% else %}<strong>Immutability Fact:</strong> Python strings are strictly immutable sequences. Every modification method yields a brand-new string allocated in memory rather than transforming the existing sequence in place.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Büyük/Küçük Harf Yaklaşımları:</strong> <code>.title()</code> ayrı her kelimenin ilk harfini dinamik olarak büyük yapar; <code>.capitalize()</code> ise büyük harf biçimlendirmesini yalnızca 0. indekse sınırlayarak cümle düzeyinde çalışır.{% else %}<strong>Casing Paradigms:</strong> <code>.title()</code> dynamically capitalizes the first letter of every isolated token word, whereas <code>.capitalize()</code> handles sentence-level orchestration by restricting uppercase formatting strictly to index 0.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: String Manipulation & Formatting ---"</span>)
 
 raw_title = <span class="string">"   coDding bY kÜbra - python backend deVelopment   "</span>
 
-<span class="comment"># 1. Stripping whitespaces and converting case structures</span>
-clean_title = raw_title.strip() <span class="comment"># Removes leading/trailing spaces</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Boşlukları temizleme ve harf biçimlerini dönüştürme{% else %}# 1. Stripping whitespaces and converting case structures{% endif %}</span>
+clean_title = raw_title.strip() <span class="comment">{% if lang == 'tr' %}# Baştaki/sondaki boşlukları kaldırır{% else %}# Removes leading/trailing spaces{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Strip] Cleaned: '{clean_title}'"</span>)
 
 upper_title = clean_title.upper()
@@ -83,108 +87,108 @@ lower_title = clean_title.lower()
 swap_title = clean_title.swapcase()
 <span class="keyword">print</span>(<span class="string">f"[Swapcase] Swapped Cases: {swap_title}"</span>)
 
-title_case = clean_title.title() <span class="comment"># Capitalizes first letter of each word</span>
+title_case = clean_title.title() <span class="comment">{% if lang == 'tr' %}# Her kelimenin ilk harfini büyük yapar{% else %}# Capitalizes first letter of each word{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Title] Title Case: {title_case}"</span>)
 
-capitalize_case = clean_title.capitalize() <span class="comment"># Only capitalizes the very first letter</span>
+capitalize_case = clean_title.capitalize() <span class="comment">{% if lang == 'tr' %}# Yalnızca en baştaki harfi büyük yapar{% else %}# Only capitalizes the very first letter{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Capitalize] Capitalized: {capitalize_case}"</span>)
 
-<span class="comment"># 2. String Alignment and Padding</span>
+<span class="comment">{% if lang == 'tr' %}# 2. String Hizalama ve Dolgu{% else %}# 2. String Alignment and Padding{% endif %}</span>
 padded_string = <span class="string">"MongoDB"</span>.center(<span class="number">20</span>, <span class="string">"-"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Center] Center Padding: {padded_string}"</span>)
 
 left_padded = <span class="string">"MySQL"</span>.ljust(<span class="number">15</span>, <span class="string">"*"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Ljust] Left Alignment: {left_padded}\n"</span>)</pre>
 
-    <h2>2. String Searching, Splitting, and Validation</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. String Arama, Bölme ve Doğrulama{% else %}2. String Searching, Splitting, and Validation{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Boundary Checking:</strong> Substring scanning routines like <code>.startswith()</code> and <code>.endswith()</code> accept tuple parameters for multi-condition evaluations.</li>
-        <li><strong>Tokenization:</strong> The <code>.split()</code> function divides string sequences using specified character keys into an array, providing a foundation for parsing data streams.</li>
+        <li>{% if lang == 'tr' %}<strong>Sınır Kontrolü:</strong> <code>.startswith()</code> ve <code>.endswith()</code> gibi alt string tarama rutinleri, çoklu koşul değerlendirmeleri için tuple parametreleri kabul eder.{% else %}<strong>Boundary Checking:</strong> Substring scanning routines like <code>.startswith()</code> and <code>.endswith()</code> accept tuple parameters for multi-condition evaluations.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Belirteçlere Ayırma (Tokenization):</strong> <code>.split()</code> fonksiyonu, string dizilerini belirtilen karakter anahtarlarıyla bir diziye böler ve veri akışlarını ayrıştırmanın temelini oluşturur.{% else %}<strong>Tokenization:</strong> The <code>.split()</code> function divides string sequences using specified character keys into an array, providing a foundation for parsing data streams.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: String Searching and Validation ---"</span>)
 
 log_message = <span class="string">"ERROR: Database connection failed. Code: 404"</span>
 
-<span class="comment"># 1. Searching and checking boundaries</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Sınırları arama ve kontrol etme{% else %}# 1. Searching and checking boundaries{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Starts-With] Starts with 'ERROR': {log_message.startswith('ERROR')}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Ends-With] Ends with '404': {log_message.endswith('404')}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Find] Position of 'Database': {log_message.find('Database')}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Count] Occurrences of 'e': {log_message.count('e')}"</span>)
 
-<span class="comment"># 2. Replacing and Splitting data frameworks</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Veri yapılarını değiştirme ve bölme{% else %}# 2. Replacing and Splitting data frameworks{% endif %}</span>
 replaced_log = log_message.replace(<span class="string">"ERROR"</span>, <span class="string">"CRITICAL"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Replace] Modified Log: {replaced_log}"</span>)
 
 split_words = log_message.split(<span class="string">" "</span>)
 <span class="keyword">print</span>(<span class="string">f"[Split] Component List: {split_words}"</span>)
 
-<span class="comment"># 3. Validation operations</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Doğrulama işlemleri{% else %}# 3. Validation operations{% endif %}</span>
 numeric_str = <span class="string">"2026"</span>
 alpha_str = <span class="string">"Kubra"</span>
 <span class="keyword">print</span>(<span class="string">f"[Is-Digit] '2026' is numeric: {numeric_str.isdigit()}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Is-Alpha] 'Kubra' is alphabetic: {alpha_str.isalpha()}\n"</span>)</pre>
 
-    <h2>3. List Modification & Element Management Mechanics</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Liste Değiştirme ve Eleman Yönetimi Mekanikleri{% else %}3. List Modification & Element Management Mechanics{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Amortized O(1) Growth:</strong> <code>.append()</code> adds items directly to the end of the list structure in amortized constant time.</li>
-        <li><strong>Linear Shifts:</strong> Methods like <code>.insert(index, obj)</code> and <code>.pop(index)</code> force systematic memory reallocation, requiring elements to shift forward or backward with a cost of O(n).</li>
+        <li>{% if lang == 'tr' %}<strong>Amorti Edilmiş O(1) Büyüme:</strong> <code>.append()</code> öğeleri liste yapısının sonuna amorti edilmiş sabit zamanda ekler.{% else %}<strong>Amortized O(1) Growth:</strong> <code>.append()</code> adds items directly to the end of the list structure in amortized constant time.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Doğrusal Kaydırmalar:</strong> <code>.insert(index, obj)</code> ve <code>.pop(index)</code> gibi metotlar sistematik bellek yeniden ayırmasını zorunlu kılar; elemanların ileri veya geri kaydırılması O(n) maliyetlidir.{% else %}<strong>Linear Shifts:</strong> Methods like <code>.insert(index, obj)</code> and <code>.pop(index)</code> force systematic memory reallocation, requiring elements to shift forward or backward with a cost of O(n).{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: List Modification Mechanics ---"</span>)
 
-<span class="comment"># Initializing an active data container tracking stack structures</span>
+<span class="comment">{% if lang == 'tr' %}# Yığın yapılarını izleyen aktif bir veri kapsayıcısını başlatma{% else %}# Initializing an active data container tracking stack structures{% endif %}</span>
 frameworks = [<span class="string">"Flask"</span>, <span class="string">"Django"</span>]
 
-<span class="comment"># 1. Append: Adding element to the end sequence</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Append: Sona eleman ekleme{% else %}# 1. Append: Adding element to the end sequence{% endif %}</span>
 frameworks.append(<span class="string">"FastAPI"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Append] Framework List: {frameworks}"</span>)
 
-<span class="comment"># 2. Insert: Adding element at a specific index location</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Insert: Belirli bir indeks konumuna eleman ekleme{% else %}# 2. Insert: Adding element at a specific index location{% endif %}</span>
 frameworks.insert(<span class="number">1</span>, <span class="string">"Pyramid"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Insert] Indexed Frameworks: {frameworks}"</span>)
 
-<span class="comment"># 3. Extend: Merging another collection architecture safely</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Extend: Başka bir koleksiyon yapısını güvenle birleştirme{% else %}# 3. Extend: Merging another collection architecture safely{% endif %}</span>
 additional_tools = [<span class="string">"Tornado"</span>, <span class="string">"Sanic"</span>]
 frameworks.extend(additional_tools)
 <span class="keyword">print</span>(<span class="string">f"[Extend] Aggregated List: {frameworks}"</span>)
 
-<span class="comment"># 4. Pop: Removing and returning element by index (or last element by default)</span>
-popped_element = frameworks.pop(<span class="number">2</span>) <span class="comment"># Removes 'Django'</span>
+<span class="comment">{% if lang == 'tr' %}# 4. Pop: Elemanı indekse göre kaldırma ve döndürme (varsayılan olarak son eleman){% else %}# 4. Pop: Removing and returning element by index (or last element by default){% endif %}</span>
+popped_element = frameworks.pop(<span class="number">2</span>) <span class="comment">{% if lang == 'tr' %}# 'Django' öğesini kaldırır{% else %}# Removes 'Django'{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Pop] Extracted Element: {popped_element} | Remaining: {frameworks}"</span>)
 
-<span class="comment"># 5. Remove: Eliminating element by structural value</span>
+<span class="comment">{% if lang == 'tr' %}# 5. Remove: Elemanı değerine göre silme{% else %}# 5. Remove: Eliminating element by structural value{% endif %}</span>
 frameworks.remove(<span class="string">"Pyramid"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Remove] After Value Elimination: {frameworks}\n"</span>)</pre>
 
-    <h2>4. List Sorting, Copying, and Structural Optimization</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Liste Sıralama, Kopyalama ve Yapısal Optimizasyon{% else %}4. List Sorting, Copying, and Structural Optimization{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Timsort Engine:</strong> The native <code>.sort()</code> engine utilizes Timsort—a stable, adaptive hybrid sorting algorithm combining merge sort and insertion sort features with a complexity boundary of O(n log n).</li>
-        <li><strong>Shallow Clones:</strong> The <code>.copy()</code> operation builds a shallow copy of the list tracking container. It copies the outer shell structure while references to any inner nested mutables remain linked.</li>
+        <li>{% if lang == 'tr' %}<strong>Timsort Motoru:</strong> Yerel <code>.sort()</code> motoru Timsort'u kullanır; bu, merge sort ve insertion sort özelliklerini birleştiren, O(n log n) karmaşıklık sınırına sahip kararlı ve uyarlanabilir bir hibrit sıralama algoritmasıdır.{% else %}<strong>Timsort Engine:</strong> The native <code>.sort()</code> engine utilizes Timsort—a stable, adaptive hybrid sorting algorithm combining merge sort and insertion sort features with a complexity boundary of O(n log n).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Sığ Kopyalar (Shallow Clone):</strong> <code>.copy()</code> işlemi, listeyi tutan kapsayıcının sığ bir kopyasını oluşturur. Dış kabuk yapısını kopyalar; iç içe değiştirilebilir nesnelere olan referanslar ise bağlı kalmaya devam eder.{% else %}<strong>Shallow Clones:</strong> The <code>.copy()</code> operation builds a shallow copy of the list tracking container. It copies the outer shell structure while references to any inner nested mutables remain linked.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: List Sorting and Optimization ---"</span>)
 
 scores = [<span class="number">85</span>, <span class="number">92</span>, <span class="number">78</span>, <span class="number">99</span>, <span class="number">64</span>]
 
-<span class="comment"># 1. Reverse: Flipping elements order sequence horizontally</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Reverse: Elemanların sırasını yatay olarak ters çevirme{% else %}# 1. Reverse: Flipping elements order sequence horizontally{% endif %}</span>
 scores.reverse()
 <span class="keyword">print</span>(<span class="string">f"[Reverse] Flipped State: {scores}"</span>)
 
-<span class="comment"># 2. Sort: Arranging elements in ascending or descending sequence natively</span>
-scores.sort(reverse=<span class="keyword">True</span>) <span class="comment"># Sort descending</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Sort: Elemanları doğal olarak artan veya azalan sıraya dizme{% else %}# 2. Sort: Arranging elements in ascending or descending sequence natively{% endif %}</span>
+scores.sort(reverse=<span class="keyword">True</span>) <span class="comment">{% if lang == 'tr' %}# Azalan sırala{% else %}# Sort descending{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Sort] Sorted Evaluation (Descending): {scores}"</span>)
 
-<span class="comment"># 3. Copy: Creating a shallow clone copy to preserve data integrity</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Copy: Veri bütünlüğünü korumak için sığ bir kopya oluşturma{% else %}# 3. Copy: Creating a shallow clone copy to preserve data integrity{% endif %}</span>
 cloned_scores = scores.copy()
 cloned_scores.append(<span class="number">100</span>)
 <span class="keyword">print</span>(<span class="string">f"[Copy] Original Scores: {scores}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Copy] Cloned System State: {cloned_scores}"</span>)
 
-<span class="comment"># 4. Clear: Truncating list structure context entirely</span>
+<span class="comment">{% if lang == 'tr' %}# 4. Clear: Liste yapısı bağlamını tamamen boşaltma{% else %}# 4. Clear: Truncating list structure context entirely{% endif %}</span>
 scores.clear()
 <span class="keyword">print</span>(<span class="string">f"[Clear] Flushed List Count: {len(scores)}"</span>)
 

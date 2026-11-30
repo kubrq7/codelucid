@@ -55,116 +55,120 @@
         .string { color: #9ece6a; }
         .number { color: #ff9e64; }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>01. Python Core Module Reference - Built-in, Math, Random & Statistics</h1>
-    <p>A comprehensive technical architectural reference evaluating low-level built-in math utilities, complex domain workflows, pseudo-randomization routines, and statistical distribution computations.</p>
+    <h1>{% if lang == 'tr' %}01. Python Çekirdek Modül Başvurusu - Yerleşik Fonksiyonlar, Math, Random ve Statistics{% else %}01. Python Core Module Reference - Built-in, Math, Random & Statistics{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Düşük seviyeli yerleşik matematik araçlarını, karmaşık alan iş akışlarını, sözde rastgelelik rutinlerini ve istatistiksel dağılım hesaplamalarını ele alan kapsamlı bir teknik mimari başvuru kaynağı.{% else %}A comprehensive technical architectural reference evaluating low-level built-in math utilities, complex domain workflows, pseudo-randomization routines, and statistical distribution computations.{% endif %}</p>
 
     <pre><span class="keyword">import</span> math
 <span class="keyword">import</span> cmath
 <span class="keyword">import</span> random
 <span class="keyword">import</span> statistics</pre>
 
-    <h2>1. Essential Built-in Utility Functions</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. Temel Yerleşik Yardımcı Fonksiyonlar{% else %}1. Essential Built-in Utility Functions{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Native Optimization:</strong> Built-in methods are globally accessible within the global namespace without explicit import declarations, utilizing native C implementations for raw execution speed.</li>
-        <li><strong>Tuple Packing Optimization:</strong> The <code>divmod(a, b)</code> method avoids double evaluation by computing both mathematical properties concurrently, returning a packed tuple: $(\lfloor a/b \rfloor, a \pmod b)$.</li>
+        <li>{% if lang == 'tr' %}<strong>Yerel Optimizasyon:</strong> Yerleşik metotlar, açık bir import bildirimi gerektirmeden global isim alanında doğrudan erişilebilir; ham çalışma hızı için yerel C uygulamalarını kullanır.{% else %}<strong>Native Optimization:</strong> Built-in methods are globally accessible within the global namespace without explicit import declarations, utilizing native C implementations for raw execution speed.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Tuple Paketleme Optimizasyonu:</strong> <code>divmod(a, b)</code> metodu, iki matematiksel sonucu aynı anda hesaplayarak çift değerlendirmeyi önler ve paketlenmiş bir tuple döndürür: $(\lfloor a/b \rfloor, a \pmod b)$.{% else %}<strong>Tuple Packing Optimization:</strong> The <code>divmod(a, b)</code> method avoids double evaluation by computing both mathematical properties concurrently, returning a packed tuple: $(\lfloor a/b \rfloor, a \pmod b)$.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: Built-in Utility Functions ---"</span>)
 
 negative_metric = -<span class="number">42.75</span>
 
-<span class="comment"># abs() returns the absolute magnitude value</span>
+<span class="comment">{% if lang == 'tr' %}# abs() mutlak değeri döndürür{% else %}# abs() returns the absolute magnitude value{% endif %}</span>
 absolute_value = abs(negative_metric)
 <span class="keyword">print</span>(<span class="string">f"[Abs] Absolute magnitude of {negative_metric} is: {absolute_value}"</span>)
 
-<span class="comment"># round() handles precision decimal structures cleanly</span>
+<span class="comment">{% if lang == 'tr' %}# round() ondalık hassasiyeti düzgün şekilde yönetir{% else %}# round() handles precision decimal structures cleanly{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Round] Rounded integer: {round(absolute_value)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Round] Rounded with precision (1 decimal place): {round(absolute_value, 1)}"</span>)
 
-<span class="comment"># divmod() returns both quotient and remainder as a tuple efficiently</span>
+<span class="comment">{% if lang == 'tr' %}# divmod() bölümü ve kalanı verimli bir şekilde tuple olarak döndürür{% else %}# divmod() returns both quotient and remainder as a tuple efficiently{% endif %}</span>
 quotient, remainder = divmod(<span class="number">100</span>, <span class="number">7</span>)
 <span class="keyword">print</span>(<span class="string">f"[Divmod] 100 divided by 7 yields Quotient: {quotient}, Remainder: {remainder}"</span>)
 
-<span class="comment"># pow() calculates exponent structures power scales</span>
+<span class="comment">{% if lang == 'tr' %}# pow() üs alma işlemini hesaplar{% else %}# pow() calculates exponent structures power scales{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Pow] 2 raised to the power of 5 is: {pow(2, 5)}\n"</span>)</pre>
 
-    <h2>2. Comprehensive Math & CMath Execution Pipelines</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Kapsamlı Math ve CMath İşlem Hatları{% else %}2. Comprehensive Math & CMath Execution Pipelines{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Domain Separation:</strong> The standard <code>math</code> module is optimized strictly for real numbers ($\mathbb{R}$). Attempting to calculate the square root of a negative scalar throws a <code>ValueError</code>.</li>
-        <li><strong>Complex Domains:</strong> The <code>cmath</code> module explicitly operates within the complex field ($\mathbb{C}$), mapping values onto a 2D complex coordinate spectrum with real and imaginary parts.</li>
+        <li>{% if lang == 'tr' %}<strong>Alan Ayrımı:</strong> Standart <code>math</code> modülü yalnızca gerçek sayılar ($\mathbb{R}$) için optimize edilmiştir. Negatif bir skalerin karekökünü hesaplamaya çalışmak <code>ValueError</code> oluşturur.{% else %}<strong>Domain Separation:</strong> The standard <code>math</code> module is optimized strictly for real numbers ($\mathbb{R}$). Attempting to calculate the square root of a negative scalar throws a <code>ValueError</code>.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Karmaşık Alanlar:</strong> <code>cmath</code> modülü açıkça karmaşık sayı cismi ($\mathbb{C}$) üzerinde çalışır; değerleri gerçek ve sanal kısımlardan oluşan iki boyutlu bir karmaşık koordinat düzlemine eşler.{% else %}<strong>Complex Domains:</strong> The <code>cmath</code> module explicitly operates within the complex field ($\mathbb{C}$), mapping values onto a 2D complex coordinate spectrum with real and imaginary parts.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: Math and Complex Math Operations ---"</span>)
 
-<span class="comment"># 1. Standard Math operations</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Standart Math işlemleri{% else %}# 1. Standard Math operations{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Math.ceil] Ceiling value of 4.1: {math.ceil(4.1)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Math.floor] Floor value of 4.9: {math.floor(4.9)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Math.sqrt] Square root of 144: {math.sqrt(144)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Math.factorial] Factorial of 5: {math.factorial(5)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Math.constants] Pi: {math.pi} | Euler's Number: {math.e}"</span>)
 
-<span class="comment"># 2. CMath operations for tracking complex numbers</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Karmaşık sayıları izlemek için CMath işlemleri{% else %}# 2. CMath operations for tracking complex numbers{% endif %}</span>
 complex_number = <span class="number">2</span> + <span class="number">3j</span>
 phase_angle = cmath.phase(complex_number)
 <span class="keyword">print</span>(<span class="string">f"[CMath.phase] Phase angle representation of {complex_number}: {phase_angle}"</span>)
 <span class="keyword">print</span>(<span class="string">f"[CMath.sqrt] Square root of a negative value (-16): {cmath.sqrt(-16)}\n"</span>)</pre>
 
-    <h2>3. Stochastic Engines & Randomization Algorithms</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Stokastik Motorlar ve Rastgelelik Algoritmaları{% else %}3. Stochastic Engines & Randomization Algorithms{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Mersenne Twister Engine:</strong> Python leverages the Mersenne Twister ($MT19937$) algorithm as its core pseudo-random number generator (PRNG). This engine provides a massive period of $2^{19937}-1$, though it is not cryptographically secure.</li>
-        <li><strong>Determinism & Seeding:</strong> Providing an explicit state tracker via <code>random.seed()</code> freezes the initialization matrix, allowing stochastic behaviors to be exactly replicated across different runtime environments.</li>
+        <li>{% if lang == 'tr' %}<strong>Mersenne Twister Motoru:</strong> Python, çekirdek sözde rastgele sayı üreteci (PRNG) olarak Mersenne Twister ($MT19937$) algoritmasını kullanır. Bu motor $2^{19937}-1$ gibi devasa bir periyot sunar, ancak kriptografik açıdan güvenli değildir.{% else %}<strong>Mersenne Twister Engine:</strong> Python leverages the Mersenne Twister ($MT19937$) algorithm as its core pseudo-random number generator (PRNG). This engine provides a massive period of $2^{19937}-1$, though it is not cryptographically secure.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Belirlilik ve Tohumlama (Seeding):</strong> <code>random.seed()</code> ile açık bir durum belirlemek başlangıç matrisini sabitler; böylece rastgele davranışlar farklı çalışma ortamlarında birebir yeniden üretilebilir.{% else %}<strong>Determinism & Seeding:</strong> Providing an explicit state tracker via <code>random.seed()</code> freezes the initialization matrix, allowing stochastic behaviors to be exactly replicated across different runtime environments.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: Stochastic Randomization Systems ---"</span>)
 
-<span class="comment"># Setting a pseudo-random seed to secure simulation reproducibility</span>
+<span class="comment">{% if lang == 'tr' %}# Simülasyonun tekrarlanabilirliğini sağlamak için sözde rastgele bir tohum (seed) belirle{% else %}# Setting a pseudo-random seed to secure simulation reproducibility{% endif %}</span>
 random.seed(<span class="number">42</span>)
 
-<span class="comment"># 1. Generating primitive numerical streams</span>
-random_float = random.random() <span class="comment"># Floating point token between 0.0 and 1.0</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Temel sayısal akışlar üretme{% else %}# 1. Generating primitive numerical streams{% endif %}</span>
+random_float = random.random() <span class="comment">{% if lang == 'tr' %}# 0.0 ile 1.0 arasında ondalıklı değer{% else %}# Floating point token between 0.0 and 1.0{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Random] Uniform distributed float value: {random_float}"</span>)
 
-random_integer = random.randint(<span class="number">10</span>, <span class="number">50</span>) <span class="comment"># Inclusive range bounded sequence</span>
+random_integer = random.randint(<span class="number">10</span>, <span class="number">50</span>) <span class="comment">{% if lang == 'tr' %}# Sınırları dâhil aralıkta sıra üretimi{% else %}# Inclusive range bounded sequence{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Random.randint] Random integer between 10 and 50: {random_integer}"</span>)
 
-<span class="comment"># 2. Collection selection mechanics</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Koleksiyondan seçim mekanikleri{% else %}# 2. Collection selection mechanics{% endif %}</span>
 framework_choices = [<span class="string">"Flask"</span>, <span class="string">"Django"</span>, <span class="string">"FastAPI"</span>, <span class="string">"Sanic"</span>]
 selected_tool = random.choice(framework_choices)
 <span class="keyword">print</span>(<span class="string">f"[Random.choice] Randomly extracted stack item: {selected_tool}"</span>)
 
-<span class="comment"># 3. Permutations and shuffling</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Permütasyonlar ve karıştırma{% else %}# 3. Permutations and shuffling{% endif %}</span>
 number_sequence = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
-random.shuffle(number_sequence) <span class="comment"># Mutates list layout in-place</span>
+random.shuffle(number_sequence) <span class="comment">{% if lang == 'tr' %}# Liste düzenini yerinde (in-place) değiştirir{% else %}# Mutates list layout in-place{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Random.shuffle] Mutated sequence distribution: {number_sequence}\n"</span>)</pre>
 
-    <h2>4. Data Distribution Analysis & Metrics</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Veri Dağılımı Analizi ve Metrikler{% else %}4. Data Distribution Analysis & Metrics{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Central Tendency Indices:</strong> <code>mean()</code> calculates the arithmetic average ($\mu$), <code>median()</code> resolves the exact central 50th-percentile breakpoint, and <code>mode()</code> isolates the highest frequency recurring element.</li>
-        <li><strong>Dispersion Profiling:</strong> <code>variance()</code> measures the average squared deviation from the mean, while <code>stdev()</code> computes its square root ($\sigma$), providing a clear metric of variance spread across a sample collection.</li>
+        <li>{% if lang == 'tr' %}<strong>Merkezi Eğilim Ölçüleri:</strong> <code>mean()</code> aritmetik ortalamayı ($\mu$) hesaplar, <code>median()</code> tam ortadaki %50'lik dilim noktasını bulur, <code>mode()</code> ise en sık tekrar eden elemanı belirler.{% else %}<strong>Central Tendency Indices:</strong> <code>mean()</code> calculates the arithmetic average ($\mu$), <code>median()</code> resolves the exact central 50th-percentile breakpoint, and <code>mode()</code> isolates the highest frequency recurring element.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Yayılım Profili:</strong> <code>variance()</code> ortalamadan sapmaların karelerinin ortalamasını ölçer, <code>stdev()</code> ise bunun karekökünü ($\sigma$) hesaplayarak bir örneklem koleksiyonundaki dağılımın yayılımını net bir ölçüyle gösterir.{% else %}<strong>Dispersion Profiling:</strong> <code>variance()</code> measures the average squared deviation from the mean, while <code>stdev()</code> computes its square root ($\sigma$), providing a clear metric of variance spread across a sample collection.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: Statistical Metrics Analysis ---"</span>)
 
 sample_dataset = [<span class="number">12</span>, <span class="number">15</span>, <span class="number">12</span>, <span class="number">18</span>, <span class="number">22</span>, <span class="number">12</span>, <span class="number">30</span>, <span class="number">25</span>, <span class="number">18</span>]
 
-<span class="comment"># 1. Mean: Central arithmetic average metric</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Ortalama (Mean): Merkezi aritmetik ortalama ölçüsü{% else %}# 1. Mean: Central arithmetic average metric{% endif %}</span>
 dataset_mean = statistics.mean(sample_dataset)
 <span class="keyword">print</span>(<span class="string">f"[Mean] Central average calculation: {dataset_mean:.2f}"</span>)
 
-<span class="comment"># 2. Median: Exact middle structural point threshold</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Medyan (Median): Tam orta nokta eşiği{% else %}# 2. Median: Exact middle structural point threshold{% endif %}</span>
 dataset_median = statistics.median(sample_dataset)
 <span class="keyword">print</span>(<span class="string">f"[Median] Middle item divider checkpoint: {dataset_median}"</span>)
 
-<span class="comment"># 3. Mode: Most frequent recurring entry token</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Mod (Mode): En sık tekrar eden değer{% else %}# 3. Mode: Most frequent recurring entry token{% endif %}</span>
 dataset_mode = statistics.mode(sample_dataset)
 <span class="keyword">print</span>(<span class="string">f"[Mode] Highest frequency structural asset: {dataset_mode}"</span>)
 
-<span class="comment"># 4. Variance and Standard Deviation: Tracking distribution dispersion metrics</span>
+<span class="comment">{% if lang == 'tr' %}# 4. Varyans ve Standart Sapma: Dağılımın yayılım ölçülerini izleme{% else %}# 4. Variance and Standard Deviation: Tracking distribution dispersion metrics{% endif %}</span>
 variance_metric = statistics.variance(sample_dataset)
 std_deviation = statistics.stdev(sample_dataset)
 <span class="keyword">print</span>(<span class="string">f"[Variance] Spread deviation framework: {variance_metric:.2f}"</span>)

@@ -55,15 +55,19 @@
         .string { color: #9ece6a; }
         .number { color: #ff9e64; }
     </style>
-<div class="container">
-    <h1>01. Python Core Cookbook - Essential Solutions & Algorithms</h1>
-    <p>A high-performance technical guide analyzing fundamental algorithmic interview recipes, sequence mutations, and time-complexity optimization strategies.</p>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Remove Duplicates from a List (Preserving Order vs. Performance)</h2>
-    <p><strong>Academic Overview:</strong></p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}01. Python Çekirdek Yemek Kitabı - Temel Çözümler ve Algoritmalar{% else %}01. Python Core Cookbook - Essential Solutions & Algorithms{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Temel algoritmik mülakat tariflerini, dizi değişikliklerini ve zaman karmaşıklığı optimizasyon stratejilerini inceleyen yüksek performanslı bir teknik rehber.{% else %}A high-performance technical guide analyzing fundamental algorithmic interview recipes, sequence mutations, and time-complexity optimization strategies.{% endif %}</p>
+
+    <h2>{% if lang == 'tr' %}1. Bir Listeden Yinelenenleri Kaldırma (Sırayı Koruma ve Performans Karşılaştırması){% else %}1. Remove Duplicates from a List (Preserving Order vs. Performance){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Hash-Set Deduplication:</strong> Instantiating a <code>set()</code> collection drops duplicates in $O(n)$ time by processing indices through internal hashing matrices. However, it strips away sequence index alignment, yielding an unordered array.</li>
-        <li><strong>Dictionary-Key Deduplication:</strong> Python 3.7+ guarantees that standard dictionaries strictly maintain insertion order. Harnessing <code>dict.fromkeys()</code> isolates unique collection elements in $O(n)$ time while ensuring order preservation.</li>
+        <li>{% if lang == 'tr' %}<strong>Hash-Set ile Tekilleştirme:</strong> Bir <code>set()</code> koleksiyonu oluşturmak, öğeleri dahili hash matrislerinden geçirerek yinelenenleri $O(n)$ sürede eler. Ancak dizi sırasını ortadan kaldırır ve sırasız bir yapı üretir.{% else %}<strong>Hash-Set Deduplication:</strong> Instantiating a <code>set()</code> collection drops duplicates in $O(n)$ time by processing indices through internal hashing matrices. However, it strips away sequence index alignment, yielding an unordered array.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Sözlük Anahtarı ile Tekilleştirme:</strong> Python 3.7+, standart sözlüklerin ekleme sırasını kesin olarak koruduğunu garanti eder. <code>dict.fromkeys()</code> kullanmak, benzersiz koleksiyon elemanlarını $O(n)$ sürede ayırırken sıranın korunmasını da sağlar.{% else %}<strong>Dictionary-Key Deduplication:</strong> Python 3.7+ guarantees that standard dictionaries strictly maintain insertion order. Harnessing <code>dict.fromkeys()</code> isolates unique collection elements in $O(n)$ time while ensuring order preservation.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Removing Duplicates Mechanics ---"</span>)
@@ -71,21 +75,21 @@
 raw_list = [<span class="number">5</span>, <span class="number">2</span>, <span class="number">9</span>, <span class="number">2</span>, <span class="number">5</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">9</span>, <span class="number">7</span>]
 <span class="keyword">print</span>(<span class="string">f"Original List: {raw_list}"</span>)
 
-<span class="comment"># Approach A: The Set conversion method. </span>
-<span class="comment"># Time Complexity: O(N) -> Fast due to hash-set lookups, but does NOT preserve order.</span>
+<span class="comment">{% if lang == 'tr' %}# Yaklaşım A: Set dönüşümü yöntemi.{% else %}# Approach A: The Set conversion method. {% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# Zaman Karmaşıklığı: O(N) -> Hash-set aramaları sayesinde hızlıdır, ancak sırayı KORUMAZ.{% else %}# Time Complexity: O(N) -> Fast due to hash-set lookups, but does NOT preserve order.{% endif %}</span>
 unique_via_set = list(set(raw_list))
 <span class="keyword">print</span>(<span class="string">f"[Optimal for Speed] Unique List (Set): {unique_via_set}"</span>)
 
-<span class="comment"># Approach B: Dictionary keys method.</span>
-<span class="comment"># Time Complexity: O(N) -> Fast, and it PRESERVES the original insertion order.</span>
+<span class="comment">{% if lang == 'tr' %}# Yaklaşım B: Sözlük anahtarları yöntemi.{% else %}# Approach B: Dictionary keys method.{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# Zaman Karmaşıklığı: O(N) -> Hızlıdır ve orijinal ekleme sırasını KORUR.{% else %}# Time Complexity: O(N) -> Fast, and it PRESERVES the original insertion order.{% endif %}</span>
 unique_via_dict = list(dict.fromkeys(raw_list))
 <span class="keyword">print</span>(<span class="string">f"[Optimal for Order] Unique List (Dict): {unique_via_dict}\n"</span>)</pre>
 
-    <h2>2. Reverse a Sequence (String and List Inversion)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Bir Diziyi Ters Çevirme (String ve Liste Tersine Çevirme){% else %}2. Reverse a Sequence (String and List Inversion){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Extended Slicing:</strong> Slicing expressions configured with a step parameter of -1 (<code>[::-1]</code>) leverage highly optimized C-level memory access structures to copy and reverse elements cleanly.</li>
-        <li><strong>Lazy Iteration:</strong> The built-in <code>reversed()</code> function performs index lookup queries without allocating an identical duplicate sequence inside memory, returning a lazy iterator that operates in $O(1)$ space.</li>
+        <li>{% if lang == 'tr' %}<strong>Genişletilmiş Dilimleme:</strong> Adım parametresi -1 olarak ayarlanmış dilimleme ifadeleri (<code>[::-1]</code>), elemanları temiz bir şekilde kopyalayıp ters çevirmek için yüksek derecede optimize edilmiş C düzeyi bellek erişim yapılarını kullanır.{% else %}<strong>Extended Slicing:</strong> Slicing expressions configured with a step parameter of -1 (<code>[::-1]</code>) leverage highly optimized C-level memory access structures to copy and reverse elements cleanly.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Tembel (Lazy) Yineleme:</strong> Yerleşik <code>reversed()</code> fonksiyonu, bellekte aynı boyutta bir kopya dizi ayırmadan indeks aramaları yapar ve $O(1)$ bellek kullanan tembel bir yineleyici döndürür.{% else %}<strong>Lazy Iteration:</strong> The built-in <code>reversed()</code> function performs index lookup queries without allocating an identical duplicate sequence inside memory, returning a lazy iterator that operates in $O(1)$ space.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 2. Sequence Reversal Mechanics ---"</span>)
@@ -95,34 +99,37 @@ sample_array = [<span class="number">10</span>, <span class="number">20</span>, 
 <span class="keyword">print</span>(<span class="string">f"Original String: '{sample_string}'"</span>)
 <span class="keyword">print</span>(<span class="string">f"Original Array: {sample_array}"</span>)
 
-<span class="comment"># Approach A: Extended Slicing [start:stop:step]</span>
+<span class="comment">{% if lang == 'tr' %}# Yaklaşım A: Genişletilmiş Dilimleme [start:stop:step]{% else %}# Approach A: Extended Slicing [start:stop:step]{% endif %}</span>
 reversed_string_slice = sample_string[::-1]
 reversed_array_slice = sample_array[::-1]
 <span class="keyword">print</span>(<span class="string">f"[Slicing Method] Reversed String: '{reversed_string_slice}'"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Slicing Method] Reversed Array: {reversed_array_slice}"</span>)
 
-<span class="comment"># Approach B: Built-in reversed() iterator</span>
+<span class="comment">{% if lang == 'tr' %}# Yaklaşım B: Yerleşik reversed() yineleyicisi{% else %}# Approach B: Built-in reversed() iterator{% endif %}</span>
 reversed_string_builtin = <span class="string">""</span>.join(reversed(sample_string))
 reversed_array_builtin = list(reversed(sample_array))
 <span class="keyword">print</span>(<span class="string">f"[Built-in Method] Reversed String: '{reversed_string_builtin}'"</span>)
 <span class="keyword">print</span>(<span class="string">f"[Built-in Method] Reversed Array: {reversed_array_builtin}\n"</span>)</pre>
 
-    <h2>3. Sum Two Numbers (Clean Parameterized Function)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. İki Sayıyı Toplama (Temiz Parametreli Fonksiyon){% else %}3. Sum Two Numbers (Clean Parameterized Function){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Type Enforcement Hints:</strong> Type hint assertions document input constraints and return types for production architectures. While ignored at runtime by Python itself, static analyzers use them to catch bugs early.</li>
+        <li>{% if lang == 'tr' %}<strong>Tip İpucu Zorunluluğu:</strong> Tip ipucu (type hint) bildirimleri, üretim mimarileri için girdi kısıtlarını ve dönüş tiplerini belgeler. Python tarafından çalışma zamanında yok sayılsalar da statik analiz araçları hataları erkenden yakalamak için bunları kullanır.{% else %}<strong>Type Enforcement Hints:</strong> Type hint assertions document input constraints and return types for production architectures. While ignored at runtime by Python itself, static analyzers use them to catch bugs early.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 3. Numerical Aggregation Framework ---"</span>)
 
 <span class="keyword">def</span> <span class="topic">calculate_arithmetic_sum</span>(num_1: <span class="keyword">float</span>, num_2: <span class="keyword">float</span>) -> <span class="keyword">float</span>:
-    <span class="comment">"""
+    <span class="comment">{% if lang == 'tr' %}"""
+    İki ondalıklı veya tam sayı girdinin saf matematiksel toplamını hesaplar.
+    Kurumsal kod standardına uyum için temiz tip ipuçları kullanır.
+    """{% else %}"""
     Computes the pure mathematical sum of two float or integer inputs.
     Utilizes clean type hinting for enterprise code standard compliance.
-    """</span>
+    """{% endif %}</span>
     <span class="keyword">return</span> num_1 + num_2
 
-<span class="comment"># Testing the aggregation logic with sample metrics</span>
+<span class="comment">{% if lang == 'tr' %}# Toplama mantığını örnek değerlerle test etme{% else %}# Testing the aggregation logic with sample metrics{% endif %}</span>
 computed_total = calculate_arithmetic_sum(<span class="number">184.50</span>, <span class="number">215.50</span>)
 <span class="keyword">print</span>(<span class="string">f"Calculated Sum Result: {computed_total}"</span>)
 

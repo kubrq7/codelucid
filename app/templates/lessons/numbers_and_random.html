@@ -59,45 +59,49 @@
             margin: 20px 0;
         }
     </style>
-<div class="container">
-    <h1>04. Deep Dive into Python Numbers, Scientific Notation, Casting & Random</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. The Three Numeric Types</h2>
-    <p>Python recognizes integers, floats, and complex numbers automatically upon assignment.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}04. Python Sayıları, Bilimsel Gösterim, Tip Dönüşümü ve Random Üzerine Derinlemesine Bakış{% else %}04. Deep Dive into Python Numbers, Scientific Notation, Casting & Random{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Üç Sayısal Tip{% else %}1. The Three Numeric Types{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python, atama sırasında tam sayıları (integer), ondalıklı sayıları (float) ve karmaşık sayıları (complex) otomatik olarak tanır.{% else %}Python recognizes integers, floats, and complex numbers automatically upon assignment.{% endif %}</p>
     <pre>x = 1    # int (Integer)
 y = 2.8  # float (Floating-Point Number)
 z = 1j   # complex (Complex Number)</pre>
 
-    <h3>A) Deep Dive: int (Integer)</h3>
-    <p>Whole numbers, positive or negative, without decimals, of unlimited length.</p>
+    <h3>{% if lang == 'tr' %}A) Derinlemesine: int (Tam Sayı){% else %}A) Deep Dive: int (Integer){% endif %}</h3>
+    <p>{% if lang == 'tr' %}Ondalık içermeyen, pozitif veya negatif, sınırsız uzunlukta bütün sayılar.{% else %}Whole numbers, positive or negative, without decimals, of unlimited length.{% endif %}</p>
     <pre>integer_pos = 1
 integer_huge = 35656222554887711
 integer_neg = -3255522</pre>
 
-    <h3>B) Deep Dive: float (Floating-Point)</h3>
-    <p>Numbers containing one or more decimals, positive or negative. Floats can also be scientific numbers with an "e" or "E" to indicate the power of 10.</p>
+    <h3>{% if lang == 'tr' %}B) Derinlemesine: float (Kayan Noktalı Sayı){% else %}B) Deep Dive: float (Floating-Point){% endif %}</h3>
+    <p>{% if lang == 'tr' %}Bir veya daha fazla ondalık basamak içeren, pozitif veya negatif sayılar. Float değerler, 10'un kuvvetini belirtmek için "e" veya "E" kullanan bilimsel sayılar da olabilir.{% else %}Numbers containing one or more decimals, positive or negative. Floats can also be scientific numbers with an "e" or "E" to indicate the power of 10.{% endif %}</p>
     <pre>sci_pos = 35e3     # 35 * 10^3  -> 35000.0
 sci_capital = 12E4 # 12 * 10^4  -> 120000.0
 sci_huge = -87.7e100</pre>
 
-    <h3>C) Deep Dive: complex</h3>
-    <p>Complex numbers are written with a "j" as the imaginary part.</p>
+    <h3>{% if lang == 'tr' %}C) Derinlemesine: complex{% else %}C) Deep Dive: complex{% endif %}</h3>
+    <p>{% if lang == 'tr' %}Karmaşık sayılar, sanal kısım için "j" ile yazılır.{% else %}Complex numbers are written with a "j" as the imaginary part.{% endif %}</p>
     <pre>comp1 = 3+5j
 comp2 = 5j
 comp3 = -5j</pre>
 
-    <h2>2. Type Casting Between Numbers</h2>
-    <p>Convert numbers using <code>int()</code>, <code>float()</code>, and <code>complex()</code>.</p>
+    <h2>{% if lang == 'tr' %}2. Sayılar Arasında Tip Dönüşümü{% else %}2. Type Casting Between Numbers{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Sayıları <code>int()</code>, <code>float()</code> ve <code>complex()</code> ile dönüştürün.{% else %}Convert numbers using <code>int()</code>, <code>float()</code>, and <code>complex()</code>.{% endif %}</p>
     <pre># Convert from float to int:
 # WARNING: This truncates the decimal part (2.8 becomes 2)
 b = int(2.8)</pre>
 
     <div class="important">
-        <strong>❌ THE COMPLEX CRASH RULE:</strong> You CANNOT convert complex numbers into another number type! Writing <code>int(1j)</code> or <code>float(1j)</code> will crash Python immediately.
+        {% if lang == 'tr' %}<strong>❌ KARMAŞIK SAYI ÇÖKME KURALI:</strong> Karmaşık sayıları başka bir sayı tipine DÖNÜŞTÜREMEZSİNİZ! <code>int(1j)</code> veya <code>float(1j)</code> yazmak Python'u hemen çökertir.{% else %}<strong>❌ THE COMPLEX CRASH RULE:</strong> You CANNOT convert complex numbers into another number type! Writing <code>int(1j)</code> or <code>float(1j)</code> will crash Python immediately.{% endif %}
     </div>
 
-    <h2>3. Random Number Generation</h2>
-    <p>Python includes a built-in module named 'random'.</p>
+    <h2>{% if lang == 'tr' %}3. Rastgele Sayı Üretimi{% else %}3. Random Number Generation{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python, 'random' adlı yerleşik bir modül içerir.{% else %}Python includes a built-in module named 'random'.{% endif %}</p>
     <pre>import random
 
 # random.randrange(start, stop)

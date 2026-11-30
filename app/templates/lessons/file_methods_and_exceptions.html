@@ -55,30 +55,34 @@
         .string { color: #9ece6a; }
         .number { color: #ff9e64; }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>03. Python Core Reference Unit - File Methods & Exception Handling</h1>
-    <p>A rigorous engineering reference guide mapping persistent I/O stream mechanics and fault-tolerant, multi-layered exception mitigation structures.</p>
+    <h1>{% if lang == 'tr' %}03. Python Çekirdek Başvuru Ünitesi - Dosya Metotları ve İstisna Yönetimi{% else %}03. Python Core Reference Unit - File Methods & Exception Handling{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Kalıcı G/Ç akışı mekaniklerini ve hataya dayanıklı, çok katmanlı istisna azaltma yapılarını ele alan titiz bir mühendislik başvuru rehberi.{% else %}A rigorous engineering reference guide mapping persistent I/O stream mechanics and fault-tolerant, multi-layered exception mitigation structures.{% endif %}</p>
 
     <pre><span class="keyword">import</span> os</pre>
 
-    <h2>1. Safe File Creation and Data Writing Mechanics</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. Güvenli Dosya Oluşturma ve Veri Yazma Mekanikleri{% else %}1. Safe File Creation and Data Writing Mechanics{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Context Management (RAII):</strong> The <code>with</code> statement encapsulates a context manager that ensures deterministic cleanup of operating system file handles. It guarantees that the stream's underlying <code>.close()</code> hook is called even if runtime disruptions interrupt execution.</li>
-        <li><strong>Buffer Interleaving:</strong> While <code>.write()</code> transfers a distinct character string payload to the disk stream buffer, <code>.writelines()</code> iterates through a sequence of strings without injecting native newline characters.</li>
+        <li>{% if lang == 'tr' %}<strong>Bağlam Yönetimi (RAII):</strong> <code>with</code> deyimi, işletim sistemi dosya tanıtıcılarının (handle) deterministik biçimde temizlenmesini sağlayan bir bağlam yöneticisini kapsüller. Çalışma zamanı kesintileri yürütmeyi bölse bile akışın alttaki <code>.close()</code> kancasının çağrılmasını garanti eder.{% else %}<strong>Context Management (RAII):</strong> The <code>with</code> statement encapsulates a context manager that ensures deterministic cleanup of operating system file handles. It guarantees that the stream's underlying <code>.close()</code> hook is called even if runtime disruptions interrupt execution.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Tampon Yönetimi:</strong> <code>.write()</code> tek bir karakter dizisi yükünü disk akış tamponuna aktarırken, <code>.writelines()</code> bir string dizisini yerel satır sonu karakterleri eklemeden dolaşarak yazar.{% else %}<strong>Buffer Interleaving:</strong> While <code>.write()</code> transfers a distinct character string payload to the disk stream buffer, <code>.writelines()</code> iterates through a sequence of strings without injecting native newline characters.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: File Writing Mechanics ---"</span>)
 
 target_filename = <span class="string">"execution_log.txt"</span>
 
-<span class="comment"># Open file in 'w' (write) mode inside a safe content manager context</span>
+<span class="comment">{% if lang == 'tr' %}# Dosyayı güvenli bir bağlam yöneticisi içinde 'w' (yazma) modunda aç{% else %}# Open file in 'w' (write) mode inside a safe content manager context{% endif %}</span>
 <span class="keyword">with</span> open(target_filename, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
-    <span class="comment"># 1. write(): Writing standalone string data blocks</span>
+    <span class="comment">{% if lang == 'tr' %}# 1. write(): Bağımsız string veri bloklarını yazma{% else %}# 1. write(): Writing standalone string data blocks{% endif %}</span>
     file_stream.write(<span class="string">"LOG_START: System initialized successfully.\n"</span>)
     file_stream.write(<span class="string">"STATUS: Processing architectural reference layers.\n"</span>)
     
-    <span class="comment"># 2. writelines(): Inserting an iterative sequence of string lines</span>
+    <span class="comment">{% if lang == 'tr' %}# 2. writelines(): Yinelenebilir bir string satırı dizisini ekleme{% else %}# 2. writelines(): Inserting an iterative sequence of string lines{% endif %}</span>
     buffered_lines = [
         <span class="string">"METRIC: CPU consumption within nominal ranges.\n"</span>,
         <span class="string">"METRIC: Memory registers allocated safely.\n"</span>,
@@ -88,37 +92,37 @@ target_filename = <span class="string">"execution_log.txt"</span>
 
 <span class="keyword">print</span>(<span class="string">f"[INFO] File '{target_filename}' written and flushed to disk memory.\n"</span>)</pre>
 
-    <h2>2. Stream Reading Mechanics (Input Streams)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Akış Okuma Mekanikleri (Girdi Akışları){% else %}2. Stream Reading Mechanics (Input Streams){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Buffer Consumption:</strong> Every read operation moves the underlying file system stream pointer forward.</li>
-        <li><strong>Pointer Repositioning:</strong> Calling <code>.seek(0)</code> moves the stream pointer back to the exact byte offset 0, allowing files to be safely re-read within the same execution path.</li>
+        <li>{% if lang == 'tr' %}<strong>Tampon Tüketimi:</strong> Her okuma işlemi, alttaki dosya sistemi akış işaretçisini ileri taşır.{% else %}<strong>Buffer Consumption:</strong> Every read operation moves the underlying file system stream pointer forward.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>İşaretçiyi Yeniden Konumlandırma:</strong> <code>.seek(0)</code> çağrısı akış işaretçisini tam olarak 0. bayt konumuna geri taşır; böylece dosyalar aynı çalışma akışı içinde güvenle yeniden okunabilir.{% else %}<strong>Pointer Repositioning:</strong> Calling <code>.seek(0)</code> moves the stream pointer back to the exact byte offset 0, allowing files to be safely re-read within the same execution path.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: Stream Reading Operations ---"</span>)
 
-<span class="comment"># Validating file existence before executing sequential read pipelines</span>
+<span class="comment">{% if lang == 'tr' %}# Sıralı okuma işlem hatlarını çalıştırmadan önce dosyanın varlığını doğrula{% else %}# Validating file existence before executing sequential read pipelines{% endif %}</span>
 <span class="keyword">if</span> os.path.exists(target_filename):
     <span class="keyword">with</span> open(target_filename, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
-        <span class="comment"># 1. readlines(): Reads the entire file structure into a Python list</span>
+        <span class="comment">{% if lang == 'tr' %}# 1. readlines(): Tüm dosya yapısını bir Python listesine okur{% else %}# 1. readlines(): Reads the entire file structure into a Python list{% endif %}</span>
         all_lines = file_stream.readlines()
         <span class="keyword">print</span>(<span class="string">f"[Readlines] Total line structure count: {len(all_lines)}"</span>)
         
-        <span class="comment"># Resetting stream pointer position back to the beginning of the file (seek)</span>
+        <span class="comment">{% if lang == 'tr' %}# Akış işaretçisi konumunu dosyanın başına sıfırla (seek){% else %}# Resetting stream pointer position back to the beginning of the file (seek){% endif %}</span>
         file_stream.seek(<span class="number">0</span>)
         
-        <span class="comment"># 2. readline(): Fetches file lines sequentially one by one</span>
+        <span class="comment">{% if lang == 'tr' %}# 2. readline(): Dosya satırlarını sırayla tek tek getirir{% else %}# 2. readline(): Fetches file lines sequentially one by one{% endif %}</span>
         first_line = file_stream.readline().strip()
         second_line = file_stream.readline().strip()
         <span class="keyword">print</span>(<span class="string">f"[Readline] Pointer Row 1: {first_line}"</span>)
         <span class="keyword">print</span>(<span class="string">f"[Readline] Pointer Row 2: {second_line}"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>3. Comprehensive Exception Handling Pipeline (Try-Except-Finally)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Kapsamlı İstisna Yönetimi İşlem Hattı (Try-Except-Finally){% else %}3. Comprehensive Exception Handling Pipeline (Try-Except-Finally){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Polymorphic Resolution:</strong> Exception routing cascades sequentially down matching branches. Catch blocks should always be arranged from most narrow and specialized (e.g., <code>ZeroDivisionError</code>) to most broad and generic (e.g., base <code>Exception</code>).</li>
-        <li><strong>Guaranteed Finalization:</strong> The <code>finally</code> block executes reliably regardless of whether an exception is raised or caught, making it the standard location for cleaning up critical system resources.</li>
+        <li>{% if lang == 'tr' %}<strong>Polimorfik Çözümleme:</strong> İstisna yönlendirmesi, eşleşen dallar boyunca sırayla aşağı doğru ilerler. Catch blokları her zaman en dar ve özelleşmiş olandan (ör. <code>ZeroDivisionError</code>) en geniş ve genel olana (ör. temel <code>Exception</code>) doğru sıralanmalıdır.{% else %}<strong>Polymorphic Resolution:</strong> Exception routing cascades sequentially down matching branches. Catch blocks should always be arranged from most narrow and specialized (e.g., <code>ZeroDivisionError</code>) to most broad and generic (e.g., base <code>Exception</code>).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Garantili Sonlandırma:</strong> <code>finally</code> bloğu, bir istisna oluşsa da yakalansa da güvenilir şekilde çalışır; bu da onu kritik sistem kaynaklarını temizlemek için standart yer yapar.{% else %}<strong>Guaranteed Finalization:</strong> The <code>finally</code> block executes reliably regardless of whether an exception is raised or caught, making it the standard location for cleaning up critical system resources.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: Robust Fault-Tolerance Execution ---"</span>)
@@ -126,37 +130,37 @@ target_filename = <span class="string">"execution_log.txt"</span>
 <span class="keyword">try</span>:
     <span class="keyword">print</span>(<span class="string">"[Try] Attempting calculation division arithmetic sequence..."</span>)
     denominator = <span class="number">0</span>
-    <span class="comment"># This statement invokes a dangerous execution path (ZeroDivisionError)</span>
+    <span class="comment">{% if lang == 'tr' %}# Bu deyim tehlikeli bir çalışma yolunu (ZeroDivisionError) tetikler{% else %}# This statement invokes a dangerous execution path (ZeroDivisionError){% endif %}</span>
     result = <span class="number">100</span> / denominator
 
 <span class="keyword">except</span> ZeroDivisionError <span class="keyword">as</span> explicit_error:
-    <span class="comment"># Capturing and logging specific math faults gracefully without crashing</span>
+    <span class="comment">{% if lang == 'tr' %}# Belirli matematik hatalarını çökmeden zarifçe yakalama ve kaydetme{% else %}# Capturing and logging specific math faults gracefully without crashing{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"[Except] Intercepted math runtime fault: {explicit_error}"</span>)
 
 <span class="keyword">except</span> FileNotFoundError <span class="keyword">as</span> file_error:
-    <span class="comment"># Multilayered protection structure to catch file mapping failures</span>
+    <span class="comment">{% if lang == 'tr' %}# Dosya eşleme hatalarını yakalamak için çok katmanlı koruma yapısı{% else %}# Multilayered protection structure to catch file mapping failures{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"[Except] Intercepted missing asset link: {file_error}"</span>)
 
 <span class="keyword">except</span> Exception <span class="keyword">as</span> general_error:
-    <span class="comment"># Global fallback container for unexpected execution anomalies</span>
+    <span class="comment">{% if lang == 'tr' %}# Beklenmeyen çalışma anomalileri için genel yedek kapsayıcı{% else %}# Global fallback container for unexpected execution anomalies{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"[Except] Global generic system catch: {general_error}"</span>)
 
-<span class="keyword">with</span>:<span class="comment"># This architectural block ALWAYS runs, regardless of whether a fault occurred</span>
+<span class="keyword">with</span>:<span class="comment">{% if lang == 'tr' %}# Bir hata olsun ya da olmasın bu mimari blok HER ZAMAN çalışır{% else %}# This architectural block ALWAYS runs, regardless of whether a fault occurred{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">"[Finally] Executing mandatory resource sanitation routines."</span>)
 <span class="keyword">print</span>(<span class="string">"[System] Core runtime successfully survived the interruption pipeline.\n"</span>)</pre>
 
-    <h2>4. Custom Error Raising and Constraints Enforcement</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Özel Hata Fırlatma ve Kısıtlamaların Uygulanması{% else %}4. Custom Error Raising and Constraints Enforcement{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Assertion Interception:</strong> The <code>raise</code> keyword halts standard code execution and bubbles an explicit error object up the call stack to signal that a business domain rule or program constraint has been violated.</li>
+        <li>{% if lang == 'tr' %}<strong>Doğrulama Kesintisi:</strong> <code>raise</code> anahtar kelimesi standart kod yürütmeyi durdurur ve bir iş alanı kuralının ya da program kısıtının ihlal edildiğini bildirmek için açık bir hata nesnesini çağrı yığınında yukarı taşır.{% else %}<strong>Assertion Interception:</strong> The <code>raise</code> keyword halts standard code execution and bubbles an explicit error object up the call stack to signal that a business domain rule or program constraint has been violated.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: Validation Trigger Mechanisms ---"</span>)
 
 <span class="keyword">def</span> <span class="topic">validate_user_age</span>(age: <span class="keyword">int</span>):
-    <span class="comment"># Enforcing business logic thresholds explicitly</span>
+    <span class="comment">{% if lang == 'tr' %}# İş mantığı eşiklerini açıkça uygulama{% else %}# Enforcing business logic thresholds explicitly{% endif %}</span>
     <span class="keyword">if</span> age &lt; <span class="number">0</span>:
-        <span class="comment"># raise keyword manually triggers a specific error instance</span>
+        <span class="comment">{% if lang == 'tr' %}# raise anahtar kelimesi belirli bir hata örneğini elle tetikler{% else %}# raise keyword manually triggers a specific error instance{% endif %}</span>
         <span class="keyword">raise</span> ValueError(<span class="string">"Age profile parameter metrics cannot yield negative values."</span>)
     <span class="keyword">elif</span> age &lt; <span class="number">18</span>:
         <span class="keyword">print</span>(<span class="string">"[Status] Account created under junior sandbox constraints."</span>)
@@ -164,13 +168,13 @@ target_filename = <span class="string">"execution_log.txt"</span>
         <span class="keyword">print</span>(<span class="string">"[Status] Account authorized for full infrastructure control."</span>)
 
 <span class="keyword">try</span>:
-    <span class="comment"># Testing custom validation execution framework</span>
+    <span class="comment">{% if lang == 'tr' %}# Özel doğrulama çalıştırma yapısını test etme{% else %}# Testing custom validation execution framework{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">"[Validation] Submitting parameter metric: -5"</span>)
     validate_user_age(-<span class="number">5</span>)
 <span class="keyword">except</span> ValueError <span class="keyword">as</span> structural_fault:
     <span class="keyword">print</span>(<span class="string">f"[Caught] Explicit check failed successfully: {structural_fault}"</span>)
 
-<span class="comment"># Cleanup operations: Deleting the temporary log asset</span>
+<span class="comment">{% if lang == 'tr' %}# Temizlik işlemleri: Geçici günlük dosyasını silme{% else %}# Cleanup operations: Deleting the temporary log asset{% endif %}</span>
 <span class="keyword">if</span> os.path.exists(target_filename):
     os.remove(target_filename)
     <span class="keyword">print</span>(<span class="string">"\n[Cleanup] Execution temporary disk space sanitized."</span>)

@@ -59,55 +59,60 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>01. Comprehensive Master Guide to Data Visualization with Matplotlib</h1>
-    <p>Covering Line, Bar, Scatter Plots, and Customizations.</p>
+    <h1>{% if lang == 'tr' %}01. Matplotlib ile Veri Görselleştirme İçin Kapsamlı Ustalık Rehberi{% else %}01. Comprehensive Master Guide to Data Visualization with Matplotlib{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Çizgi, Çubuk, Dağılım (Scatter) Grafiklerini ve Özelleştirmeleri kapsar.{% else %}Covering Line, Bar, Scatter Plots, and Customizations.{% endif %}</p>
 
     <div class="important">
-        <strong>⚠️ NOTE FOR STUDENTS:</strong> Before running this script, you must install matplotlib via pip:<br>
-        <code>pip install matplotlib</code>
+        {% if lang == 'tr' %}<strong>⚠️ ÖĞRENCİLERE NOT:</strong> Bu betiği çalıştırmadan önce matplotlib'i pip ile yüklemelisiniz:<br> <code>pip install matplotlib</code>{% else %}<strong>⚠️ NOTE FOR STUDENTS:</strong> Before running this script, you must install matplotlib via pip:<br>
+        <code>pip install matplotlib</code>{% endif %}
     </div>
 
     <pre><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</pre>
 
-    <h2>1. The Foundational Line Plot (Basic Customization)</h2>
-    <p>Line plots are ideal for tracking changes over periods of time.</p>
+    <h2>{% if lang == 'tr' %}1. Temel Çizgi Grafiği (Temel Özelleştirme){% else %}1. The Foundational Line Plot (Basic Customization){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Çizgi grafikleri, zaman içindeki değişimleri izlemek için idealdir.{% else %}Line plots are ideal for tracking changes over periods of time.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Generating Custom Line Plot Infrastructure ---"</span>)
 
-<span class="comment"># Mock data: Months and simulated software project deployment counts</span>
+<span class="comment">{% if lang == 'tr' %}# Sahte veri: Aylar ve simüle edilmiş yazılım projesi dağıtım sayıları{% else %}# Mock data: Months and simulated software project deployment counts{% endif %}</span>
 months = [<span class="string">"Jan"</span>, <span class="string">"Feb"</span>, <span class="string">"Mar"</span>, <span class="string">"Apr"</span>, <span class="string">"May"</span>, <span class="string">"Jun"</span>]
 deployments = [<span class="number">5</span>, <span class="number">12</span>, <span class="number">18</span>, <span class="number">15</span>, <span class="number">28</span>, <span class="number">35</span>]
 
-<span class="comment"># Creating a canvas figure with specific dimension sizes (Width, Height in inches)</span>
+<span class="comment">{% if lang == 'tr' %}# Belirli boyutlarda (Genişlik, Yükseklik - inç cinsinden) bir tuval (figure) oluşturma{% else %}# Creating a canvas figure with specific dimension sizes (Width, Height in inches){% endif %}</span>
 plt.figure(figsize=(<span class="number">8</span>, <span class="number">5</span>))
 
-<span class="comment"># Plotting with explicit styles: color, line style, marker points, and line width</span>
+<span class="comment">{% if lang == 'tr' %}# Açık stillerle çizim: renk, çizgi stili, işaret noktaları ve çizgi kalınlığı{% else %}# Plotting with explicit styles: color, line style, marker points, and line width{% endif %}</span>
 plt.plot(months, deployments, color=<span class="string">"#2c3e50"</span>, linestyle=<span class="string">"--"</span>, marker=<span class="string">"o"</span>, linewidth=<span class="number">2</span>, label=<span class="string">"Production Releases"</span>)
 
-<span class="comment"># Adding structural metadata labels</span>
+<span class="comment">{% if lang == 'tr' %}# Yapısal üst veri etiketlerini ekleme{% else %}# Adding structural metadata labels{% endif %}</span>
 plt.title(<span class="string">"System Deployment Velocity (First Half of 2026)"</span>, fontsize=<span class="number">14</span>, fontweight=<span class="string">"bold"</span>, pad=<span class="number">15</span>)
 plt.xlabel(<span class="string">"Timeline (Months)"</span>, fontsize=<span class="number">12</span>)
 plt.ylabel(<span class="string">"Total Deployments"</span>, fontsize=<span class="number">12</span>)
 
-<span class="comment"># Customizing the background grid lines for precise readability</span>
+<span class="comment">{% if lang == 'tr' %}# Kesin okunabilirlik için arka plan ızgara çizgilerini özelleştirme{% else %}# Customizing the background grid lines for precise readability{% endif %}</span>
 plt.grid(<span class="keyword">True</span>, linestyle=<span class="string">":"</span>, alpha=<span class="number">0.6</span>, color=<span class="string">"gray"</span>)
 
-<span class="comment"># Displaying the plot legend box based on the 'label' parameter inside plt.plot</span>
+<span class="comment">{% if lang == 'tr' %}# plt.plot içindeki 'label' parametresine göre grafik açıklama kutusunu (legend) gösterme{% else %}# Displaying the plot legend box based on the 'label' parameter inside plt.plot{% endif %}</span>
 plt.legend(loc=<span class="string">"upper left"</span>)
 
-<span class="comment"># Tight layout automatically adjusts subplot parameters to give specified padding</span>
+<span class="comment">{% if lang == 'tr' %}# Tight layout, belirtilen boşlukları sağlamak için alt grafik parametrelerini otomatik ayarlar{% else %}# Tight layout automatically adjusts subplot parameters to give specified padding{% endif %}</span>
 plt.tight_layout()
 
-<span class="comment"># In an interactive IDE, plt.show() renders the window canvas. 
-# For this script ecosystem, we save it directly to prevent execution blocks.</span>
+<span class="comment">{% if lang == 'tr' %}# Etkileşimli bir IDE'de plt.show() tuvali pencerede gösterir.
+# Bu betik ortamında, çalıştırma engellerini önlemek için doğrudan kaydediyoruz.{% else %}# In an interactive IDE, plt.show() renders the window canvas. 
+# For this script ecosystem, we save it directly to prevent execution blocks.{% endif %}</span>
 plt.savefig(<span class="string">"01_line_plot.png"</span>, dpi=<span class="number">300</span>)
-plt.close() <span class="comment"># Always close the plot to clear memory buffers!</span>
+plt.close() <span class="comment">{% if lang == 'tr' %}# Bellek tamponlarını temizlemek için grafiği her zaman kapatın!{% else %}# Always close the plot to clear memory buffers!{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"[SUCCESS] '01_line_plot.png' successfully generated on disk.\n"</span>)</pre>
 
 
-    <h2>2. Categorical Comparisons (Bar Charts)</h2>
-    <p>Bar charts are perfect for comparing distinct categories against numerical values.</p>
+    <h2>{% if lang == 'tr' %}2. Kategorik Karşılaştırmalar (Çubuk Grafikleri){% else %}2. Categorical Comparisons (Bar Charts){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Çubuk grafikleri, ayrı kategorileri sayısal değerlere karşı karşılaştırmak için mükemmeldir.{% else %}Bar charts are perfect for comparing distinct categories against numerical values.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 2. Generating Categorical Bar Chart Foundations ---"</span>)
 
@@ -116,14 +121,14 @@ popularity_score = [<span class="number">95</span>, <span class="number">88</spa
 
 plt.figure(figsize=(<span class="number">8</span>, <span class="number">5</span>))
 
-<span class="comment"># Generating vertical bars with custom Hex hexadecimal color mapping themes</span>
+<span class="comment">{% if lang == 'tr' %}# Özel Hex onaltılık renk temalarıyla dikey çubuklar oluşturma{% else %}# Generating vertical bars with custom Hex hexadecimal color mapping themes{% endif %}</span>
 bar_colors = [<span class="string">"#3498db"</span>, <span class="string">"#f1c40f"</span>, <span class="string">"#e74c3c"</span>, <span class="string">"#f39c12"</span>, <span class="string">"#1abc9c"</span>]
 plt.bar(languages, popularity_score, color=bar_colors, edgecolor=<span class="string">"black"</span>, alpha=<span class="number">0.85</span>)
 
 plt.title(<span class="string">"Backend Ecosystem Dominance Index"</span>, fontsize=<span class="number">14</span>, fontweight=<span class="string">"bold"</span>, pad=<span class="number">15</span>)
 plt.xlabel(<span class="string">"Programming Languages"</span>, fontsize=<span class="number">12</span>)
 plt.ylabel(<span class="string">"Popularity Percentage (%)"</span>, fontsize=<span class="number">12</span>)
-plt.ylim(<span class="number">0</span>, <span class="number">100</span>) <span class="comment"># Setting explicit vertical limits for scaling calibration</span>
+plt.ylim(<span class="number">0</span>, <span class="number">100</span>) <span class="comment">{% if lang == 'tr' %}# Ölçek kalibrasyonu için açık dikey sınırlar belirleme{% else %}# Setting explicit vertical limits for scaling calibration{% endif %}</span>
 
 plt.tight_layout()
 plt.savefig(<span class="string">"02_bar_chart.png"</span>, dpi=<span class="number">300</span>)
@@ -131,18 +136,18 @@ plt.close()
 <span class="keyword">print</span>(<span class="string">"[SUCCESS] '02_bar_chart.png' successfully generated on disk.\n"</span>)</pre>
 
 
-    <h2>3. Relationship Analysis (Scatter Plots)</h2>
-    <p>Scatter plots are used to observe and show relationships between two numeric variables.</p>
+    <h2>{% if lang == 'tr' %}3. İlişki Analizi (Dağılım Grafikleri){% else %}3. Relationship Analysis (Scatter Plots){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Dağılım grafikleri, iki sayısal değişken arasındaki ilişkileri gözlemlemek ve göstermek için kullanılır.{% else %}Scatter plots are used to observe and show relationships between two numeric variables.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 3. Generating Scatter Plot Relationship Frameworks ---"</span>)
 
-<span class="comment"># Mock Data: Studying hours vs Exam performance scores of students</span>
+<span class="comment">{% if lang == 'tr' %}# Sahte Veri: Öğrencilerin çalışma saatleri ile sınav başarı puanları{% else %}# Mock Data: Studying hours vs Exam performance scores of students{% endif %}</span>
 studying_hours = [<span class="number">2</span>, <span class="number">5</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">10</span>, <span class="number">11</span>, <span class="number">14</span>, <span class="number">15</span>, <span class="number">17</span>, <span class="number">20</span>]
 exam_scores = [<span class="number">45</span>, <span class="number">52</span>, <span class="number">60</span>, <span class="number">68</span>, <span class="number">72</span>, <span class="number">80</span>, <span class="number">85</span>, <span class="number">88</span>, <span class="number">92</span>, <span class="number">98</span>]
 
 plt.figure(figsize=(<span class="number">8</span>, <span class="number">5</span>))
 
-<span class="comment"># s = marker size, c = color code, marker = structural design element</span>
+<span class="comment">{% if lang == 'tr' %}# s = işaret boyutu, c = renk kodu, marker = yapısal tasarım öğesi{% else %}# s = marker size, c = color code, marker = structural design element{% endif %}</span>
 plt.scatter(studying_hours, exam_scores, s=<span class="number">100</span>, c=<span class="string">"#8e44ad"</span>, marker=<span class="string">"D"</span>, edgecolor=<span class="string">"black"</span>, alpha=<span class="number">0.9</span>, label=<span class="string">"Student Records"</span>)
 
 plt.title(<span class="string">"Correlation: Study Endurance vs Academic Scores"</span>, fontsize=<span class="number">14</span>, fontweight=<span class="string">"bold"</span>, pad=<span class="number">15</span>)
@@ -157,29 +162,29 @@ plt.close()
 <span class="keyword">print</span>(<span class="string">"[SUCCESS] '03_scatter_plot.png' successfully generated on disk.\n"</span>)</pre>
 
 
-    <h2>4. The Multi-Panel Masterpiece (Subplots)</h2>
-    <p>Subplots allow you to display multiple separate graphs side-by-side in one figure window canvas.</p>
+    <h2>{% if lang == 'tr' %}4. Çoklu Panel Şaheseri (Alt Grafikler){% else %}4. The Multi-Panel Masterpiece (Subplots){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Alt grafikler (subplots), tek bir şekil penceresi tuvalinde birden fazla ayrı grafiği yan yana göstermenizi sağlar.{% else %}Subplots allow you to display multiple separate graphs side-by-side in one figure window canvas.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 4. Assembling Combined Subplot Matrices ---"</span>)
 
-<span class="comment"># Initializing a structural subplot layout matrix grid (1 row, 2 columns)</span>
+<span class="comment">{% if lang == 'tr' %}# Yapısal alt grafik düzeni ızgarasını başlatma (1 satır, 2 sütun){% else %}# Initializing a structural subplot layout matrix grid (1 row, 2 columns){% endif %}</span>
 fig, axes = plt.subplots(<span class="number">1</span>, <span class="number">2</span>, figsize=(<span class="number">14</span>, <span class="number">6</span>))
 
-<span class="comment"># --- Left Axis Plot (Index 0): Linear Trend Analytics ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Sol Eksen Grafiği (İndeks 0): Doğrusal Eğilim Analizi ---{% else %}# --- Left Axis Plot (Index 0): Linear Trend Analytics ---{% endif %}</span>
 axes[<span class="number">0</span>].plot([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>], [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>], color=<span class="string">"#c0392b"</span>, marker=<span class="string">"^"</span>, linewidth=<span class="number">3</span>)
 axes[<span class="number">0</span>].set_title(<span class="string">"Linear Revenue Expansion"</span>, fontsize=<span class="number">12</span>, fontweight=<span class="string">"bold"</span>)
 axes[<span class="number">0</span>].set_xlabel(<span class="string">"Quarterly Intervals"</span>)
 axes[<span class="number">0</span>].set_ylabel(<span class="string">"Capital Yield ($)"</span>)
 axes[<span class="number">0</span>].grid(<span class="keyword">True</span>)
 
-<span class="comment"># --- Right Axis Plot (Index 1): Exponential Growth Curve ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Sağ Eksen Grafiği (İndeks 1): Üstel Büyüme Eğrisi ---{% else %}# --- Right Axis Plot (Index 1): Exponential Growth Curve ---{% endif %}</span>
 axes[<span class="number">1</span>].plot([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>], [<span class="number">10</span>, <span class="number">40</span>, <span class="number">90</span>, <span class="number">160</span>], color=<span class="string">"#27ae60"</span>, marker=<span class="string">"s"</span>, linewidth=<span class="number">3</span>)
 axes[<span class="number">1</span>].set_title(<span class="string">"Exponential Growth Curve"</span>, fontsize=<span class="number">12</span>, fontweight=<span class="string">"bold"</span>)
 axes[<span class="number">1</span>].set_xlabel(<span class="string">"Quarterly Intervals"</span>)
 axes[<span class="number">1</span>].set_ylabel(<span class="string">"User Scaling Metrics"</span>)
 axes[<span class="number">1</span>].grid(<span class="keyword">True</span>)
 
-<span class="comment"># Setting a unified main layout header title across the entire subplot structure canvas</span>
+<span class="comment">{% if lang == 'tr' %}# Tüm alt grafik tuvali boyunca birleşik bir ana başlık belirleme{% else %}# Setting a unified main layout header title across the entire subplot structure canvas{% endif %}</span>
 fig.suptitle(<span class="string">"Executive Quarterly Performance Telemetry Matrix"</span>, fontsize=<span class="number">16</span>, fontweight=<span class="string">"bold"</span>)
 
 plt.tight_layout()

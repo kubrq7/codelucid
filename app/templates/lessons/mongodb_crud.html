@@ -63,46 +63,50 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>01. Python Backend Unit - MongoDB (NoSQL)</h1>
-    <p>A comprehensive master guide to working with MongoDB in a Python backend ecosystem using the official <code>pymongo</code> library standard to implement complete CRUD architectures.</p>
+    <h1>{% if lang == 'tr' %}01. Python Backend Ünitesi - MongoDB (NoSQL){% else %}01. Python Backend Unit - MongoDB (NoSQL){% endif %}</h1>
+    <p>{% if lang == 'tr' %}Tam CRUD mimarilerini uygulamak için resmî <code>pymongo</code> kütüphane standardını kullanarak, bir Python backend ekosisteminde MongoDB ile çalışmaya yönelik kapsamlı bir ustalık rehberi.{% else %}A comprehensive master guide to working with MongoDB in a Python backend ecosystem using the official <code>pymongo</code> library standard to implement complete CRUD architectures.{% endif %}</p>
 
     <pre><span class="keyword">import</span> pymongo</pre>
 
-    <h2>1. MongoDB Initialization & Collection Setup</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. MongoDB Başlatma ve Koleksiyon Kurulumu{% else %}1. MongoDB Initialization & Collection Setup{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>NoSQL Core Structure:</strong> MongoDB stores data in flexible, JSON-like documents rather than traditional relational tables.</li>
-        <li><strong>Mapping Paradigms:</strong> A SQL <em>Database</em> maps directly to a NoSQL <em>Database</em>, a SQL <em>Table</em> equates to a MongoDB <em>Collection</em>, and a SQL <em>Row</em> is stored as a BSON (Binary JSON) <em>Document</em>.</li>
+        <li>{% if lang == 'tr' %}<strong>NoSQL Çekirdek Yapısı:</strong> MongoDB veriyi geleneksel ilişkisel tablolar yerine esnek, JSON benzeri belgelerde (document) saklar.{% else %}<strong>NoSQL Core Structure:</strong> MongoDB stores data in flexible, JSON-like documents rather than traditional relational tables.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Eşleme Paradigmaları:</strong> Bir SQL <em>Veritabanı</em> doğrudan bir NoSQL <em>Veritabanı</em>na karşılık gelir, bir SQL <em>Tablosu</em> bir MongoDB <em>Koleksiyonu</em>na denktir ve bir SQL <em>Satırı</em> ise BSON (Binary JSON) <em>Belgesi</em> olarak saklanır.{% else %}<strong>Mapping Paradigms:</strong> A SQL <em>Database</em> maps directly to a NoSQL <em>Database</em>, a SQL <em>Table</em> equates to a MongoDB <em>Collection</em>, and a SQL <em>Row</em> is stored as a BSON (Binary JSON) <em>Document</em>.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: Database and Collection Setup ---"</span>)
 
-<span class="comment"># Establish connection to the local MongoDB instance (Default port: 27017)</span>
+<span class="comment">{% if lang == 'tr' %}# Yerel MongoDB örneğine bağlantı kur (Varsayılan port: 27017){% else %}# Establish connection to the local MongoDB instance (Default port: 27017){% endif %}</span>
 client = pymongo.MongoClient(<span class="string">"mongodb://localhost:27017/"</span>)
 
-<span class="comment"># Initialize the target database container</span>
+<span class="comment">{% if lang == 'tr' %}# Hedef veritabanı kapsayıcısını başlat{% else %}# Initialize the target database container{% endif %}</span>
 target_db = client[<span class="string">"production_database"</span>]
 
-<span class="comment"># Initialize the target collection (Equivalent to a SQL table)</span>
+<span class="comment">{% if lang == 'tr' %}# Hedef koleksiyonu başlat (SQL tablosunun karşılığı){% else %}# Initialize the target collection (Equivalent to a SQL table){% endif %}</span>
 product_collection = target_db[<span class="string">"products"</span>]
 <span class="keyword">print</span>(<span class="string">"[INFO] MongoDB client connected and 'products' collection initialized.\n"</span>)</pre>
 
-    <h2>2. Data Insertion Mechanics (Create)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Veri Ekleme Mekanikleri (Create){% else %}2. Data Insertion Mechanics (Create){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Insert One:</strong> Adds a single Python dictionary mapped directly to BSON into the cluster collection. If no explicit <code>_id</code> is given, MongoDB assigns a unique 12-byte <code>ObjectId</code> automatically.</li>
-        <li><strong>Insert Many:</strong> Passes an iterable array list of records via a single atomic network request, radically minimizing network latency and overhead.</li>
+        <li>{% if lang == 'tr' %}<strong>Insert One:</strong> BSON'a doğrudan eşlenen tek bir Python sözlüğünü küme koleksiyonuna ekler. Açık bir <code>_id</code> verilmezse MongoDB otomatik olarak benzersiz 12 baytlık bir <code>ObjectId</code> atar.{% else %}<strong>Insert One:</strong> Adds a single Python dictionary mapped directly to BSON into the cluster collection. If no explicit <code>_id</code> is given, MongoDB assigns a unique 12-byte <code>ObjectId</code> automatically.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Insert Many:</strong> Kayıtlardan oluşan yinelenebilir bir diziyi tek bir atomik ağ isteğiyle iletir; ağ gecikmesini ve yükünü kökten azaltır.{% else %}<strong>Insert Many:</strong> Passes an iterable array list of records via a single atomic network request, radically minimizing network latency and overhead.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: Document Insertion Operations ---"</span>)
 
-<span class="comment"># Inserting a single document (Python dictionary structure mapping to BSON)</span>
+<span class="comment">{% if lang == 'tr' %}# Tek bir belge ekleme (BSON'a eşlenen Python sözlük yapısı){% else %}# Inserting a single document (Python dictionary structure mapping to BSON){% endif %}</span>
 single_product = { <span class="string">"name"</span>: <span class="string">"Wireless Headphones"</span>, <span class="string">"price"</span>: <span class="number">1200</span>, <span class="string">"category"</span>: <span class="string">"Electronics"</span>, <span class="string">"stock"</span>: <span class="number">45</span> }
 insert_result = product_collection.insert_one(single_product)
 <span class="keyword">print</span>(<span class="string">f"[Insert] Single document inserted with ID: {insert_result.inserted_id}"</span>)
 
-<span class="comment"># Inserting multiple documents simultaneously (Optimized bulk insertion)</span>
+<span class="comment">{% if lang == 'tr' %}# Birden fazla belgeyi aynı anda ekleme (Optimize edilmiş toplu ekleme){% else %}# Inserting multiple documents simultaneously (Optimized bulk insertion){% endif %}</span>
 bulk_products = [
     { <span class="string">"name"</span>: <span class="string">"Mechanical Keyboard"</span>, <span class="string">"price"</span>: <span class="number">2500</span>, <span class="string">"category"</span>: <span class="string">"Electronics"</span>, <span class="string">"stock"</span>: <span class="number">15</span> },
     { <span class="string">"name"</span>: <span class="string">"Gaming Mouse"</span>, <span class="string">"price"</span>: <span class="number">850</span>, <span class="string">"category"</span>: <span class="string">"Electronics"</span>, <span class="string">"stock"</span>: <span class="number">60</span> },
@@ -112,28 +116,28 @@ bulk_products = [
 bulk_result = product_collection.insert_many(bulk_products)
 <span class="keyword">print</span>(<span class="string">f"[Insert] Bulk insertion completed. Total count: {len(bulk_result.inserted_ids)}\n"</span>)</pre>
 
-    <h2>3. Document Retrieval, Querying & Limiting (Read)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Belge Getirme, Sorgulama ve Sınırlama (Read){% else %}3. Document Retrieval, Querying & Limiting (Read){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Find One:</strong> Resolves and yields the first matching physical document from the target sequence structure.</li>
-        <li><strong>Query Operators:</strong> Evaluation keys handle advanced condition filtering without writing raw code strings. Common operations include:
+        <li>{% if lang == 'tr' %}<strong>Find One:</strong> Hedef dizi yapısından eşleşen ilk fiziksel belgeyi bulur ve döndürür.{% else %}<strong>Find One:</strong> Resolves and yields the first matching physical document from the target sequence structure.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Sorgu Operatörleri:</strong> Değerlendirme anahtarları, ham kod string'leri yazmadan gelişmiş koşul filtrelemeyi yönetir. Yaygın işlemler şunlardır:{% else %}<strong>Query Operators:</strong> Evaluation keys handle advanced condition filtering without writing raw code strings. Common operations include:{% endif %}
             <ul>
-                <li><code>$gt</code>: Greater Than ($>$)</li>
-                <li><code>$gte</code>: Greater Than or Equal To ($\ge$)</li>
-                <li><code>$lt</code>: Less Than ($<$)</li>
-                <li><code>$lte</code>: Less Than or Equal To ($\le$)</li>
+                <li>{% if lang == 'tr' %}<code>$gt</code>: Büyüktür ($>$){% else %}<code>$gt</code>: Greater Than ($>$){% endif %}</li>
+                <li>{% if lang == 'tr' %}<code>$gte</code>: Büyük veya Eşittir ($\ge$){% else %}<code>$gte</code>: Greater Than or Equal To ($\ge$){% endif %}</li>
+                <li>{% if lang == 'tr' %}<code>$lt</code>: Küçüktür ($<$){% else %}<code>$lt</code>: Less Than ($<$){% endif %}</li>
+                <li>{% if lang == 'tr' %}<code>$lte</code>: Küçük veya Eşittir ($\le$){% else %}<code>$lte</code>: Less Than or Equal To ($\le$){% endif %}</li>
             </ul>
         </li>
-        <li><strong>Cursor Modification:</strong> Methods like <code>.limit()</code> don't slice datasets locally; they restrict records directly inside the database cluster to protect system memory.</li>
+        <li>{% if lang == 'tr' %}<strong>İmleç (Cursor) Değişikliği:</strong> <code>.limit()</code> gibi metotlar veri kümelerini yerelde dilimlemez; sistem belleğini korumak için kayıtları doğrudan veritabanı kümesi içinde kısıtlar.{% else %}<strong>Cursor Modification:</strong> Methods like <code>.limit()</code> don't slice datasets locally; they restrict records directly inside the database cluster to protect system memory.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: Advanced Querying and Result Limiting ---"</span>)
 
-<span class="comment"># 1. Fetching the first available document in the collection</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Koleksiyondaki ilk kullanılabilir belgeyi getirme{% else %}# 1. Fetching the first available document in the collection{% endif %}</span>
 first_item = product_collection.find_one()
 <span class="keyword">print</span>(<span class="string">f"[Find One] Initial Document: {first_item['name'] if first_item else 'None'}"</span>)
 
-<span class="comment"># 2. Querying with evaluation operators ($gt = Greater Than)</span>
+<span class="comment">{% if lang == 'tr' %}# 2. Değerlendirme operatörleriyle sorgulama ($gt = Büyüktür){% else %}# 2. Querying with evaluation operators ($gt = Greater Than){% endif %}</span>
 price_query = { <span class="string">"price"</span>: { <span class="string">"$gt"</span>: <span class="number">1500</span> } }
 filtered_items = product_collection.find(price_query)
 
@@ -141,23 +145,23 @@ filtered_items = product_collection.find(price_query)
 <span class="keyword">for</span> item <span class="keyword">in</span> filtered_items:
     <span class="keyword">print</span>(<span class="string">f" - {item['name']}: {item['price']} TRY"</span>)
 
-<span class="comment"># 3. Restricting result set volume using the Limit clause</span>
+<span class="comment">{% if lang == 'tr' %}# 3. Limit ifadesiyle sonuç kümesi hacmini kısıtlama{% else %}# 3. Restricting result set volume using the Limit clause{% endif %}</span>
 limited_items = product_collection.find().limit(<span class="number">2</span>)
 <span class="keyword">print</span>(<span class="string">"[Limit Result] Restricted Output (Top 2 Items):"</span>)
 <span class="keyword">for</span> item <span class="keyword">in</span> limited_items:
     <span class="keyword">print</span>(<span class="string">f" - {item['name']}"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>4. Data Sorting Mechanics</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Veri Sıralama Mekanikleri{% else %}4. Data Sorting Mechanics{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Ordering:</strong> The <code>.sort()</code> method accepts directional integer metrics to order your documents. Using a <code>1</code> enforces <strong>Ascending</strong> order, whereas a <code>-1</code> enforces <strong>Descending</strong> order.</li>
+        <li>{% if lang == 'tr' %}<strong>Sıralama:</strong> <code>.sort()</code> metodu, belgelerinizi sıralamak için yön belirten tam sayı değerleri kabul eder. <code>1</code> kullanmak <strong>Artan</strong> sıralamayı, <code>-1</code> kullanmak ise <strong>Azalan</strong> sıralamayı zorunlu kılar.{% else %}<strong>Ordering:</strong> The <code>.sort()</code> method accepts directional integer metrics to order your documents. Using a <code>1</code> enforces <strong>Ascending</strong> order, whereas a <code>-1</code> enforces <strong>Descending</strong> order.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: Document Sorting Operations ---"</span>)
 
-<span class="comment"># Sorting order definition: Ascending (1) or Descending (-1)</span>
-<span class="comment"># Sorting products from highest price to lowest price</span>
+<span class="comment">{% if lang == 'tr' %}# Sıralama yönü tanımı: Artan (1) veya Azalan (-1){% else %}# Sorting order definition: Ascending (1) or Descending (-1){% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# Ürünleri en yüksek fiyattan en düşük fiyata doğru sıralama{% else %}# Sorting products from highest price to lowest price{% endif %}</span>
 sorted_by_price = product_collection.find().sort(<span class="string">"price"</span>, -<span class="number">1</span>)
 
 <span class="keyword">print</span>(<span class="string">"[Sort Result] Price Evaluation (Descending):"</span>)
@@ -165,45 +169,45 @@ sorted_by_price = product_collection.find().sort(<span class="string">"price"</s
     <span class="keyword">print</span>(<span class="string">f" - {item['name']}: {item['price']} TRY"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>5. Document Modification (Update)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}5. Belge Değiştirme (Update){% else %}5. Document Modification (Update){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Atomic Operators:</strong> Modifications require explicit updates to prevent accidentally overwriting the entire document.
+        <li>{% if lang == 'tr' %}<strong>Atomik Operatörler:</strong> Değişiklikler, tüm belgenin yanlışlıkla üzerine yazılmasını önlemek için açık güncellemeler gerektirir.{% else %}<strong>Atomic Operators:</strong> Modifications require explicit updates to prevent accidentally overwriting the entire document.{% endif %}
             <ul>
-                <li><code>$set</code>: Rewrites specific fields with new values while leaving other keys untouched.</li>
-                <li><code>$inc</code>: Mathematically adjusts existing numeric values by a positive or negative amount directly in memory.</li>
+                <li>{% if lang == 'tr' %}<code>$set</code>: Diğer anahtarlara dokunmadan belirli alanları yeni değerlerle yeniden yazar.{% else %}<code>$set</code>: Rewrites specific fields with new values while leaving other keys untouched.{% endif %}</li>
+                <li>{% if lang == 'tr' %}<code>$inc</code>: Mevcut sayısal değerleri pozitif veya negatif bir miktarla doğrudan bellekte matematiksel olarak ayarlar.{% else %}<code>$inc</code>: Mathematically adjusts existing numeric values by a positive or negative amount directly in memory.{% endif %}</li>
             </ul>
         </li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 5: Document Modification Operations ---"</span>)
 
-<span class="comment"># Modifying a single document using the atomic $set operator</span>
+<span class="comment">{% if lang == 'tr' %}# Atomik $set operatörünü kullanarak tek bir belgeyi değiştirme{% else %}# Modifying a single document using the atomic $set operator{% endif %}</span>
 update_filter = { <span class="string">"name"</span>: <span class="string">"Gaming Mouse"</span> }
 new_values = { <span class="string">"$set"</span>: { <span class="string">"price"</span>: <span class="number">950</span>, <span class="string">"stock"</span>: <span class="number">55</span> } }
 product_collection.update_one(update_filter, new_values)
 <span class="keyword">print</span>(<span class="string">"[Update] 'Gaming Mouse' metrics updated successfully."</span>)
 
-<span class="comment"># Modifying multiple documents utilizing the arithmetic $inc operator</span>
-<span class="comment"># Increments stock value by 5 for all records matching the 'Electronics' category</span>
+<span class="comment">{% if lang == 'tr' %}# Aritmetik $inc operatörünü kullanarak birden fazla belgeyi değiştirme{% else %}# Modifying multiple documents utilizing the arithmetic $inc operator{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# 'Electronics' kategorisiyle eşleşen tüm kayıtlarda stok değerini 5 artırır{% else %}# Increments stock value by 5 for all records matching the 'Electronics' category{% endif %}</span>
 product_collection.update_many({ <span class="string">"category"</span>: <span class="string">"Electronics"</span> }, { <span class="string">"$inc"</span>: { <span class="string">"stock"</span>: <span class="number">5</span> } })
 <span class="keyword">print</span>(<span class="string">"[Update Many] Stock incremented for all items under 'Electronics' category.\n"</span>)</pre>
 
-    <h2>6. Document Deletion & Collection Drop (Delete)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}6. Belge Silme ve Koleksiyonu Kaldırma (Delete){% else %}6. Document Deletion & Collection Drop (Delete){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Delete One / Many:</strong> Removes active documents that match targeted query filters from the collection space.</li>
-        <li><strong>Drop:</strong> Completely purges the entire collection structural framework and its indices from physical memory, making it much more efficient than executing long individual document deletions.</li>
+        <li>{% if lang == 'tr' %}<strong>Delete One / Many:</strong> Hedeflenen sorgu filtreleriyle eşleşen etkin belgeleri koleksiyon alanından kaldırır.{% else %}<strong>Delete One / Many:</strong> Removes active documents that match targeted query filters from the collection space.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Drop:</strong> Koleksiyonun tüm yapısal iskeletini ve indekslerini fiziksel bellekten tamamen temizler; bu da uzun tek tek belge silme işlemlerinden çok daha verimlidir.{% else %}<strong>Drop:</strong> Completely purges the entire collection structural framework and its indices from physical memory, making it much more efficient than executing long individual document deletions.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 6: Deletion and Cleanup Operations ---"</span>)
 
-<span class="comment"># Removing a specific document from the collection context</span>
+<span class="comment">{% if lang == 'tr' %}# Koleksiyon bağlamından belirli bir belgeyi kaldırma{% else %}# Removing a specific document from the collection context{% endif %}</span>
 delete_query = { <span class="string">"name"</span>: <span class="string">"Wireless Headphones"</span> }
 product_collection.delete_one(delete_query)
 <span class="keyword">print</span>(<span class="string">"[Delete] 'Wireless Headphones' removed from collection."</span>)
 
-<span class="comment"># Erasing the entire collection structural framework from the database (Drop)</span>
+<span class="comment">{% if lang == 'tr' %}# Tüm koleksiyon yapısal iskeletini veritabanından silme (Drop){% else %}# Erasing the entire collection structural framework from the database (Drop){% endif %}</span>
 product_collection.drop()
 <span class="keyword">print</span>(<span class="string">"[Drop] 'products' collection completely removed from the database instance."</span>)
 

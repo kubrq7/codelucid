@@ -60,33 +60,37 @@
     }
 </style>
 
-<div class="container">
-    <h1>16. Unified Master Guide to Python Iterators and Module Architecture</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. The Iterator Protocol (__iter__ & __next__)</h2>
+<div class="container">
+    <h1>{% if lang == 'tr' %}16. Python Yineleyicileri (Iterator) ve Modül Mimarisi İçin Bütünleşik Ustalık Rehberi{% else %}16. Unified Master Guide to Python Iterators and Module Architecture{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Yineleyici Protokolü (__iter__ ve __next__){% else %}1. The Iterator Protocol (__iter__ & __next__){% endif %}</h2>
     <ul>
-        <li><strong>Iterable:</strong> An object that can return an iterator using the <code>iter()</code> method (e.g., lists, strings).</li>
-        <li><strong>Iterator:</strong> A stateful object that produces values sequentially when <code>next()</code> is called.</li>
+        <li>{% if lang == 'tr' %}<strong>Yinelenebilir (Iterable):</strong> <code>iter()</code> metodu ile bir yineleyici döndürebilen nesne (ör. listeler, string'ler).{% else %}<strong>Iterable:</strong> An object that can return an iterator using the <code>iter()</code> method (e.g., lists, strings).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Yineleyici (Iterator):</strong> <code>next()</code> çağrıldığında değerleri sırayla üreten, durumu olan (stateful) nesne.{% else %}<strong>Iterator:</strong> A stateful object that produces values sequentially when <code>next()</code> is called.{% endif %}</li>
     </ul>
-    <p>Under the hood, for-loops call <code>iter()</code> and handle <code>StopIteration</code> automatically.</p>
+    <p>{% if lang == 'tr' %}Perde arkasında for döngüleri <code>iter()</code> fonksiyonunu çağırır ve <code>StopIteration</code> istisnasını otomatik olarak yönetir.{% else %}Under the hood, for-loops call <code>iter()</code> and handle <code>StopIteration</code> automatically.{% endif %}</p>
 
     <pre>fruits_tuple = (<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>)
 iterator_obj = <span class="keyword">iter</span>(fruits_tuple)
 
-<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment"># Outputs: apple</span>
-<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment"># Outputs: banana</span>
-<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment"># Outputs: cherry</span>
-<span class="comment"># next(iterator_obj)       # -> Triggers StopIteration Exception at runtime</span>
+<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment">{% if lang == 'tr' %}# Çıktı: apple{% else %}# Outputs: apple{% endif %}</span>
+<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment">{% if lang == 'tr' %}# Çıktı: banana{% else %}# Outputs: banana{% endif %}</span>
+<span class="keyword">print</span>(<span class="keyword">next</span>(iterator_obj))  <span class="comment">{% if lang == 'tr' %}# Çıktı: cherry{% else %}# Outputs: cherry{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# next(iterator_obj)       # -> Çalışma zamanında StopIteration istisnası oluşturur{% else %}# next(iterator_obj)       # -> Triggers StopIteration Exception at runtime{% endif %}</span>
 
-<span class="comment"># Strings are also built-in iterables</span>
+<span class="comment">{% if lang == 'tr' %}# String'ler de yerleşik yinelenebilir nesnelerdir{% else %}# Strings are also built-in iterables{% endif %}</span>
 word_iterator = <span class="keyword">iter</span>(<span class="string">"code"</span>)
-<span class="keyword">print</span>(<span class="keyword">next</span>(word_iterator))  <span class="comment"># Outputs: c</span></pre>
+<span class="keyword">print</span>(<span class="keyword">next</span>(word_iterator))  <span class="comment">{% if lang == 'tr' %}# Çıktı: c{% else %}# Outputs: c{% endif %}</span></pre>
 
-    <h2>2. Custom Iterators (Class Implementation)</h2>
-    <p>To create an iterator object from scratch, a class must define:</p>
+    <h2>{% if lang == 'tr' %}2. Özel Yineleyiciler (Sınıf Uygulaması){% else %}2. Custom Iterators (Class Implementation){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Sıfırdan bir yineleyici nesnesi oluşturmak için bir sınıfın şunları tanımlaması gerekir:{% else %}To create an iterator object from scratch, a class must define:{% endif %}</p>
     <ul>
-        <li><code>__iter__()</code>: Initializes state and returns the iterator object itself (<code>self</code>).</li>
-        <li><code>__next__()</code>: Computes the next element, tracks index updates, and raises <code>StopIteration</code> to signal the collection boundary limit.</li>
+        <li>{% if lang == 'tr' %}<code>__iter__()</code>: Durumu başlatır ve yineleyici nesnenin kendisini (<code>self</code>) döndürür.{% else %}<code>__iter__()</code>: Initializes state and returns the iterator object itself (<code>self</code>).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>__next__()</code>: Sonraki elemanı hesaplar, indeks güncellemelerini takip eder ve koleksiyon sınırını bildirmek için <code>StopIteration</code> istisnasını oluşturur.{% else %}<code>__next__()</code>: Computes the next element, tracks index updates, and raises <code>StopIteration</code> to signal the collection boundary limit.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">class</span> FiniteCounter:
@@ -106,36 +110,36 @@ word_iterator = <span class="keyword">iter</span>(<span class="string">"code"</s
         <span class="keyword">else</span>:
             <span class="keyword">raise</span> <span class="keyword">StopIteration</span>
 
-<span class="comment"># Consuming the custom iterator via clean loop interaction</span>
+<span class="comment">{% if lang == 'tr' %}# Özel yineleyiciyi temiz bir döngü etkileşimiyle tüketme{% else %}# Consuming the custom iterator via clean loop interaction{% endif %}</span>
 counter_pipeline = FiniteCounter(max_limit=<span class="number">3</span>)
 <span class="keyword">for</span> num <span class="keyword">in</span> counter_pipeline:
     <span class="keyword">print</span>(<span class="string">f"Custom Iterator Output: {</span>num<span class="string">}"</span>)</pre>
 
-    <h2>3. Python Module Architecture & Import Mechanics</h2>
-    <p>Modules allow engineers to break massive codebases into separate reusable .py files. Let's mock a module environment and check built-in platform utilities.</p>
+    <h2>{% if lang == 'tr' %}3. Python Modül Mimarisi ve İçe Aktarma Mekanikleri{% else %}3. Python Module Architecture & Import Mechanics{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Modüller, mühendislerin devasa kod tabanlarını yeniden kullanılabilir ayrı .py dosyalarına bölmesine olanak tanır. Hadi bir modül ortamını taklit edelim ve yerleşik platform araçlarını inceleyelim.{% else %}Modules allow engineers to break massive codebases into separate reusable .py files. Let's mock a module environment and check built-in platform utilities.{% endif %}</p>
 
     <pre><span class="keyword">import</span> platform
 
-<span class="comment"># Accessing platform diagnostic variables</span>
+<span class="comment">{% if lang == 'tr' %}# Platform tanılama değişkenlerine erişme{% else %}# Accessing platform diagnostic variables{% endif %}</span>
 os_type = platform.system()
 <span class="keyword">print</span>(<span class="string">f"\nHost Operating System: {</span>os_type<span class="string">}"</span>)
 
-<span class="comment"># --- Introspection via dir() ---</span>
-<span class="comment"># The dir() built-in function extracts all structural names and variables inside a module.</span>
+<span class="comment">{% if lang == 'tr' %}# --- dir() ile İnceleme (Introspection) ---{% else %}# --- Introspection via dir() ---{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# Yerleşik dir() fonksiyonu, bir modülün içindeki tüm yapısal isimleri ve değişkenleri çıkarır.{% else %}# The dir() built-in function extracts all structural names and variables inside a module.{% endif %}</span>
 platform_attributes = <span class="keyword">dir</span>(platform)
 <span class="keyword">print</span>(<span class="string">f"Sample of internal methods in platform module: {</span>platform_attributes[:<span class="number">5</span>]<span class="string">}"</span>)</pre>
 
-    <h2>4. Structural Import Syntax Variations</h2>
-    <pre><span class="comment"># A) Standard Namespace Import:</span>
-<span class="comment"># import math</span>
-<span class="comment"># print(math.sqrt(16))</span>
+    <h2>{% if lang == 'tr' %}4. Yapısal İçe Aktarma Söz Dizimi Çeşitleri{% else %}4. Structural Import Syntax Variations{% endif %}</h2>
+    <pre><span class="comment">{% if lang == 'tr' %}# A) Standart İsim Alanı İçe Aktarması:{% else %}# A) Standard Namespace Import:{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# import math{% else %}# import math{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# print(math.sqrt(16)){% else %}# print(math.sqrt(16)){% endif %}</span>
 
-<span class="comment"># B) Alias Namespace Import:</span>
-<span class="comment"># import statistics as stats</span>
-<span class="comment"># print(stats.mean([10, 20, 30]))</span>
+<span class="comment">{% if lang == 'tr' %}# B) Takma Adlı İsim Alanı İçe Aktarması:{% else %}# B) Alias Namespace Import:{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# import statistics as stats{% else %}# import statistics as stats{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# print(stats.mean([10, 20, 30])){% else %}# print(stats.mean([10, 20, 30])){% endif %}</span>
 
-<span class="comment"># C) Targeted Extract Import (Omits module namespace prefixes completely):</span>
-<span class="comment"># from os import path</span>
-<span class="comment"># print(path.exists("17_iterators_and_modules.py"))</span></pre>
+<span class="comment">{% if lang == 'tr' %}# C) Hedefli Seçerek İçe Aktarma (Modül isim alanı önekini tamamen atlar):{% else %}# C) Targeted Extract Import (Omits module namespace prefixes completely):{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# from os import path{% else %}# from os import path{% endif %}</span>
+<span class="comment">{% if lang == 'tr' %}# print(path.exists("17_iterators_and_modules.py")){% else %}# print(path.exists("17_iterators_and_modules.py")){% endif %}</span></pre>
 </div>
 {% endblock %}

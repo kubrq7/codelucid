@@ -60,54 +60,58 @@
         }
     </style>
 
-<div class="container">
-    <h1>08. Master Guide to Python Lists (Creation, Manipulation, Comprehension)</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. List Basics & The 4 Built-in Collections</h2>
+<div class="container">
+    <h1>{% if lang == 'tr' %}08. Python Listeleri İçin Ustalık Rehberi (Oluşturma, Değiştirme, Üreteçler){% else %}08. Master Guide to Python Lists (Creation, Manipulation, Comprehension){% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Liste Temelleri ve 4 Yerleşik Koleksiyon{% else %}1. List Basics & The 4 Built-in Collections{% endif %}</h2>
     <pre>engines = ["Cyberpunk", "Unreal", "Unity", "Godot", "Unreal"]
-print(engines)      <span class="comment"># Allows duplicates! Outputs both instances of 'Unreal'</span>
-print(type(engines)) <span class="comment"># Output: &lt;class 'list'&gt;</span>
-print(len(engines))  <span class="comment"># Output: 5</span>
+print(engines)      <span class="comment">{% if lang == 'tr' %}# Yinelenen değerlere izin verir! 'Unreal' öğesinin her iki örneğini de yazdırır{% else %}# Allows duplicates! Outputs both instances of 'Unreal'{% endif %}</span>
+print(type(engines)) <span class="comment">{% if lang == 'tr' %}# Çıktı: &lt;class 'list'&gt;{% else %}# Output: &lt;class 'list'&gt;{% endif %}</span>
+print(len(engines))  <span class="comment">{% if lang == 'tr' %}# Çıktı: 5{% else %}# Output: 5{% endif %}</span>
 
 mixed_profile = ["Dev_Kubra", 2026, True, 98.7]
 languages = list(("Python", "HTML", "CSS"))</pre>
 
-    <h2>2. Accessing List Items & Slicing Boundaries</h2>
+    <h2>{% if lang == 'tr' %}2. Liste Öğelerine Erişim ve Dilimleme Sınırları{% else %}2. Accessing List Items & Slicing Boundaries{% endif %}</h2>
     <pre>tools = ["VS_Code", "Git", "Docker", "Terminal", "Postman", "Figma"]
 
-print(tools[1])   <span class="comment"># Positive Indexing -&gt; Output: Git</span>
-print(tools[-1])  <span class="comment"># Negative Indexing (starts from end) -&gt; Output: Figma</span>
+print(tools[1])   <span class="comment">{% if lang == 'tr' %}# Pozitif İndeksleme -&gt; Çıktı: Git{% else %}# Positive Indexing -&gt; Output: Git{% endif %}</span>
+print(tools[-1])  <span class="comment">{% if lang == 'tr' %}# Negatif İndeksleme (sondan başlar) -&gt; Çıktı: Figma{% else %}# Negative Indexing (starts from end) -&gt; Output: Figma{% endif %}</span>
 
-<span class="comment"># ⚠️ THE SLICING RULES</span>
-print(tools[2:5]) <span class="comment"># Index 2, 3, and 4 -&gt; Output: ['Docker', 'Terminal', 'Postman']</span>
-print(tools[:3])  <span class="comment"># From start up to index 3 -&gt; Output: ['VS_Code', 'Git', 'Docker']</span>
-print(tools[3:])  <span class="comment"># From index 3 to the very end -&gt; Output: ['Terminal', 'Postman', 'Figma']</span>
-print(tools[-4:-1]) <span class="comment"># Negative slice -&gt; Output: ['Docker', 'Terminal', 'Postman']</span></pre>
+<span class="comment">{% if lang == 'tr' %}# ⚠️ DİLİMLEME KURALLARI{% else %}# ⚠️ THE SLICING RULES{% endif %}</span>
+print(tools[2:5]) <span class="comment">{% if lang == 'tr' %}# 2, 3 ve 4. indeksler -&gt; Çıktı: ['Docker', 'Terminal', 'Postman']{% else %}# Index 2, 3, and 4 -&gt; Output: ['Docker', 'Terminal', 'Postman']{% endif %}</span>
+print(tools[:3])  <span class="comment">{% if lang == 'tr' %}# Baştan 3. indekse kadar -&gt; Çıktı: ['VS_Code', 'Git', 'Docker']{% else %}# From start up to index 3 -&gt; Output: ['VS_Code', 'Git', 'Docker']{% endif %}</span>
+print(tools[3:])  <span class="comment">{% if lang == 'tr' %}# 3. indeksten en sona kadar -&gt; Çıktı: ['Terminal', 'Postman', 'Figma']{% else %}# From index 3 to the very end -&gt; Output: ['Terminal', 'Postman', 'Figma']{% endif %}</span>
+print(tools[-4:-1]) <span class="comment">{% if lang == 'tr' %}# Negatif dilim -&gt; Çıktı: ['Docker', 'Terminal', 'Postman']{% else %}# Negative slice -&gt; Output: ['Docker', 'Terminal', 'Postman']{% endif %}</span></pre>
 
-    <h2>3. Modifying & Inserting Items</h2>
+    <h2>{% if lang == 'tr' %}3. Öğeleri Değiştirme ve Araya Ekleme{% else %}3. Modifying & Inserting Items{% endif %}</h2>
     <pre>servers = ["Apache", "Nginx", "IIS"]
 servers[2] = "LiteSpeed" 
 game_modes = ["Survival", "Sandbox", "Creative", "Hardcore"]
 game_modes[1:3] = ["StoryMode", "RPG", "Co-Op"] 
 game_modes[1:3] = ["Multiplayer"]</pre>
 
-    <h2>4. Adding & Extending Lists</h2>
+    <h2>{% if lang == 'tr' %}4. Listelere Ekleme ve Listeleri Genişletme{% else %}4. Adding & Extending Lists{% endif %}</h2>
     <pre>backlog = ["Fix Bug 01", "Update CSS"]
 backlog.append("Deploy Server")
 backlog.insert(1, "Review Code")
 hardware = ["CPU", "GPU"]
 peripherals = ("Mouse", "Keyboard")
 hardware.extend(peripherals)
-print(hardware) <span class="comment"># Output: ['CPU', 'GPU', 'Mouse', 'Keyboard']</span></pre>
+print(hardware) <span class="comment">{% if lang == 'tr' %}# Çıktı: ['CPU', 'GPU', 'Mouse', 'Keyboard']{% else %}# Output: ['CPU', 'GPU', 'Mouse', 'Keyboard']{% endif %}</span></pre>
 
-    <h2>5. Removing List Items</h2>
+    <h2>{% if lang == 'tr' %}5. Liste Öğelerini Silme{% else %}5. Removing List Items{% endif %}</h2>
     <pre>projects = ["Web_App", "AI_Bot", "Game_Jam", "AI_Bot", "Scripts"]
 projects.remove("AI_Bot")
 popped_item = projects.pop(2)
 del projects[0]
 projects.clear()</pre>
 
-    <h2>6. Iterating / Looping Through Lists</h2>
+    <h2>{% if lang == 'tr' %}6. Listeler Üzerinde Döngüyle Gezinme{% else %}6. Iterating / Looping Through Lists{% endif %}</h2>
     <pre>skills = ["Frontend", "Backend", "Databases"]
 for skill in skills:
     print(f"Skill: {skill}")
@@ -117,17 +121,17 @@ for i in range(len(skills)):
 
 [print(f"Short Loop: {item}") for item in skills]</pre>
 
-    <h2>7. List Comprehension (The Inline Magic)</h2>
+    <h2>{% if lang == 'tr' %}7. Liste Üreteci (List Comprehension) (Satır İçi Sihir){% else %}7. List Comprehension (The Inline Magic){% endif %}</h2>
     <pre>scores = [45, 82, 94, 55, 70, 100]
 engineered_scores = [s for s in scores if s &gt; 60]
 caps_skills = [x.upper() for x in skills]
 tasks = ["Done", "WIP", "Pending", "WIP"]
 updated_tasks = [t if t != "WIP" else "Testing" for t in tasks]</pre>
 
-    <h2>8. Sorting & Reversing Realities</h2>
+    <h2>{% if lang == 'tr' %}8. Sıralama ve Tersine Çevirme Gerçekleri{% else %}8. Sorting & Reversing Realities{% endif %}</h2>
     <div class="important">
-        <strong>⚠️ CRITICAL: sort() alters the ORIGINAL list directly (In-place mutation)!</strong><br>
-        <strong>⚠️ CASE-SENSITIVE SORT TRAP:</strong> sort() groups ALL Capital letters before lowercase letters! Use <code>tags.sort(key=str.lower)</code> for a true alphabetical sort.
+        {% if lang == 'tr' %}<strong>⚠️ KRİTİK: sort() ORİJİNAL listeyi doğrudan değiştirir (yerinde değişiklik)!</strong><br> <strong>⚠️ BÜYÜK/KÜÇÜK HARFE DUYARLI SIRALAMA TUZAĞI:</strong> sort() TÜM büyük harfleri küçük harflerden önce gruplar! Gerçek bir alfabetik sıralama için <code>tags.sort(key=str.lower)</code> kullanın.{% else %}<strong>⚠️ CRITICAL: sort() alters the ORIGINAL list directly (In-place mutation)!</strong><br>
+        <strong>⚠️ CASE-SENSITIVE SORT TRAP:</strong> sort() groups ALL Capital letters before lowercase letters! Use <code>tags.sort(key=str.lower)</code> for a true alphabetical sort.{% endif %}
     </div>
     <pre>matrix_values = [88, 21, 5, 64, 12]
 matrix_values.sort()
@@ -135,13 +139,13 @@ matrix_values.sort(reverse=True)
 checkpoint_saves = ["Level 1", "Boss Fight", "Level 2"]
 checkpoint_saves.reverse()</pre>
 
-    <h2>9. Safe Copying & Memory Referencing</h2>
-    <p>Typing 'list_b = list_a' DOES NOT copy the list. It creates a reference link.</p>
+    <h2>{% if lang == 'tr' %}9. Güvenli Kopyalama ve Bellek Referansı{% else %}9. Safe Copying & Memory Referencing{% endif %}</h2>
+    <p>{% if lang == 'tr' %}'list_b = list_a' yazmak listeyi KOPYALAMAZ. Bir referans bağlantısı oluşturur.{% else %}Typing 'list_b = list_a' DOES NOT copy the list. It creates a reference link.{% endif %}</p>
     <pre>copy_method_1 = original.copy()
 copy_method_2 = list(original)
 copy_method_3 = original[:]</pre>
 
-    <h2>10. Joining Collections</h2>
+    <h2>{% if lang == 'tr' %}10. Koleksiyonları Birleştirme{% else %}10. Joining Collections{% endif %}</h2>
     <pre>group_one = ["x", "y"]
 group_two = [7, 8]
 combined_1 = group_one + group_two

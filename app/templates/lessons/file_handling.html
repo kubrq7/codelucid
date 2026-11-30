@@ -65,70 +65,76 @@
     }
 </style>
 
-<div class="container">
-    <h1>01. Comprehensive Master Guide to File I/O Streams, Context Managers, and Read/Write Permissions</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>PART 1: The Accessibility Modes & Stream Typing</h2>
-    <p>Python's built-in <code>open()</code> function establishes a bridge to the storage layer using the following syntax: <code>open(file_name, mode)</code>.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}01. Dosya G/Ç Akışları, Bağlam Yöneticileri ve Okuma/Yazma İzinleri İçin Kapsamlı Ustalık Rehberi{% else %}01. Comprehensive Master Guide to File I/O Streams, Context Managers, and Read/Write Permissions{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}BÖLÜM 1: Erişim Modları ve Akış Tipleri{% else %}PART 1: The Accessibility Modes & Stream Typing{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python'ın yerleşik <code>open()</code> fonksiyonu, depolama katmanına şu söz dizimiyle bir köprü kurar: <code>open(file_name, mode)</code>.{% else %}Python's built-in <code>open()</code> function establishes a bridge to the storage layer using the following syntax: <code>open(file_name, mode)</code>.{% endif %}</p>
     
-    <h3>The Channels Matrix</h3>
+    <h3>{% if lang == 'tr' %}Kanal Matrisi{% else %}The Channels Matrix{% endif %}</h3>
     <ul>
-        <li><code>"r"</code> <strong>(Read):</strong> Default mode. Opens a file strictly for reading. Raises a <code>FileNotFoundError</code> if the target file is missing.</li>
-        <li><code>"w"</code> <strong>(Write):</strong> Opens a file for writing. Truncates (wipes out) existing data entirely. Creates the file if it doesn't exist.</li>
-        <li><code>"a"</code> <strong>(Append):</strong> Opens a file for writing. Preserves existing data, appending any new input directly to the end. Creates the file if it doesn't exist.</li>
-        <li><code>"x"</code> <strong>(Create):</strong> Exclusive creation mode. Builds a fresh file. Raises a <code>FileExistsError</code> if the target path is already taken.</li>
+        <li>{% if lang == 'tr' %}<code>"r"</code> <strong>(Okuma):</strong> Varsayılan moddur. Dosyayı yalnızca okumak için açar. Hedef dosya yoksa <code>FileNotFoundError</code> oluşturur.{% else %}<code>"r"</code> <strong>(Read):</strong> Default mode. Opens a file strictly for reading. Raises a <code>FileNotFoundError</code> if the target file is missing.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>"w"</code> <strong>(Yazma):</strong> Dosyayı yazmak için açar. Mevcut veriyi tamamen keser (siler). Dosya yoksa oluşturur.{% else %}<code>"w"</code> <strong>(Write):</strong> Opens a file for writing. Truncates (wipes out) existing data entirely. Creates the file if it doesn't exist.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>"a"</code> <strong>(Ekleme):</strong> Dosyayı yazmak için açar. Mevcut veriyi korur ve yeni girdiyi doğrudan sona ekler. Dosya yoksa oluşturur.{% else %}<code>"a"</code> <strong>(Append):</strong> Opens a file for writing. Preserves existing data, appending any new input directly to the end. Creates the file if it doesn't exist.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>"x"</code> <strong>(Oluşturma):</strong> Özel (exclusive) oluşturma modudur. Yepyeni bir dosya oluşturur. Hedef yol zaten doluysa <code>FileExistsError</code> oluşturur.{% else %}<code>"x"</code> <strong>(Create):</strong> Exclusive creation mode. Builds a fresh file. Raises a <code>FileExistsError</code> if the target path is already taken.{% endif %}</li>
     </ul>
 
-    <h3>The Stream Encodings</h3>
+    <h3>{% if lang == 'tr' %}Akış Kodlamaları{% else %}The Stream Encodings{% endif %}</h3>
     <ul>
-        <li><code>"t"</code> <strong>(Text):</strong> Default layout. Decodes binary configurations into standard text string characters (<code>'str'</code>).</li>
-        <li><code>"b"</code> <strong>(Binary):</strong> Raw, uninterpreted byte streams. Vital for compiled assets like images, videos, or PDFs (e.g., PNG, MP4).</li>
+        <li>{% if lang == 'tr' %}<code>"t"</code> <strong>(Metin):</strong> Varsayılan düzendir. İkili yapıları standart metin karakterlerine (<code>'str'</code>) çözer.{% else %}<code>"t"</code> <strong>(Text):</strong> Default layout. Decodes binary configurations into standard text string characters (<code>'str'</code>).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>"b"</code> <strong>(İkili):</strong> Ham, yorumlanmamış bayt akışlarıdır. Resim, video veya PDF gibi derlenmiş dosyalar (ör. PNG, MP4) için şarttır.{% else %}<code>"b"</code> <strong>(Binary):</strong> Raw, uninterpreted byte streams. Vital for compiled assets like images, videos, or PDFs (e.g., PNG, MP4).{% endif %}</li>
     </ul>
 
     <pre>filename = <span class="string">"demofile.txt"</span>
 
-<span class="comment"># --- Setup Routine ---
-# Pre-seeding the target file with a clean multilined string pattern for testing.</span>
+<span class="comment">{% if lang == 'tr' %}# --- Hazırlık Rutini ---
+# Hedef dosyayı, test için temiz çok satırlı bir metinle önceden dolduruyoruz.{% else %}# --- Setup Routine ---
+# Pre-seeding the target file with a clean multilined string pattern for testing.{% endif %}</span>
 <span class="keyword">with</span> <span class="keyword">open</span>(filename, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> setup_file:
     setup_file.write(<span class="string">"Hello! Welcome to demofile.txt\n"</span>)
     setup_file.write(<span class="string">"This file is for testing purposes.\n"</span>)
     setup_file.write(<span class="string">"Good Luck!"</span>)</pre>
 
-    <h2>PART 2: Extraction Operations (Reading Methods)</h2>
-    <p>Using the modern <code>with</code> statement (Context Manager) is the industry production standard. It automatically triggers the file closing mechanism, preventing system memory leaks even if runtime exceptions happen.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 2: Veri Çıkarma İşlemleri (Okuma Metotları){% else %}PART 2: Extraction Operations (Reading Methods){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Modern <code>with</code> deyimini (Bağlam Yöneticisi) kullanmak sektörün üretim standardıdır. Çalışma zamanı istisnaları oluşsa bile dosya kapatma mekanizmasını otomatik olarak tetikler ve sistem belleği sızıntılarını önler.{% else %}Using the modern <code>with</code> statement (Context Manager) is the industry production standard. It automatically triggers the file closing mechanism, preventing system memory leaks even if runtime exceptions happen.{% endif %}</p>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Complete and Limited Character Reading ---"</span>)
 
 <span class="keyword">with</span> <span class="keyword">open</span>(filename, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
-    <span class="comment"># read(n) extracts exactly 'n' characters from the current stream position.</span>
+    <span class="comment">{% if lang == 'tr' %}# read(n), akışın o anki konumundan tam olarak 'n' karakter okur.{% else %}# read(n) extracts exactly 'n' characters from the current stream position.{% endif %}</span>
     first_five_chars = file_stream.read(<span class="number">5</span>)
     <span class="keyword">print</span>(<span class="string">f"Extraction [First 5 Tokens]: '{</span>first_five_chars<span class="string">}'"</span>)
     
-    <span class="comment"># An unconstrained read() sucks out all remaining leftover data in the buffer.</span>
+    <span class="comment">{% if lang == 'tr' %}# Sınırsız bir read() çağrısı, tamponda kalan tüm veriyi çeker.{% else %}# An unconstrained read() sucks out all remaining leftover data in the buffer.{% endif %}</span>
     remaining_payload = file_stream.read()
     <span class="keyword">print</span>(<span class="string">f"Remaining Stream Data:\n{</span>remaining_payload<span class="string">}\n"</span>)</pre>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 2. Line-by-Line Incremental Processing ---"</span>)
 <span class="keyword">with</span> <span class="keyword">open</span>(filename, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
-    <span class="comment"># readline() extracts data until it strikes a newline (\n) boundary marker.</span>
+    <span class="comment">{% if lang == 'tr' %}# readline(), bir satır sonu (\n) işaretine rastlayana kadar veri okur.{% else %}# readline() extracts data until it strikes a newline (\n) boundary marker.{% endif %}</span>
     line_one = file_stream.readline().strip()
     line_two = file_stream.readline().strip()
     <span class="keyword">print</span>(<span class="string">f"Line 1 Pipeline Result: {</span>line_one<span class="string">}"</span>)
     <span class="keyword">print</span>(<span class="string">f"Line 2 Pipeline Result: {</span>line_two<span class="string">}\n"</span>)</pre>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 3. Iterative Generator Streaming ---"</span>)
-<span class="comment"># Performance Tip: Iterating over the file object directly processes data row by row, 
-# preventing RAM overloads when dealing with massive multi-gigabyte production logs.</span>
+<span class="comment">{% if lang == 'tr' %}# Performans İpucu: Dosya nesnesi üzerinde doğrudan döngü kurmak veriyi satır satır işler,
+# böylece birkaç gigabaytlık devasa üretim günlüklerinde RAM'in aşırı dolmasını önler.{% else %}# Performance Tip: Iterating over the file object directly processes data row by row, 
+# preventing RAM overloads when dealing with massive multi-gigabyte production logs.{% endif %}</span>
 <span class="keyword">with</span> <span class="keyword">open</span>(filename, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
     row_index = <span class="number">1</span>
     <span class="keyword">for</span> data_row <span class="keyword">in</span> file_stream:
         <span class="keyword">print</span>(<span class="string">f"Iterative Frame [{</span>row_index<span class="string">}]: {</span>data_row.strip()<span class="string">}"</span>)
         row_index += <span class="number">1</span></pre>
 
-    <h2>PART 3: Injection Operations (Writing, Appending & Creation)</h2>
+    <h2>{% if lang == 'tr' %}BÖLÜM 3: Veri Yazma İşlemleri (Yazma, Ekleme ve Oluşturma){% else %}PART 3: Injection Operations (Writing, Appending & Creation){% endif %}</h2>
     
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 4. Appending Persistent Data Tracks ---"</span>)
-<span class="comment"># Mode "a" jumps directly to the EOF (End-of-File) marker, preserving old entries.</span>
+<span class="comment">{% if lang == 'tr' %}# "a" modu doğrudan dosya sonu (EOF) işaretine atlar ve eski kayıtları korur.{% else %}# Mode "a" jumps directly to the EOF (End-of-File) marker, preserving old entries.{% endif %}</span>
 <span class="keyword">with</span> <span class="keyword">open</span>(filename, <span class="string">"a"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> file_stream:
     file_stream.write(<span class="string">"\nNow the file has more content!"</span>)
 
@@ -136,7 +142,7 @@
     <span class="keyword">print</span>(verification.read())</pre>
 
     <div class="important">
-        <strong>CRITICAL WARNING:</strong> Mode <code>"w"</code> immediately clears the entire target file to 0 bytes upon opening! Any unbacked data will be permanently overwritten.
+        {% if lang == 'tr' %}<strong>KRİTİK UYARI:</strong> <code>"w"</code> modu, dosyayı açar açmaz hedef dosyayı tamamen 0 bayta temizler! Yedeklenmemiş her veri kalıcı olarak üzerine yazılır.{% else %}<strong>CRITICAL WARNING:</strong> Mode <code>"w"</code> immediately clears the entire target file to 0 bytes upon opening! Any unbacked data will be permanently overwritten.{% endif %}
     </div>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 5. Destructive Overwrite Execution ---"</span>)
@@ -149,28 +155,28 @@
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 6. Guarded Exclusive File Creation ---"</span>)
 secure_target = <span class="string">"myfile.txt"</span>
 
-<span class="comment"># Dynamic safety check to handle old test files cleanly before testing exclusive creation</span>
+<span class="comment">{% if lang == 'tr' %}# Özel oluşturmayı test etmeden önce eski test dosyalarını temiz biçimde ele almak için dinamik güvenlik kontrolü{% else %}# Dynamic safety check to handle old test files cleanly before testing exclusive creation{% endif %}</span>
 <span class="keyword">if</span> os.path.exists(secure_target):
     os.remove(secure_target)
 
 <span class="keyword">try</span>:
-    <span class="comment"># Mode "x" will build the file, but crashes with a FileExistsError if the file name is taken.</span>
+    <span class="comment">{% if lang == 'tr' %}# "x" modu dosyayı oluşturur, ancak dosya adı alınmışsa FileExistsError ile çöker.{% else %}# Mode "x" will build the file, but crashes with a FileExistsError if the file name is taken.{% endif %}</span>
     <span class="keyword">with</span> <span class="keyword">open</span>(secure_target, <span class="string">"x"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> fresh_stream:
         fresh_stream.write(<span class="string">"Standalone signature initialized successfully."</span>)
         <span class="keyword">print</span>(<span class="string">f"[STATUS] Fresh asset '{</span>secure_target<span class="string">}' built securely."</span>)
 <span class="keyword">except</span> <span class="keyword">FileExistsError</span>:
     <span class="keyword">print</span>(<span class="string">f"[GUARD RESCUE] Blocked. File '{</span>secure_target<span class="string relay">}' already exists on this machine path."</span>)</pre>
 
-    <h2>PART 4: Resource Teardown Methods (Manual Streams)</h2>
+    <h2>{% if lang == 'tr' %}BÖLÜM 4: Kaynakları Serbest Bırakma Yöntemleri (Elle Yönetilen Akışlar){% else %}PART 4: Resource Teardown Methods (Manual Streams){% endif %}</h2>
     <div class="important">
-        <strong>Anti-Pattern Warning:</strong> If you skip using a <code>with</code> block context, you must explicitly close resources manually. Failure or execution exceptions occurring prior to a manual <code>close()</code> method will keep resource lock states active on your host operating system.
+        {% if lang == 'tr' %}<strong>Kötü Uygulama Uyarısı:</strong> Bir <code>with</code> bloğu bağlamı kullanmayı atlarsanız kaynakları açıkça elle kapatmanız gerekir. Elle yapılan <code>close()</code> çağrısından önce bir hata ya da çalışma istisnası oluşursa, ana işletim sisteminizde kaynak kilitleri etkin kalmaya devam eder.{% else %}<strong>Anti-Pattern Warning:</strong> If you skip using a <code>with</code> block context, you must explicitly close resources manually. Failure or execution exceptions occurring prior to a manual <code>close()</code> method will keep resource lock states active on your host operating system.{% endif %}
     </div>
 
     <pre>manual_bridge = <span class="keyword">open</span>(<span class="string">"manual_log.txt"</span>, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>)
 <span class="keyword">try</span>:
     manual_bridge.write(<span class="string">"Telemetry manual record."</span>)
 <span class="keyword">finally</span>:
-    <span class="comment"># The try-finally layout ensures the resource teardown executes even if a system failure happens.</span>
+    <span class="comment">{% if lang == 'tr' %}# try-finally düzeni, sistem hatası olsa bile kaynakların serbest bırakılmasını garanti eder.{% else %}# The try-finally layout ensures the resource teardown executes even if a system failure happens.{% endif %}</span>
     manual_bridge.close()</pre>
 </div>
 {% endblock %}

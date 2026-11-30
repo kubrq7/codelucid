@@ -65,91 +65,95 @@
     }
 </style>
 
-<div class="container">
-    <h1>18. Comprehensive Mastering Guide to Python Regular Expressions (RegEx)</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Core RegEx Operations & Match Objects</h2>
-    <p>The <code>re</code> module permits robust pattern scanning inside string targets. Pre-checking boundaries can be achieved using anchors: <code>^</code> (Starts with) and <code>$</code> (Ends with).</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}18. Python Düzenli İfadeleri (RegEx) İçin Kapsamlı Ustalık Rehberi{% else %}18. Comprehensive Mastering Guide to Python Regular Expressions (RegEx){% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Temel RegEx İşlemleri ve Match Nesneleri{% else %}1. Core RegEx Operations & Match Objects{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>re</code> modülü, string hedefleri içinde sağlam desen taramasına izin verir. Sınır ön kontrolleri çapalar (anchors) kullanılarak yapılabilir: <code>^</code> (ile başlar) ve <code>$</code> (ile biter).{% else %}The <code>re</code> module permits robust pattern scanning inside string targets. Pre-checking boundaries can be achieved using anchors: <code>^</code> (Starts with) and <code>$</code> (Ends with).{% endif %}</p>
 
     <pre>sample_text = <span class="string">"The rain in Spain"</span>
 
-<span class="comment"># Basic Verification using re.search()</span>
+<span class="comment">{% if lang == 'tr' %}# re.search() ile Temel Doğrulama{% else %}# Basic Verification using re.search(){% endif %}</span>
 search_check = re.search(<span class="string">"^The.*Spain$"</span>, sample_text)
 <span class="keyword">if</span> search_check:
     <span class="keyword">print</span>(<span class="string">"Pattern Validated: String starts with 'The' and ends with 'Spain'"</span>)
 
-<span class="comment"># --- The 4 Primary Engine Functions ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- 4 Temel Motor Fonksiyonu ---{% else %}# --- The 4 Primary Engine Functions ---{% endif %}</span>
 
-<span class="comment"># A) re.findall() -> Returns a list containing all successful string matches</span>
+<span class="comment">{% if lang == 'tr' %}# A) re.findall() -> Başarılı tüm string eşleşmelerini içeren bir liste döndürür{% else %}# A) re.findall() -> Returns a list containing all successful string matches{% endif %}</span>
 matches = re.findall(<span class="string">"ai"</span>, sample_text)
-<span class="keyword">print</span>(<span class="string">f"findall() Result: {</span>matches<span class="string">}"</span>) <span class="comment"># Outputs: ['ai', 'ai']</span>
+<span class="keyword">print</span>(<span class="string">f"findall() Result: {</span>matches<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Çıktı: ['ai', 'ai']{% else %}# Outputs: ['ai', 'ai']{% endif %}</span>
 
-<span class="comment"># B) re.search() -> Scans from left to right; returns a structural Match Object for the FIRST occurrence</span>
+<span class="comment">{% if lang == 'tr' %}# B) re.search() -> Soldan sağa tarar; İLK eşleşme için yapısal bir Match Nesnesi döndürür{% else %}# B) re.search() -> Scans from left to right; returns a structural Match Object for the FIRST occurrence{% endif %}</span>
 first_space = re.search(<span class="string">"\s"</span>, sample_text)
 <span class="keyword">print</span>(<span class="string">f"First whitespace absolute memory tracking start position: {</span>first_space.start()<span class="string">}"</span>)
 
-<span class="comment"># C) re.split() -> Dissects a string into pieces at each matching character junction</span>
+<span class="comment">{% if lang == 'tr' %}# C) re.split() -> Bir string'i her eşleşen karakter noktasında parçalara ayırır{% else %}# C) re.split() -> Dissects a string into pieces at each matching character junction{% endif %}</span>
 split_words = re.split(<span class="string">"\s"</span>, sample_text)
-<span class="keyword">print</span>(<span class="string">f"Split Result List: {</span>split_words<span class="string">}"</span>) <span class="comment"># Outputs: ['The', 'rain', 'in', 'Spain']</span>
+<span class="keyword">print</span>(<span class="string">f"Split Result List: {</span>split_words<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Çıktı: ['The', 'rain', 'in', 'Spain']{% else %}# Outputs: ['The', 'rain', 'in', 'Spain']{% endif %}</span>
 
-<span class="comment"># Controlling splits via maxsplit parameter:</span>
+<span class="comment">{% if lang == 'tr' %}# maxsplit parametresiyle bölmeleri kontrol etme:{% else %}# Controlling splits via maxsplit parameter:{% endif %}</span>
 restricted_split = re.split(<span class="string">"\s"</span>, sample_text, maxsplit=<span class="number">1</span>)
 <span class="keyword">print</span>(<span class="string">f"Maxsplit=1 Boundary Output: {</span>restricted_split<span class="string">}"</span>)
 
-<span class="comment"># D) re.sub() -> Replaces matching patterns with an explicitly configured replacement string</span>
+<span class="comment">{% if lang == 'tr' %}# D) re.sub() -> Eşleşen desenleri açıkça belirlenmiş bir yedek string ile değiştirir{% else %}# D) re.sub() -> Replaces matching patterns with an explicitly configured replacement string{% endif %}</span>
 modified_text = re.sub(<span class="string">"\s"</span>, <span class="string">"9"</span>, sample_text)
-<span class="keyword">print</span>(<span class="string">f"Substituted Output String: {</span>modified_text<span class="string">}"</span>) <span class="comment"># Outputs: The9rain9in9Spain</span>
+<span class="keyword">print</span>(<span class="string">f"Substituted Output String: {</span>modified_text<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Çıktı: The9rain9in9Spain{% else %}# Outputs: The9rain9in9Spain{% endif %}</span>
 
-<span class="comment"># Restricting replacements via count parameter:</span>
+<span class="comment">{% if lang == 'tr' %}# count parametresiyle değiştirmeleri sınırlama:{% else %}# Restricting replacements via count parameter:{% endif %}</span>
 limited_substitution = re.sub(<span class="string">"\s"</span>, <span class="string">"9"</span>, sample_text, count=<span class="number">2</span>)
 <span class="keyword">print</span>(<span class="string">f"Counted Substitution Output: {</span>limited_substitution<span class="string">}"</span>)</pre>
 
-    <h2>2. Match Object Introspection Methods</h2>
-    <p>When <code>re.search()</code> successfully flags a pattern, it creates an internal <strong>Match Object</strong>. If no criteria match, it returns <code>None</code>.</p>
+    <h2>{% if lang == 'tr' %}2. Match Nesnesi İnceleme Metotları{% else %}2. Match Object Introspection Methods{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>re.search()</code> bir deseni başarıyla işaretlediğinde, dahili bir <strong>Match Nesnesi</strong> oluşturur. Hiçbir kriter eşleşmezse <code>None</code> döndürür.{% else %}When <code>re.search()</code> successfully flags a pattern, it creates an internal <strong>Match Object</strong>. If no criteria match, it returns <code>None</code>.{% endif %}</p>
 
-    <pre>target_match = re.search(<span class="string">r"\bS\w+"</span>, sample_text) <span class="comment"># Scanning for a word starting with capital 'S'</span>
+    <pre>target_match = re.search(<span class="string">r"\bS\w+"</span>, sample_text) <span class="comment">{% if lang == 'tr' %}# Büyük 'S' ile başlayan bir kelimeyi arama{% else %}# Scanning for a word starting with capital 'S'{% endif %}</span>
 
 <span class="keyword">if</span> target_match:
-    <span class="comment"># .span() -> Returns a tuple containing the (start_index, end_index) locations</span>
+    <span class="comment">{% if lang == 'tr' %}# .span() -> (başlangıç_indeksi, bitiş_indeksi) konumlarını içeren bir tuple döndürür{% else %}# .span() -> Returns a tuple containing the (start_index, end_index) locations{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"Match Coordinate Boundaries (.span()): {</span>target_match.span()<span class="string">}"</span>)
     
-    <span class="comment"># .string -> Returns the exact raw input string passed into the execution engine</span>
+    <span class="comment">{% if lang == 'tr' %}# .string -> Çalıştırma motoruna verilen ham girdi string'ini aynen döndürür{% else %}# .string -> Returns the exact raw input string passed into the execution engine{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"Inspected Raw String Context (.string): {</span>target_match.string<span class="string">}"</span>)
     
-    <span class="comment"># .group() -> Returns the concrete piece of the text where the match was triggered</span>
+    <span class="comment">{% if lang == 'tr' %}# .group() -> Eşleşmenin tetiklendiği metin parçasını döndürür{% else %}# .group() -> Returns the concrete piece of the text where the match was triggered{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"Extracted Value String (.group()): {</span>target_match.group()<span class="string">}"</span>)</pre>
 
-    <h2>3. Metacharacters, Special Sequences & Sets</h2>
-    <p>Below is a quick structural blueprint tracking common RegEx expressions:</p>
+    <h2>{% if lang == 'tr' %}3. Meta Karakterler, Özel Diziler ve Kümeler{% else %}3. Metacharacters, Special Sequences & Sets{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Aşağıda yaygın RegEx ifadelerini izleyen hızlı bir yapısal taslak yer almaktadır:{% else %}Below is a quick structural blueprint tracking common RegEx expressions:{% endif %}</p>
 
-    <h3>Metacharacters</h3>
+    <h3>{% if lang == 'tr' %}Meta Karakterler{% else %}Metacharacters{% endif %}</h3>
     <ul>
-        <li><code>[]</code> &rarr; Character sets (e.g., <code>"[a-m]"</code> scans lower-case letters from a to m)</li>
-        <li><code>\</code> &rarr; Signals a special escape sequence or turns off metacharacter meaning</li>
-        <li><code>.</code> &rarr; Wildcard operator tracking any character except newline structures</li>
-        <li><code>*</code> &rarr; Zero or more occurrences of the preceding element</li>
-        <li><code>+</code> &rarr; One or more occurrences of the preceding element</li>
-        <li><code>?</code> &rarr; Zero or one occurrence of the preceding element</li>
-        <li><code>{}</code> &rarr; Matches exactly the specified number of pattern repetitions</li>
+        <li>{% if lang == 'tr' %}<code>[]</code> &rarr; Karakter kümeleri (ör. <code>"[a-m]"</code> a'dan m'ye kadar küçük harfleri tarar){% else %}<code>[]</code> &rarr; Character sets (e.g., <code>"[a-m]"</code> scans lower-case letters from a to m){% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\</code> &rarr; Özel bir kaçış dizisini işaret eder veya meta karakter anlamını kapatır{% else %}<code>\</code> &rarr; Signals a special escape sequence or turns off metacharacter meaning{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>.</code> &rarr; Satır sonu yapıları dışındaki her karakteri izleyen joker karakter operatörü{% else %}<code>.</code> &rarr; Wildcard operator tracking any character except newline structures{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>*</code> &rarr; Kendinden önceki öğenin sıfır veya daha fazla tekrarı{% else %}<code>*</code> &rarr; Zero or more occurrences of the preceding element{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>+</code> &rarr; Kendinden önceki öğenin bir veya daha fazla tekrarı{% else %}<code>+</code> &rarr; One or more occurrences of the preceding element{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>?</code> &rarr; Kendinden önceki öğenin sıfır veya bir tekrarı{% else %}<code>?</code> &rarr; Zero or one occurrence of the preceding element{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>{}</code> &rarr; Belirtilen sayıda desen tekrarını tam olarak eşleştirir{% else %}<code>{}</code> &rarr; Matches exactly the specified number of pattern repetitions{% endif %}</li>
     </ul>
 
-    <h3>Special Sequences</h3>
-    <p><small class="comment">(Prefixing with r'' avoids raw slash escape string corruption)</small></p>
+    <h3>{% if lang == 'tr' %}Özel Diziler{% else %}Special Sequences{% endif %}</h3>
+    <p>{% if lang == 'tr' %}<small class="comment">(r'' önekini kullanmak, ham ters eğik çizgi kaçış string'inin bozulmasını önler)</small>{% else %}<small class="comment">(Prefixing with r'' avoids raw slash escape string corruption)</small>{% endif %}</p>
     <ul>
-        <li><code>\A</code> &rarr; Matches only if specified characters are at the absolute start of the sequence</li>
-        <li><code>\Z</code> &rarr; Matches only if specified characters are at the absolute end of the sequence</li>
-        <li><code>\b</code> &rarr; Flags matches at the boundary edges of words (e.g., <code>r"\bain"</code> or <code>r"ain\b"</code>)</li>
-        <li><code>\d</code> &rarr; Matches any standard digit tracking from 0-9</li>
-        <li><code>\D</code> &rarr; Matches any element that is NOT a standard digit</li>
-        <li><code>\s</code> &rarr; Matches any generic whitespace layout character</li>
-        <li><code>\w</code> &rarr; Matches alphanumeric characters including alpha, numbers, and underscore (_)</li>
+        <li>{% if lang == 'tr' %}<code>\A</code> &rarr; Yalnızca belirtilen karakterler dizinin en başındaysa eşleşir{% else %}<code>\A</code> &rarr; Matches only if specified characters are at the absolute start of the sequence{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\Z</code> &rarr; Yalnızca belirtilen karakterler dizinin en sonundaysa eşleşir{% else %}<code>\Z</code> &rarr; Matches only if specified characters are at the absolute end of the sequence{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\b</code> &rarr; Kelimelerin sınır kenarlarındaki eşleşmeleri işaretler (ör. <code>r"\bain"</code> veya <code>r"ain\b"</code>){% else %}<code>\b</code> &rarr; Flags matches at the boundary edges of words (e.g., <code>r"\bain"</code> or <code>r"ain\b"</code>){% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\d</code> &rarr; 0-9 arasındaki herhangi bir standart rakamı eşleştirir{% else %}<code>\d</code> &rarr; Matches any standard digit tracking from 0-9{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\D</code> &rarr; Standart bir rakam OLMAYAN her öğeyi eşleştirir{% else %}<code>\D</code> &rarr; Matches any element that is NOT a standard digit{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\s</code> &rarr; Herhangi bir genel boşluk düzeni karakterini eşleştirir{% else %}<code>\s</code> &rarr; Matches any generic whitespace layout character{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>\w</code> &rarr; Harfleri, rakamları ve alt çizgiyi (_) içeren alfanümerik karakterleri eşleştirir{% else %}<code>\w</code> &rarr; Matches alphanumeric characters including alpha, numbers, and underscore (_){% endif %}</li>
     </ul>
 
-    <h3>Explicit Custom Sets</h3>
+    <h3>{% if lang == 'tr' %}Açık Özel Kümeler{% else %}Explicit Custom Sets{% endif %}</h3>
     <ul>
-        <li><code>[arn]</code> &rarr; Targets any single character present in the set</li>
-        <li><code>[^arn]</code> &rarr; Targets any single character EXCEPT those specified in the exclusion brackets</li>
-        <li><code>[0-9]</code> &rarr; Ranges matching any number from 0 to 9 inclusive</li>
+        <li>{% if lang == 'tr' %}<code>[arn]</code> &rarr; Kümede bulunan herhangi bir tek karakteri hedefler{% else %}<code>[arn]</code> &rarr; Targets any single character present in the set{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>[^arn]</code> &rarr; Dışlama parantezlerinde belirtilenler HARİÇ herhangi bir tek karakteri hedefler{% else %}<code>[^arn]</code> &rarr; Targets any single character EXCEPT those specified in the exclusion brackets{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>[0-9]</code> &rarr; 0'dan 9'a kadar (dâhil) herhangi bir sayıyı eşleştiren aralıklar{% else %}<code>[0-9]</code> &rarr; Ranges matching any number from 0 to 9 inclusive{% endif %}</li>
     </ul>
 </div>
 {% endblock %}

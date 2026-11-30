@@ -59,26 +59,30 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>13. Comprehensive Guide to Structural Pattern Matching & Loops in Python</h1>
+    <h1>{% if lang == 'tr' %}13. Python'da Yapısal Desen Eşleştirme ve Döngüler İçin Kapsamlı Rehber{% else %}13. Comprehensive Guide to Structural Pattern Matching & Loops in Python{% endif %}</h1>
 
     
-    <h2>1. Structural Pattern Matching (match-case)</h2>
-    <p>Introduced in Python 3.10+, <code>match-case</code> replaces deep if-elif trees with optimized patterns.</p>
+    <h2>{% if lang == 'tr' %}1. Yapısal Desen Eşleştirme (match-case){% else %}1. Structural Pattern Matching (match-case){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python 3.10+ ile gelen <code>match-case</code>, derin if-elif ağaçlarının yerini optimize edilmiş desenlerle alır.{% else %}Introduced in Python 3.10+, <code>match-case</code> replaces deep if-elif trees with optimized patterns.{% endif %}</p>
     <pre>match http_method:
     case "POST" | "PUT" if status_code == 401:
         print("Security Halt: User unauthenticated.")
     case _:
         print("HTTP Operation unrecognized.")</pre>
 
-    <h2>2. The While Loop (Conditional Control)</h2>
-    <p>Runs indefinitely as long as its condition is True. Beware of infinite loops!</p>
+    <h2>{% if lang == 'tr' %}2. While Döngüsü (Koşullu Kontrol){% else %}2. The While Loop (Conditional Control){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Koşulu True olduğu sürece sonsuza kadar çalışır. Sonsuz döngülere dikkat edin!{% else %}Runs indefinitely as long as its condition is True. Beware of infinite loops!{% endif %}</p>
     <pre>while retry_count &lt; max_retries and not system_ready:
     retry_count += 1
     if retry_count == 2:
         system_ready = True</pre>
 
-    <h2>3. The For Loop (Sequence Iteration)</h2>
+    <h2>{% if lang == 'tr' %}3. For Döngüsü (Dizi Üzerinde Yineleme){% else %}3. The For Loop (Sequence Iteration){% endif %}</h2>
     <pre>for node in target_nodes:
     print(f"Deploying microservice configuration layer onto: {node}")
 
@@ -87,9 +91,9 @@ for character in "A19":
 
     
 
-    <h2>4. Loop Controls: Break, Continue, & Else</h2>
+    <h2>{% if lang == 'tr' %}4. Döngü Kontrolleri: Break, Continue ve Else{% else %}4. Loop Controls: Break, Continue, & Else{% endif %}</h2>
     <div class="important">
-        <strong>⚠️ CRITICAL TRAP:</strong> The <code>else</code> block will NOT run if the loop is terminated via <code>break</code>.
+        {% if lang == 'tr' %}<strong>⚠️ KRİTİK TUZAK:</strong> Döngü <code>break</code> ile sonlandırılırsa <code>else</code> bloğu ÇALIŞMAZ.{% else %}<strong>⚠️ CRITICAL TRAP:</strong> The <code>else</code> block will NOT run if the loop is terminated via <code>break</code>.{% endif %}
     </div>
     <pre>for number in range(1, 6):
     if number == 2: continue
@@ -97,18 +101,18 @@ for character in "A19":
 else:
     print("Sequence fully depleted without structural interruption.")</pre>
 
-    <h2>5. Generating Dials via range()</h2>
-    <p>Memory-efficient sequence generator: <code>range(start, stop, step)</code>.</p>
+    <h2>{% if lang == 'tr' %}5. range() ile Sayı Dizileri Üretme{% else %}5. Generating Dials via range(){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bellek açısından verimli dizi üreteci: <code>range(start, stop, step)</code>.{% else %}Memory-efficient sequence generator: <code>range(start, stop, step)</code>.{% endif %}</p>
     <pre>for countdown in range(3, 0, -1):
     print(f"Engine ignition countdown: {countdown}")</pre>
 
-    <h2>6. Nested Loops & Matrix Intersections</h2>
-    <p>The inner loop completes its <em>entire</em> cycle for every single step of the outer loop.</p>
+    <h2>{% if lang == 'tr' %}6. İç İçe Döngüler ve Matris Kesişimleri{% else %}6. Nested Loops & Matrix Intersections{% endif %}</h2>
+    <p>{% if lang == 'tr' %}İçteki döngü, dıştaki döngünün her bir adımında <em>tüm</em> turunu tamamlar.{% else %}The inner loop completes its <em>entire</em> cycle for every single step of the outer loop.{% endif %}</p>
     <pre>for row in matrix_rows:
     for col in matrix_cols:
         print(f"Targeting sector coordinates -&gt; [{row} : {col}]")</pre>
 
-    <h2>7. The Pass Keyword in Loops</h2>
-    <p>Use <code>pass</code> as a null operation placeholder to maintain valid syntax when drafting structural templates.</p>
+    <h2>{% if lang == 'tr' %}7. Döngülerde Pass Anahtar Kelimesi{% else %}7. The Pass Keyword in Loops{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Yapısal şablonlar hazırlarken geçerli söz dizimini korumak için <code>pass</code> deyimini hiçbir şey yapmayan bir yer tutucu olarak kullanın.{% else %}Use <code>pass</code> as a null operation placeholder to maintain valid syntax when drafting structural templates.{% endif %}</p>
 </div>
 {% endblock %}

@@ -10,8 +10,12 @@ CodeLucid - TR/EN dil desteği (ortak arayüz metinleri ve yardımcı fonksiyonl
 NOT: Buradaki metinler sana ait sabit metinlerdir; basit HTML (<strong>, <br>) içerebilir.
 """
 
+import logging
+
 from flask import has_request_context, session
 from markupsafe import Markup
+
+log = logging.getLogger("codelucid.i18n")
 
 SUPPORTED_LANGS = ("en", "tr")
 DEFAULT_LANG = "en"
@@ -26,6 +30,8 @@ TRANSLATIONS = {
         "back_to_home": "← Back to Home",
         "back_to_lessons": "← Back to Lessons",
         "back_to_quiz_lab": "← Back to Quiz Lab",
+        "menu_open": "Open menu",
+        "menu_close": "Close menu",
         # Quiz arayüzü
         "quiz_question": "Question",
         "quiz_of": "of",
@@ -47,6 +53,8 @@ TRANSLATIONS = {
         # Playground (Learn with Code)
         "playground_ok": "Code executed successfully.",
         "playground_error": "Error occurred.",
+        "playground_timeout": "Execution timed out.",
+        "playground_no_output": "No output returned.",
     },
     "tr": {
         # Genel
@@ -56,7 +64,9 @@ TRANSLATIONS = {
         "lang_tr_title": "Türkçeye geç",
         "back_to_home": "← Ana Sayfaya Dön",
         "back_to_lessons": "← Derslere Dön",
-        "back_to_quiz_lab": "← Soru Laboratuvarı Dön",
+        "back_to_quiz_lab": "← Soru Laboratuvarına Dön",
+        "menu_open": "Menüyü aç",
+        "menu_close": "Menüyü kapat",
         # Quiz arayüzü
         "quiz_question": "Soru",
         "quiz_of": "/",
@@ -74,10 +84,12 @@ TRANSLATIONS = {
         "quiz_good_text": "Temel mekanikler normal parametreler içinde çalışıyor. Üretim seviyesine ulaşmak için işaretlenen konuları gözden geçir.",
         "quiz_fail_title": "Traceback Hatası Yakalandı",
         "quiz_fail_text": "Tutarsız yapısal takip tespit edildi. Dokümantasyonu yeniden incele ve testi tekrar çalıştır.",
-        "quiz_not_found": "Quiz soruları bulunamadı.",
+        "quiz_not_found": "Sorular bulunamadı.",
         # Playground (Learn with Code)
         "playground_ok": "Kod başarıyla çalıştırıldı.",
         "playground_error": "Bir hata oluştu.",
+        "playground_timeout": "Çalıştırma zaman aşımına uğradı.",
+        "playground_no_output": "Çıktı döndürülmedi.",
     },
 }
 
@@ -110,11 +122,24 @@ def get_current_lang():
     return normalize_lang(session.get("lang")) or DEFAULT_LANG
 
 
+_WARNED = set()
+
+
+def _warn_once(kind, lang, key):
+    """Eksik çeviri sessizce İngilizce kalmasın: her anahtar için bir kez uyarı yazar."""
+    marker = (kind, lang, key)
+    if marker not in _WARNED:
+        _WARNED.add(marker)
+        log.warning("Eksik %s çevirisi (%s): %s", kind, lang, key)
+
+
 def get_translation(lang, key):
-    """Düz metin döndürür. Anahtar o dilde yoksa İngilizceye, o da yoksa anahtarın kendisine düşer."""
+    """Düz metin döndürür. Anahtar o dilde yoksa İngilizceye (uyarı loglanır), o da yoksa anahtarın kendisine düşer."""
     table = TRANSLATIONS.get(lang) or TRANSLATIONS[DEFAULT_LANG]
     if key in table:
         return table[key]
+    if lang != DEFAULT_LANG:
+        _warn_once("anahtar", lang, key)
     return TRANSLATIONS[DEFAULT_LANG].get(key, key)
 
 
@@ -124,12 +149,29 @@ def translate(key):
 
 
 def pick(en_text, tr_text):
-    """Şablonlarda L('English', 'Türkçe'). Türkçe boşsa İngilizce gösterilir."""
-    if get_current_lang() == "tr" and tr_text:
-        return Markup(tr_text)
+    """Şablonlarda L('English', 'Türkçe'). Türkçe boşsa İngilizce gösterilir (uyarı loglanır)."""
+    if get_current_lang() == "tr":
+        if tr_text:
+            return Markup(tr_text)
+        _warn_once("L()", "tr", (en_text or "")[:60])
     return Markup(en_text)
 
 
 def get_js_strings(lang):
     """JavaScript için {anahtar: metin} sözlüğü."""
     return {key: get_translation(lang, key) for key in JS_KEYS}
+
+
+def find_missing_translations():
+    """TRANSLATIONS içinde bir dilde olup diğerinde olmayan anahtarları döndürür: {dil: [anahtarlar]}."""
+    missing = {}
+    for lang in SUPPORTED_LANGS:
+        others = set().union(*(set(TRANSLATIONS[o]) for o in SUPPORTED_LANGS if o != lang))
+        gap = sorted(others - set(TRANSLATIONS[lang]))
+        if gap:
+            missing[lang] = gap
+    for key in JS_KEYS:
+        for lang in SUPPORTED_LANGS:
+            if key not in TRANSLATIONS[lang]:
+                missing.setdefault(lang, []).append(key)
+    return missing

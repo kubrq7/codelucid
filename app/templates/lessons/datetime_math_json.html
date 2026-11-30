@@ -60,64 +60,70 @@
     }
 </style>
 
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>17. Deep Dive into Datetime Engine, Math Operators, and JSON Pipelines</h1>
+    <h1>{% if lang == 'tr' %}17. Datetime Motoru, Matematik Operatörleri ve JSON İşlem Hatlarına Derinlemesine Bakış{% else %}17. Deep Dive into Datetime Engine, Math Operators, and JSON Pipelines{% endif %}</h1>
 
     <pre><span class="keyword">import</span> datetime
 <span class="keyword">import</span> math
 <span class="keyword">import</span> json</pre>
 
-    <h2>1. The Datetime Engine & String Formatting</h2>
-    <p>Python relies on the built-in 'datetime' module to instantiate temporal stamps.</p>
+    <h2>{% if lang == 'tr' %}1. Datetime Motoru ve String Biçimlendirme{% else %}1. The Datetime Engine & String Formatting{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python, zaman damgaları oluşturmak için yerleşik 'datetime' modülünü kullanır.{% else %}Python relies on the built-in 'datetime' module to instantiate temporal stamps.{% endif %}</p>
 
-    <pre><span class="comment"># Fetching the exact current machine operational runtime parameters</span>
+    <pre><span class="comment">{% if lang == 'tr' %}# Makinenin o anki tam çalışma zamanı parametrelerini al{% else %}# Fetching the exact current machine operational runtime parameters{% endif %}</span>
 current_snapshot = datetime.datetime.now()
 <span class="keyword">print</span>(<span class="string">"--- Datetime Extraction Matrix ---"</span>)
 <span class="keyword">print</span>(<span class="string">f"Raw Object: {</span>current_snapshot<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Extracted Year Factor: {</span>current_snapshot.year<span class="string">}"</span>)
 
-<span class="comment"># --- Formatting Datetime Objects into Strings via strftime() ---
-# %A -> Weekday fullname | %B -> Month fullname | %Y -> 4-digit Year</span>
+<span class="comment">{% if lang == 'tr' %}# --- Datetime Nesnelerini strftime() ile String'e Biçimlendirme ---
+# %A -> Haftanın gününün tam adı | %B -> Ayın tam adı | %Y -> 4 haneli yıl{% else %}# --- Formatting Datetime Objects into Strings via strftime() ---
+# %A -> Weekday fullname | %B -> Month fullname | %Y -> 4-digit Year{% endif %}</span>
 formatted_day = current_snapshot.strftime(<span class="string">"%A"</span>)
 formatted_month = current_snapshot.strftime(<span class="string">"%B"</span>)
 <span class="keyword">print</span>(<span class="string">f"Human Readable Strings: {</span>formatted_day<span class="string">} of {</span>formatted_month<span class="string">}"</span>)
 
-<span class="comment"># --- Manually Instantiating Explicit Target Dates ---
-# Signature: datetime.datetime(year, month, day, hour=0, minute=0, second=0)</span>
+<span class="comment">{% if lang == 'tr' %}# --- Belirli Hedef Tarihleri Elle Oluşturma ---
+# İmza: datetime.datetime(year, month, day, hour=0, minute=0, second=0){% else %}# --- Manually Instantiating Explicit Target Dates ---
+# Signature: datetime.datetime(year, month, day, hour=0, minute=0, second=0){% endif %}</span>
 historical_checkpoint = datetime.datetime(<span class="number">2020</span>, <span class="number">5</span>, <span class="number">17</span>, <span class="number">14</span>, <span class="number">30</span>)
 <span class="keyword">print</span>(<span class="string">f"Configured Static Checkpoint: {</span>historical_checkpoint<span class="string">}"</span>)</pre>
 
-    <h2>2. Core Mathematics & The Math Module</h2>
-    <p>Python provides global primitives (min, max, abs, pow) and a specialized 'math' module.</p>
+    <h2>{% if lang == 'tr' %}2. Temel Matematik ve Math Modülü{% else %}2. Core Mathematics & The Math Module{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python, global temel fonksiyonlar (min, max, abs, pow) ve özel bir 'math' modülü sunar.{% else %}Python provides global primitives (min, max, abs, pow) and a specialized 'math' module.{% endif %}</p>
 
-    <pre><span class="comment"># A) Global Built-in Functions</span>
+    <pre><span class="comment">{% if lang == 'tr' %}# A) Global Yerleşik Fonksiyonlar{% else %}# A) Global Built-in Functions{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"\n--- Core Mathematics Outputs ---"</span>)
 <span class="keyword">print</span>(<span class="string">f"Max Value Check: {</span><span class="keyword">max</span>(<span class="number">5</span>, <span class="number">10</span>, <span class="number">25</span>)<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Min Value Check: {</span><span class="keyword">min</span>(<span class="number">5</span>, <span class="number">10</span>, <span class="number">25</span>)<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Absolute Vector Magnitude: {</span><span class="keyword">abs</span>(-<span class="number">7.25</span>)<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Power Calculation Engine (4^3): {</span><span class="keyword">pow</span>(<span class="number">4</span>, <span class="number">3</span>)<span class="string">}"</span>)
 
-<span class="comment"># B) Specialized math Module Operations</span>
+<span class="comment">{% if lang == 'tr' %}# B) Özel math Modülü İşlemleri{% else %}# B) Specialized math Module Operations{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Square Root Calculation: {</span>math.sqrt(<span class="number">64</span>)<span class="string">}"</span>)
-<span class="keyword">print</span>(<span class="string">f"Ceiling Rounding (math.ceil 1.4): {</span>math.ceil(<span class="number">1.4</span>)<span class="string">}"</span>)   <span class="comment"># Rounds UP to next integer</span>
-<span class="keyword">print</span>(<span class="string">f"Floor Rounding (math.floor 1.4): {</span>math.floor(<span class="number">1.4</span>)<span class="string">}"</span>) <span class="comment"># Rounds DOWN to next integer</span>
+<span class="keyword">print</span>(<span class="string">f"Ceiling Rounding (math.ceil 1.4): {</span>math.ceil(<span class="number">1.4</span>)<span class="string">}"</span>)   <span class="comment">{% if lang == 'tr' %}# Bir sonraki tam sayıya YUKARI yuvarlar{% else %}# Rounds UP to next integer{% endif %}</span>
+<span class="keyword">print</span>(<span class="string">f"Floor Rounding (math.floor 1.4): {</span>math.floor(<span class="number">1.4</span>)<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Bir sonraki tam sayıya AŞAĞI yuvarlar{% else %}# Rounds DOWN to next integer{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Mathematical PI Constant Value: {</span>math.pi<span class="string">}"</span>)</pre>
 
-    <h2>3. JSON Serialization & Deserialization Pipelines</h2>
-    <p>Data transmission requires mapping native Python objects into compliant JSON text strings.</p>
+    <h2>{% if lang == 'tr' %}3. JSON Serileştirme ve Ters Serileştirme İşlem Hatları{% else %}3. JSON Serialization & Deserialization Pipelines{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Veri iletimi, yerel Python nesnelerinin uyumlu JSON metin string'lerine dönüştürülmesini gerektirir.{% else %}Data transmission requires mapping native Python objects into compliant JSON text strings.{% endif %}</p>
     <ul>
-        <li><code>json.loads()</code>: Parses an incoming JSON string and transforms it into a Python Dict.</li>
-        <li><code>json.dumps()</code>: Converts a native Python collection into an outgoing JSON string format.</li>
+        <li>{% if lang == 'tr' %}<code>json.loads()</code>: Gelen bir JSON string'ini ayrıştırır ve Python sözlüğüne (Dict) dönüştürür.{% else %}<code>json.loads()</code>: Parses an incoming JSON string and transforms it into a Python Dict.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>json.dumps()</code>: Yerel bir Python koleksiyonunu giden bir JSON string biçimine dönüştürür.{% else %}<code>json.dumps()</code>: Converts a native Python collection into an outgoing JSON string format.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- JSON Serialization Actions ---"</span>)
 
-<span class="comment"># A) Deserialization: JSON Text String ---> Native Python Dictionary</span>
+<span class="comment">{% if lang == 'tr' %}# A) Ters Serileştirme: JSON Metin String'i ---> Yerel Python Sözlüğü{% else %}# A) Deserialization: JSON Text String ---> Native Python Dictionary{% endif %}</span>
 incoming_json_payload = <span class="string">'{"name": "John", "age": 30, "city": "New York"}'</span>
 parsed_python_dict = json.loads(incoming_json_payload)
 <span class="keyword">print</span>(<span class="string">f"Deserialized Dict Lookup: {</span>parsed_python_dict[<span class="string">'city'</span>]<span class="string">} | Type: {</span><span class="keyword">type</span>(parsed_python_dict)<span class="string">}"</span>)
 
-<span class="comment"># B) Serialization: Native Python Object ---> Outgoing JSON Text String</span>
+<span class="comment">{% if lang == 'tr' %}# B) Serileştirme: Yerel Python Nesnesi ---> Giden JSON Metin String'i{% else %}# B) Serialization: Native Python Object ---> Outgoing JSON Text String{% endif %}</span>
 developer_profile = {
     <span class="string">"username"</span>: <span class="string">"kubra_dev"</span>,
     <span class="string">"verified"</span>: <span class="keyword">True</span>,
@@ -125,14 +131,17 @@ developer_profile = {
     <span class="string">"active_repositories"</span>: [<span class="string">"engine_v1"</span>, <span class="string">"ui_v2"</span>]
 }
 
-<span class="comment"># Converting into a raw, single-line unformatted string payload</span>
+<span class="comment">{% if lang == 'tr' %}# Ham, tek satırlık, biçimlendirilmemiş bir string verisine dönüştürme{% else %}# Converting into a raw, single-line unformatted string payload{% endif %}</span>
 raw_json_output = json.dumps(developer_profile)
 <span class="keyword">print</span>(<span class="string">f"Raw Serialized String: {</span>raw_json_output<span class="string">}"</span>)
 
-<span class="comment"># --- Advanced Pretty Printing & Sorting Arguments ---
+<span class="comment">{% if lang == 'tr' %}# --- Gelişmiş Düzenli Yazdırma ve Sıralama Argümanları ---
+# - indent: Girintili, düzenli bir biçimde yazar.
+# - sort_keys: JSON anahtarlarının alfabetik sırayla serileştirilmesini sağlar.
+# - separators: Veri yükünü azaltmak için varsayılan ayırıcı boşlukları değiştirir.{% else %}# --- Advanced Pretty Printing & Sorting Arguments ---
 # - indent: Formats with structured tab indent spaces.
 # - sort_keys: Forces JSON keys to be serialized alphabetically.
-# - separators: Overrides default token spaces to reduce data overhead padding.</span>
+# - separators: Overrides default token spaces to reduce data overhead padding.{% endif %}</span>
 optimized_json_output = json.dumps(
     developer_profile, 
     indent=<span class="number">4</span>, 

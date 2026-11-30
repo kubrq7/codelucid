@@ -64,18 +64,23 @@
         margin: 20px 0;
     }
 </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>01. Comprehensive Master Guide to Python Modules, Namespaces, Aliasing, and Standard Library Integration</h1>
+    <h1>{% if lang == 'tr' %}01. Python Modülleri, İsim Alanları, Takma Adlar ve Standart Kütüphane Entegrasyonu İçin Kapsamlı Ustalık Rehberi{% else %}01. Comprehensive Master Guide to Python Modules, Namespaces, Aliasing, and Standard Library Integration{% endif %}</h1>
 
     <div class="important">
-        <strong>THE CONCEPT OF MODULES:</strong> A module is simply a file containing Python definitions, functions, and statements. Modules allow you to logically organize your Python code architecture. Grouping related code into a module makes the code much easier to reuse and scale.
+        {% if lang == 'tr' %}<strong>MODÜL KAVRAMI:</strong> Modül, Python tanımlarını, fonksiyonlarını ve deyimlerini içeren basit bir dosyadır. Modüller, Python kod mimarinizi mantıksal olarak düzenlemenizi sağlar. İlişkili kodları bir modülde toplamak, kodu yeniden kullanmayı ve ölçeklemeyi çok daha kolay hale getirir.{% else %}<strong>THE CONCEPT OF MODULES:</strong> A module is simply a file containing Python definitions, functions, and statements. Modules allow you to logically organize your Python code architecture. Grouping related code into a module makes the code much easier to reuse and scale.{% endif %}
     </div>
 
-    <h2>PART 1: The Different Import Methodologies</h2>
+    <h2>{% if lang == 'tr' %}BÖLÜM 1: Farklı İçe Aktarma Yöntemleri{% else %}PART 1: The Different Import Methodologies{% endif %}</h2>
     
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Standard Module Import & Namespace Protection ---"</span>)
-<span class="comment"># Importing an entire module keeps its global namespace separate. 
-# You must use the dot (.) operator to access its functions.</span>
+<span class="comment">{% if lang == 'tr' %}# Bir modülün tamamını içe aktarmak, global isim alanını ayrı tutar.
+# Fonksiyonlarına erişmek için nokta (.) operatörünü kullanmalısınız.{% else %}# Importing an entire module keeps its global namespace separate. 
+# You must use the dot (.) operator to access its functions.{% endif %}</span>
 <span class="keyword">import</span> platform
 
 system_layer = platform.system()
@@ -83,8 +88,9 @@ system_layer = platform.system()
 
 
 <span class="keyword">print</span>(<span class="string">"--- 2. Module Aliasing (Renaming for Clean Code) ---"</span>)
-<span class="comment"># Using the 'as' keyword creates an alias. Highly utilized in data science.
-# Example: import numpy as np, import pandas as pd</span>
+<span class="comment">{% if lang == 'tr' %}# 'as' anahtar kelimesi bir takma ad (alias) oluşturur. Veri biliminde sıkça kullanılır.
+# Örnek: import numpy as np, import pandas as pd{% else %}# Using the 'as' keyword creates an alias. Highly utilized in data science.
+# Example: import numpy as np, import pandas as pd{% endif %}</span>
 <span class="keyword">import</span> platform <span class="keyword">as</span> plt_engine
 
 processor_architecture = plt_engine.machine()
@@ -92,28 +98,43 @@ processor_architecture = plt_engine.machine()
 
 
 <span class="keyword">print</span>(<span class="string">"--- 3. Specific Member Extraction (Selective Imports) ---"</span>)
-<span class="comment"># The 'from ... import ...' syntax pulls specific elements directly into the local namespace.
-# Warning: This bypasses the need for the dot (.) operator, but risks naming collisions.</span>
+<span class="comment">{% if lang == 'tr' %}# 'from ... import ...' söz dizimi belirli öğeleri doğrudan yerel isim alanına çeker.
+# Uyarı: Bu, nokta (.) operatörüne olan ihtiyacı ortadan kaldırır ancak isim çakışması riski taşır.{% else %}# The 'from ... import ...' syntax pulls specific elements directly into the local namespace.
+# Warning: This bypasses the need for the dot (.) operator, but risks naming collisions.{% endif %}</span>
 <span class="keyword">from</span> platform <span class="keyword">import</span> python_version, processor
 
 <span class="keyword">print</span>(<span class="string">f"Python Core Version: {</span>python_version()<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Hardware Processor Type: {</span>processor()<span class="string">}\n"</span>)</pre>
 
-    <h2>PART 2: Dynamic Introspection & Examining Modules</h2>
+    <h2>{% if lang == 'tr' %}BÖLÜM 2: Dinamik İnceleme (Introspection) ve Modülleri Keşfetme{% else %}PART 2: Dynamic Introspection & Examining Modules{% endif %}</h2>
     
     <pre><span class="keyword">print</span>(<span class="string">"--- 4. Introspection Using the dir() Function ---"</span>)
-<span class="comment"># The built-in dir() function returns a sorted list of strings containing 
+<span class="comment">{% if lang == 'tr' %}# Yerleşik dir() fonksiyonu, belirli bir kapsam veya modül içindeki tanımlı tüm isimleri
+# (değişkenler, modüller, fonksiyonlar) içeren sıralı bir string listesi döndürür.
+
+# platform modülü içindeki kullanılabilir özelliklerin küçük bir bölümünü listeleme{% else %}# The built-in dir() function returns a sorted list of strings containing 
 # all defined names (variables, modules, functions) inside a specific scope or module.
 
-# Listing a fraction of available properties inside the platform module</span>
+# Listing a fraction of available properties inside the platform module{% endif %}</span>
 platform_contents = <span class="keyword">dir</span>(platform)
 <span class="keyword">print</span>(<span class="string">f"Total defined properties inside 'platform': {</span><span class="keyword">len</span>(platform_contents)<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"First 5 available properties: {</span>platform_contents[:<span class="number">5</span>]<span class="string">}\n"</span>)</pre>
 
-    <h2>PART 3: Creating a Custom User-Defined Module</h2>
-    <p>To demonstrate how students can build their own code libraries, let's pretend we have an external file named <code>'mymodule.py'</code> containing structural dictionaries and custom functions.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 3: Özel Kullanıcı Tanımlı Modül Oluşturma{% else %}PART 3: Creating a Custom User-Defined Module{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Öğrencilerin kendi kod kütüphanelerini nasıl oluşturabileceğini göstermek için, yapısal sözlükler ve özel fonksiyonlar içeren <code>'mymodule.py'</code> adlı harici bir dosyamız olduğunu varsayalım.{% else %}To demonstrate how students can build their own code libraries, let's pretend we have an external file named <code>'mymodule.py'</code> containing structural dictionaries and custom functions.{% endif %}</p>
 
-    <pre><span class="comment"># --- SIMULATING THE EXTERNAL CODE STRUCTURE ---
+    <pre><span class="comment">{% if lang == 'tr' %}# --- HARİCİ KOD YAPISINI SİMÜLE ETME ---
+# Dosya: mymodule.py
+# --------------------------------------------------
+# def greeting(name):
+#     return f"Hello, {name}!"
+#
+# person1 = {
+#     "name": "John",
+#     "age": 36,
+#     "country": "Norway"
+# }
+# --------------------------------------------------{% else %}# --- SIMULATING THE EXTERNAL CODE STRUCTURE ---
 # File: mymodule.py
 # --------------------------------------------------
 # def greeting(name):
@@ -124,16 +145,16 @@ platform_contents = <span class="keyword">dir</span>(platform)
 #     "age": 36,
 #     "country": "Norway"
 # }
-# --------------------------------------------------</span>
+# --------------------------------------------------{% endif %}</span>
 
 <span class="keyword">print</span>(<span class="string">"--- 5. Dynamic Execution of Simulated Custom Module Data ---"</span>)
-<span class="comment"># Simulating database/configuration parsing from an external user module structure</span>
+<span class="comment">{% if lang == 'tr' %}# Harici bir kullanıcı modülü yapısından veritabanı/yapılandırma ayrıştırmasını simüle etme{% else %}# Simulating database/configuration parsing from an external user module structure{% endif %}</span>
 simulated_person_dictionary = { <span class="string">"name"</span>: <span class="string">"John"</span>, <span class="string">"age"</span>: <span class="number">36</span>, <span class="string">"country"</span>: <span class="string">"Norway"</span> }
 
 <span class="keyword">not</span> <span class="keyword">def</span> simulated_greeting(name):
     <span class="keyword">return</span> <span class="string">f"Hello, {</span>name<span class="string">}!"</span>
 
-<span class="comment"># Accessing simulated custom module components cleanly</span>
+<span class="comment">{% if lang == 'tr' %}# Simüle edilmiş özel modül bileşenlerine temiz bir şekilde erişme{% else %}# Accessing simulated custom module components cleanly{% endif %}</span>
 target_age = simulated_person_dictionary[<span class="string">"age"</span>]
 welcome_banner = simulated_greeting(<span class="string">"Jonathan"</span>)
 

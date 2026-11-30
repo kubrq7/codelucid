@@ -1,9 +1,13 @@
 from flask import Flask, redirect, request, session
 from urllib.parse import urlencode
+import hashlib
+import logging
 import os
 
+from app.content.quiz_content import get_quiz
 from app.translations import (
     SUPPORTED_LANGS,
+    find_missing_translations,
     get_current_lang,
     get_js_strings,
     normalize_lang,
@@ -12,12 +16,37 @@ from app.translations import (
 )
 
 
+def _static_version(static_dir):
+    """CSS/JS içeriğinden kısa bir sürüm kodu üretir (?v=...). Dosya değişince tarayıcı önbelleği yenilenir."""
+    digest = hashlib.md5()
+    for sub in ("css", "js"):
+        folder = os.path.join(static_dir, sub)
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            path = os.path.join(folder, name)
+            if os.path.isfile(path):
+                with open(path, "rb") as handle:
+                    digest.update(handle.read())
+    return digest.hexdigest()[:10]
+
+
 def create_app(config_class="config.Config"):
     app = Flask(
         __name__,
         template_folder=os.path.join(os.path.dirname(__file__), "templates")
     )
     app.config.from_object(config_class)
+
+    static_version = _static_version(os.path.join(os.path.dirname(__file__), "static"))
+
+    # Eksik çeviri anahtarlarını açılışta bildir (CODELUCID_STRICT_I18N=1 ise hata ver)
+    missing = find_missing_translations()
+    if missing:
+        message = "Eksik çeviri anahtarları: %s" % missing
+        if os.environ.get("CODELUCID_STRICT_I18N") == "1":
+            raise RuntimeError(message)
+        logging.getLogger("codelucid.i18n").warning(message)
 
     # --- DİL DESTEĞİ (TR / EN) ---------------------------------------------
     @app.before_request
@@ -49,7 +78,7 @@ def create_app(config_class="config.Config"):
 
     @app.context_processor
     def inject_i18n():
-        """Tüm şablonlarda: lang, t(), L(), js_i18n kullanılabilir."""
+        """Tüm şablonlarda: lang, t(), L(), js_i18n, get_quiz(), static_version kullanılabilir."""
         lang = get_current_lang()
         return {
             "lang": lang,
@@ -57,6 +86,8 @@ def create_app(config_class="config.Config"):
             "L": pick,
             "js_i18n": get_js_strings(lang),
             "supported_langs": SUPPORTED_LANGS,
+            "get_quiz": get_quiz,
+            "static_version": static_version,
         }
     # -----------------------------------------------------------------------
 

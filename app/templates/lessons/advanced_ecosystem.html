@@ -60,35 +60,39 @@
             margin: 20px 0;
         }
     </style>
-<div class="container">
-    <h1>03. Technical Overview of Python's Advanced Horizons: Data Science, Machine Learning, and High-Performance Web Frameworks</p>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. NumPy (The Speed Demon of Mathematics)</h2>
-    <p>NumPy (Numerical Python), Python'ın yüksek performanslı matematik motorudur. C dili hızında çalışan ve hafızayı optimize eden "ndarray" matris yapıları sunar.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}03. Python'ın Gelişmiş Ufuklarına Teknik Bakış: Veri Bilimi, Makine Öğrenmesi ve Yüksek Performanslı Web Framework'leri{% else %}03. Technical Overview of Python's Advanced Horizons: Data Science, Machine Learning, and High-Performance Web Frameworks{% endif %}</p>
+
+    <h2>{% if lang == 'tr' %}1. NumPy (Matematiğin Hız Canavarı){% else %}1. NumPy (The Speed Demon of Mathematics){% endif %}</h2>
+    <p>{% if lang == 'tr' %}NumPy (Numerical Python), Python'ın yüksek performanslı matematik motorudur. C dili hızında çalışan ve hafızayı optimize eden "ndarray" matris yapıları sunar.{% else %}NumPy (Numerical Python) is Python's high-performance math engine. It offers "ndarray" matrix structures that run at C-language speed and optimize memory usage.{% endif %}</p>
     <pre>numpy_framework = {
     "Domain": "High-Performance Mathematical Computing & Matrix Algebra",
     "Key_Vector": "N-Dimensional Array (ndarray) & Vectorized Operations",
     "Application": "Image pixel manipulation, Neural Network weights."
 }</pre>
 
-    <h2>2. Pandas (The Data Cleaning & Analytics Titan)</h2>
-    <p>Pandas, Python dünyasının süper güçlü ve yüksek performanslı "Excel"idir. Milyonlarca satırlık karmaşık veriyi temizler, filtreler ve analiz eder.</p>
+    <h2>{% if lang == 'tr' %}2. Pandas (Veri Temizleme ve Analiz Devi){% else %}2. Pandas (The Data Cleaning & Analytics Titan){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Pandas, Python dünyasının süper güçlü ve yüksek performanslı "Excel"idir. Milyonlarca satırlık karmaşık veriyi temizler, filtreler ve analiz eder.{% else %}Pandas is the supercharged, high-performance "Excel" of the Python world. It cleans, filters and analyzes complex data with millions of rows.{% endif %}</p>
     <pre>pandas_framework = {
     "Domain": "Data Manipulation, Statistical Wrangling, and Financial Analytics",
     "Key_Vector": "DataFrames & Series (Tabular structured memory blocks)",
     "Application": "Cleaning dirty user logs, stock price trend analytics."
 }</pre>
 
-    <h2>3. SciPy (The Scientific & Engineering Laboratory)</h2>
-    <p>SciPy, mühendislik ve fizik laboratuvarıdır. İntegral çözme, diferansiyel denklemler ve sinyal işleme gibi ağır hesaplamaları tek satırda çözer.</p>
+    <h2>{% if lang == 'tr' %}3. SciPy (Bilim ve Mühendislik Laboratuvarı){% else %}3. SciPy (The Scientific & Engineering Laboratory){% endif %}</h2>
+    <p>{% if lang == 'tr' %}SciPy, mühendislik ve fizik laboratuvarıdır. İntegral çözme, diferansiyel denklemler ve sinyal işleme gibi ağır hesaplamaları tek satırda çözer.{% else %}SciPy is the engineering and physics laboratory. It solves heavy computations such as integrals, differential equations and signal processing in a single line.{% endif %}</p>
     <pre>scipy_framework = {
     "Domain": "Advanced Scientific Calculus & Engineering Computation Matrices",
     "Key_Vector": "Sub-modules for integration, optimization, and signal processing",
     "Application": "Aerospace trajectory calculus, audio noise filtration."
 }</pre>
 
-    <h2>4. Django (The Robust Enterprise Web Framework)</h2>
-    <p>Django, en popüler ve güvenli Web/Backend mimari çatısıdır. Instagram ve Pinterest gibi devlerin altyapısını yönetir.</p>
+    <h2>{% if lang == 'tr' %}4. Django (Sağlam Kurumsal Web Framework'ü){% else %}4. Django (The Robust Enterprise Web Framework){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Django, en popüler ve güvenli Web/Backend mimari çatısıdır. Instagram ve Pinterest gibi devlerin altyapısını yönetir.{% else %}Django is the most popular and secure Web/Backend architecture framework. It runs the infrastructure of giants such as Instagram and Pinterest.{% endif %}</p>
     <pre>django_framework = {
     "Domain": "Enterprise-Level Web Application Development & Secure API Architecture",
     "Key_Vector": "MVT Design Pattern, ORM, and Built-in Security Shields",
@@ -96,7 +100,7 @@
 }</pre>
 
     <div class="important">
-        <strong>🚀 TECHNICAL SUMMARY OUTPUT:</strong> Bu kütüphaneler, Python'ın saf dil sınırlarını aşarak endüstriyel boyutta uzmanlık alanları oluşturmasını sağlar.
+        {% if lang == 'tr' %}<strong>🚀 TEKNİK ÖZET ÇIKTISI:</strong> Bu kütüphaneler, Python'ın saf dil sınırlarını aşarak endüstriyel boyutta uzmanlık alanları oluşturmasını sağlar.{% else %}<strong>🚀 TECHNICAL SUMMARY OUTPUT:</strong> These libraries let Python go beyond the limits of the pure language and build industrial-scale areas of expertise.{% endif %}
     </div>
 
     <pre>if __name__ == "__main__":

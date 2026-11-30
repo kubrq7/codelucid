@@ -59,92 +59,96 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>02. Comprehensive Master Guide to Python's Standard Libraries: Math, Random, and Statistics</h1>
+    <h1>{% if lang == 'tr' %}02. Python'un Standart Kütüphaneleri İçin Kapsamlı Ustalık Rehberi: Math, Random ve Statistics{% else %}02. Comprehensive Master Guide to Python's Standard Libraries: Math, Random, and Statistics{% endif %}</h1>
 
     <pre><span class="keyword">import</span> math
 <span class="keyword">import</span> random
 <span class="keyword">import</span> statistics</pre>
 
-    <h2>1. The 'math' Module (Advanced Mathematics)</h2>
-    <p>The <code>math</code> module provides access to the mathematical functions defined by the C standard.</p>
+    <h2>{% if lang == 'tr' %}1. 'math' Modülü (İleri Matematik){% else %}1. The 'math' Module (Advanced Mathematics){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>math</code> modülü, C standardında tanımlanan matematiksel fonksiyonlara erişim sağlar.{% else %}The <code>math</code> module provides access to the mathematical functions defined by the C standard.{% endif %}</p>
 
     <div class="important">
-        <strong>⚠️ NOTE:</strong> These functions do not work with complex numbers (use <code>cmath</code> for complex numbers).
+        {% if lang == 'tr' %}<strong>⚠️ NOT:</strong> Bu fonksiyonlar karmaşık sayılarla çalışmaz (karmaşık sayılar için <code>cmath</code> kullanın).{% else %}<strong>⚠️ NOTE:</strong> These functions do not work with complex numbers (use <code>cmath</code> for complex numbers).{% endif %}
     </div>
 
-    <h3>A) Mathematical Constants & Precise Rounding</h3>
-    <pre><span class="comment"># Essential mathematical constants</span>
+    <h3>{% if lang == 'tr' %}A) Matematiksel Sabitler ve Hassas Yuvarlama{% else %}A) Mathematical Constants & Precise Rounding{% endif %}</h3>
+    <pre><span class="comment">{% if lang == 'tr' %}# Temel matematiksel sabitler{% else %}# Essential mathematical constants{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Archimedes' Constant (Pi): {math.pi}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Euler's Number (e): {math.e}"</span>)
 
-<span class="comment"># Precise rounding engines</span>
+<span class="comment">{% if lang == 'tr' %}# Hassas yuvarlama fonksiyonları{% else %}# Precise rounding engines{% endif %}</span>
 value = <span class="number">4.23</span>
-<span class="keyword">print</span>(<span class="string">f"Absolute Ceiling (math.ceil): {math.ceil(value)}"</span>)    <span class="comment"># Rounds UP to next integer -> 5</span>
-<span class="keyword">print</span>(<span class="string">f"Absolute Floor (math.floor): {math.floor(value)}"</span>)    <span class="comment"># Rounds DOWN to next integer -> 4</span></pre>
+<span class="keyword">print</span>(<span class="string">f"Absolute Ceiling (math.ceil): {math.ceil(value)}"</span>)    <span class="comment">{% if lang == 'tr' %}# Bir üst tam sayıya YUKARI yuvarlar -> 5{% else %}# Rounds UP to next integer -> 5{% endif %}</span>
+<span class="keyword">print</span>(<span class="string">f"Absolute Floor (math.floor): {math.floor(value)}"</span>)    <span class="comment">{% if lang == 'tr' %}# Bir alt tam sayıya AŞAĞI yuvarlar -> 4{% else %}# Rounds DOWN to next integer -> 4{% endif %}</span></pre>
 
-    <h3>B) Power, Logarithms, and Roots</h3>
-    <pre><span class="comment"># Square Root calculation</span>
+    <h3>{% if lang == 'tr' %}B) Üs, Logaritma ve Kökler{% else %}B) Power, Logarithms, and Roots{% endif %}</h3>
+    <pre><span class="comment">{% if lang == 'tr' %}# Karekök hesaplama{% else %}# Square Root calculation{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Square Root of 144: {math.sqrt(144)}"</span>)
 
-<span class="comment"># Absolute value (removes negative signs, always returns float)</span>
+<span class="comment">{% if lang == 'tr' %}# Mutlak değer (negatif işaretleri kaldırır, her zaman float döndürür){% else %}# Absolute value (removes negative signs, always returns float){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Absolute Value of -7.5: {math.fabs(-7.5)}"</span>)
 
-<span class="comment"># Power function (x raised to power y)</span>
+<span class="comment">{% if lang == 'tr' %}# Üs alma fonksiyonu (x'in y'inci kuvveti){% else %}# Power function (x raised to power y){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Power (2^3): {math.pow(2, 3)}"</span>)
 
-<span class="comment"># Logarithmic operations</span>
+<span class="comment">{% if lang == 'tr' %}# Logaritmik işlemler{% else %}# Logarithmic operations{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Natural Logarithm of 10: {math.log(10)}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Logarithm Base 10 of 100: {math.log10(100)}"</span>)</pre>
 
-    <h2>2. The 'random' Module (Pseudo-Random Generation)</h2>
+    <h2>{% if lang == 'tr' %}2. 'random' Modülü (Sözde Rastgele Üretim){% else %}2. The 'random' Module (Pseudo-Random Generation){% endif %}</h2>
     <div class="important">
-        <strong>❌ SECURITY WARNING:</strong> This module uses pseudo-random algorithms. Do not use it for security or cryptography! For security tokens or passwords, use the built-in <code>secrets</code> module.
+        {% if lang == 'tr' %}<strong>❌ GÜVENLİK UYARISI:</strong> Bu modül sözde rastgele algoritmalar kullanır. Güvenlik veya kriptografi için kullanmayın! Güvenlik jetonları veya parolalar için yerleşik <code>secrets</code> modülünü kullanın.{% else %}<strong>❌ SECURITY WARNING:</strong> This module uses pseudo-random algorithms. Do not use it for security or cryptography! For security tokens or passwords, use the built-in <code>secrets</code> module.{% endif %}
     </div>
 
-    <h3>A) Numerical Random Generation</h3>
-    <pre><span class="comment"># random() generates a float between 0.0 and 1.0 (exclusive)</span>
+    <h3>{% if lang == 'tr' %}A) Sayısal Rastgele Üretim{% else %}A) Numerical Random Generation{% endif %}</h3>
+    <pre><span class="comment">{% if lang == 'tr' %}# random(), 0.0 ile 1.0 arasında (1.0 hariç) bir float üretir{% else %}# random() generates a float between 0.0 and 1.0 (exclusive){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Random Float [0.0 - 1.0): {random.random()}"</span>)
 
-<span class="comment"># uniform(a, b) generates a float between a and b (inclusive)</span>
+<span class="comment">{% if lang == 'tr' %}# uniform(a, b), a ile b arasında (b dâhil) bir float üretir{% else %}# uniform(a, b) generates a float between a and b (inclusive){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Random Uniform Float [5.0 - 10.0]: {random.uniform(5.0, 10.0)}"</span>)
 
-<span class="comment"># randint(a, b) generates an integer between a and b (inclusive)</span>
+<span class="comment">{% if lang == 'tr' %}# randint(a, b), a ile b arasında (ikisi de dâhil) bir tam sayı üretir{% else %}# randint(a, b) generates an integer between a and b (inclusive){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Random Integer [1 - 100]: {random.randint(1, 100)}"</span>)
 
-<span class="comment"># randrange(start, stop, step) generates a random item from a specified range</span>
+<span class="comment">{% if lang == 'tr' %}# randrange(start, stop, step), belirtilen aralıktan rastgele bir öğe üretir{% else %}# randrange(start, stop, step) generates a random item from a specified range{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Random Even Integer from Range [0, 2, 4, ... 10]: {random.randrange(0, 11, 2)}"</span>)</pre>
 
-    <h3>B) Sequence Manipulation (Choices & Shuffling)</h3>
+    <h3>{% if lang == 'tr' %}B) Dizi Düzenleme (Seçim ve Karıştırma){% else %}B) Sequence Manipulation (Choices & Shuffling){% endif %}</h3>
     <pre>items_list = [<span class="string">"Apple"</span>, <span class="string">"Banana"</span>, <span class="string">"Cherry"</span>, <span class="string">"Date"</span>, <span class="string">"Elderberry"</span>]
 
-<span class="comment"># choice(sequence) picks a single random element</span>
+<span class="comment">{% if lang == 'tr' %}# choice(sequence), tek bir rastgele eleman seçer{% else %}# choice(sequence) picks a single random element{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Single Random Choice: {random.choice(items_list)}"</span>)
 
-<span class="comment"># sample(sequence, k) picks k unique elements without changing the original list</span>
+<span class="comment">{% if lang == 'tr' %}# sample(sequence, k), orijinal listeyi değiştirmeden k adet benzersiz eleman seçer{% else %}# sample(sequence, k) picks k unique elements without changing the original list{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Random Sample (3 Unique Items): {random.sample(items_list, k=3)}"</span>)
 
-<span class="comment"># shuffle(sequence) reorders the original list IN-PLACE (mutates the list)</span>
+<span class="comment">{% if lang == 'tr' %}# shuffle(sequence), orijinal listeyi YERİNDE yeniden sıralar (listeyi değiştirir){% else %}# shuffle(sequence) reorders the original list IN-PLACE (mutates the list){% endif %}</span>
 random.shuffle(items_list)
 <span class="keyword">print</span>(<span class="string">f"Mutated List After Shuffle: {items_list}"</span>)</pre>
 
-    <h2>3. The 'statistics' Module (Basic Data Analysis)</h2>
-    <p>Perfect for quick mathematical data analysis without importing heavy frameworks.</p>
+    <h2>{% if lang == 'tr' %}3. 'statistics' Modülü (Temel Veri Analizi){% else %}3. The 'statistics' Module (Basic Data Analysis){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Ağır framework'leri içe aktarmadan hızlı matematiksel veri analizi için mükemmeldir.{% else %}Perfect for quick mathematical data analysis without importing heavy frameworks.{% endif %}</p>
 
-    <h3>A) Statistical Central Tendency Metrics</h3>
+    <h3>{% if lang == 'tr' %}A) İstatistiksel Merkezi Eğilim Ölçüleri{% else %}A) Statistical Central Tendency Metrics{% endif %}</h3>
     <pre>dataset = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">20</span>, <span class="number">35</span>, <span class="number">40</span>, <span class="number">50</span>, <span class="number">90</span>]
 
-<span class="comment"># mean() calculates the arithmetic average</span>
+<span class="comment">{% if lang == 'tr' %}# mean(), aritmetik ortalamayı hesaplar{% else %}# mean() calculates the arithmetic average{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Dataset: {dataset}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Arithmetic Mean (Average): {statistics.mean(dataset)}"</span>)
 
-<span class="comment"># median() finds the exact middle value of the dataset</span>
+<span class="comment">{% if lang == 'tr' %}# median(), veri kümesinin tam orta değerini bulur{% else %}# median() finds the exact middle value of the dataset{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Median (Middle Value): {statistics.median(dataset)}"</span>)
 
-<span class="comment"># mode() finds the most common/frequent value in the data</span>
+<span class="comment">{% if lang == 'tr' %}# mode(), verideki en yaygın/sık değeri bulur{% else %}# mode() finds the most common/frequent value in the data{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Mode (Most Frequent Value): {statistics.mode(dataset)}"</span>)
 
-<span class="comment"># stdev() calculates the standard deviation (measure of data dispersion)</span>
+<span class="comment">{% if lang == 'tr' %}# stdev(), standart sapmayı hesaplar (veri yayılımının ölçüsü){% else %}# stdev() calculates the standard deviation (measure of data dispersion){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Standard Deviation: {statistics.stdev(dataset):.4f}"</span>)</pre>
 
 </div>

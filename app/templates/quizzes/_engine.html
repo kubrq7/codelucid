@@ -1,0 +1,475 @@
+{# CodeLucid - Ortak quiz motoru. Her quiz şablonu bunu genişletir ve sadece quiz_id tanımlar.
+   İçerik: app/content/quiz_content.py (EN + TR)  |  Script: static/js/quiz_engine.js #}
+{% extends 'base.html' %}
+{% set quiz = get_quiz(quiz_id, lang) %}
+{% block content %}
+<style>
+    :root {
+        --bg-main: #0f111a;
+        --bg-container: #161925;
+        --bg-card: #0b0c13;
+        --border-color: #1f2335;
+        --text-main: #e2e8f0;
+        --text-muted: #565f89;
+        --accent-blue: #4da6ff;
+        --accent-lime: #b5c937;
+        --accent-green: #9ece6a;
+        --accent-red: #f7768e;
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background-color: var(--bg-main) !important;
+        color: var(--text-main) !important;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        margin: 0 !important;
+        padding: 40px 20px !important;
+        line-height: 1.6;
+        display: block !important;
+        min-height: auto !important;
+    }
+
+    .quiz-wrapper {
+        max-width: 760px;
+        margin: 0 auto !important;
+        background-color: var(--bg-container);
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        border: 1px solid var(--border-color);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Progress Tracker */
+    .progress-wrapper {
+        margin-bottom: 30px;
+    }
+    .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .progress-meta .meta-unit { color: var(--accent-blue); }
+    .progress-meta .meta-counter { color: var(--text-muted); }
+    .progress-meta .meta-counter span { color: var(--text-main); }
+    
+    .progress-bar-container {
+        background-color: var(--bg-card);
+        height: 6px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+    }
+    .progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-lime));
+        border-radius: 10px;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .quiz-title {
+        font-size: 24px;
+        color: var(--text-main);
+        margin: 0 0 25px 0;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .quiz-viewport {
+        position: relative;
+        min-height: auto !important;
+    }
+
+    .question-view {
+        display: none;
+        animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .question-view.active {
+        display: block !important;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-statement {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 25px 0;
+        color: var(--text-main);
+        white-space: pre-wrap;
+    }
+
+    .question-statement code {
+        display: block;
+        background-color: var(--bg-card);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-family: 'Courier New', Courier, monospace;
+        color: var(--accent-blue);
+        margin-top: 15px;
+        font-size: 15px;
+        border: 1px solid var(--border-color);
+    }
+    
+    .inline-code {
+        display: inline-block;
+        background-color: var(--bg-card);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        color: var(--accent-blue);
+        font-size: 15px;
+    }
+
+    /* Option Stack Engine */
+    .options-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .option-node {
+        display: flex;
+        align-items: center;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 16px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        position: relative;
+    }
+    .option-node:hover {
+        border-color: var(--accent-blue);
+        background-color: #121520;
+    }
+    .option-node input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+    .option-node input[type="radio"]:focus-visible + .custom-indicator {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 3px;
+    }
+
+    .custom-indicator {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--text-muted);
+        border-radius: 50%;
+        margin-right: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: var(--transition-smooth);
+    }
+    .option-node:hover .custom-indicator {
+        border-color: var(--accent-blue);
+    }
+    .custom-indicator::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        background-color: transparent;
+        border-radius: 50%;
+        transition: var(--transition-smooth);
+    }
+
+    .option-node.selected-state {
+        border-color: var(--accent-blue);
+        background-color: rgba(77, 166, 255, 0.04);
+    }
+    .option-node.selected-state .custom-indicator {
+        border-color: var(--accent-blue);
+    }
+    .option-node.selected-state .custom-indicator::after {
+        background-color: var(--accent-blue);
+    }
+
+    .option-node.eval-correct {
+        border-color: var(--accent-green) !important;
+        background-color: rgba(158, 206, 106, 0.08) !important;
+        color: var(--accent-green) !important;
+    }
+    .option-node.eval-correct .custom-indicator {
+        border-color: var(--accent-green) !important;
+    }
+    .option-node.eval-correct .custom-indicator::after {
+        background-color: var(--accent-green) !important;
+    }
+
+    .option-node.eval-incorrect {
+        border-color: var(--accent-red) !important;
+        background-color: rgba(247, 118, 142, 0.08) !important;
+        color: var(--accent-red) !important;
+    }
+    .option-node.eval-incorrect .custom-indicator {
+        border-color: var(--accent-red) !important;
+    }
+    .option-node.eval-incorrect .custom-indicator::after {
+        background-color: var(--accent-red) !important;
+    }
+    .option-node.locked-state {
+        pointer-events: none;
+    }
+
+    /* Explanation Card */
+    .explanation-card {
+        background-color: #0e1626;
+        border: 1px dashed var(--accent-red);
+        border-left: 4px solid var(--accent-red);
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        display: none;
+        animation: fadeIn 0.4s ease forwards;
+    }
+    .explanation-card h4 {
+        margin: 0 0 6px 0;
+        color: var(--accent-red);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .explanation-card p {
+        margin: 0;
+        font-size: 14px;
+        color: #a9b1d6;
+    }
+
+    .action-control-panel {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 25px;
+    }
+    .btn-action {
+        background-color: var(--accent-lime);
+        color: var(--bg-main);
+        border: none;
+        padding: 14px 36px;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .btn-action:hover:not(:disabled) {
+        background-color: #9db02f;
+        transform: translateY(-1px);
+    }
+    .btn-action:disabled {
+        background-color: var(--border-color);
+        color: var(--text-muted);
+        cursor: not-allowed;
+    }
+
+    /* Final Scoreboard */
+    .results-matrix-view {
+        display: none;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        padding: 30px 0 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        height: auto !important;
+        animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .score-radial-emitter {
+        width: 140px !important;
+        height: 140px !important;
+        border-radius: 50% !important;
+        background-color: var(--bg-card) !important;
+        border: 4px solid var(--accent-lime) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 10px auto 25px auto !important;
+        box-shadow: 0 0 30px rgba(181, 201, 55, 0.2);
+        transition: var(--transition-smooth);
+    }
+    
+    .results-matrix-view.perfect .score-radial-emitter { border-color: var(--accent-green) !important; box-shadow: 0 0 35px rgba(158, 206, 106, 0.3) !important; }
+    .results-matrix-view.good .score-radial-emitter { border-color: var(--accent-lime) !important; box-shadow: 0 0 35px rgba(181, 201, 55, 0.25) !important; }
+    .results-matrix-view.fail .score-radial-emitter { border-color: var(--accent-red) !important; box-shadow: 0 0 35px rgba(247, 118, 142, 0.25) !important; }
+
+    .score-radial-emitter .score-num {
+        font-size: 42px !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+        margin-bottom: 4px !important;
+    }
+    
+    .perfect .score-num { color: var(--accent-green) !important; }
+    .good .score-num { color: var(--accent-lime) !important; }
+    .fail .score-num { color: var(--accent-red) !important; }
+
+    .score-radial-emitter .score-label {
+        font-size: 11px !important;
+        color: var(--text-muted) !important;
+        text-transform: uppercase !important;
+        font-weight: 700 !important;
+        letter-spacing: 1px !important;
+    }
+    
+    .feedback-headline {
+        font-size: 26px !important;
+        font-weight: 700 !important;
+        margin: 0 0 12px 0 !important;
+        letter-spacing: -0.5px;
+    }
+    
+    .feedback-subtext {
+        color: #a9b1d6 !important;
+        max-width: 520px !important;
+        margin: 0 auto 30px auto !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+    
+    .btn-restart {
+        background-color: transparent !important;
+        border: 2px solid var(--accent-blue) !important;
+        color: var(--accent-blue) !important;
+        padding: 14px 36px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        cursor: pointer !important;
+        transition: var(--transition-smooth) !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        display: inline-block !important;
+    }
+    
+    .btn-restart:hover {
+        background-color: var(--accent-blue) !important;
+        color: var(--bg-main) !important;
+        box-shadow: 0 0 20px rgba(77, 166, 255, 0.3) !important;
+    }
+
+    /* ---- Ek kurallar (ortak motor) ---- */
+    .page-nav { max-width: 760px; margin: 0 auto 14px auto; }
+    .page-nav .back-button { margin: 0; }
+
+    /* Quiz 01 satır içi kod stili (eski görünüm korunur) */
+    .quiz-wrapper[data-code-style="inline"] .question-statement code {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-top: 0;
+        border: none;
+        font-size: inherit;
+    }
+
+    .option-node { -webkit-tap-highlight-color: transparent; overflow-wrap: anywhere; }
+    .question-statement { overflow-wrap: anywhere; }
+    .option-label { min-width: 0; }
+
+    /* Sonuç ekranı: renkler sınıflardan gelir (JS inline stil kullanmaz) */
+    .results-matrix-view.perfect .feedback-headline { color: var(--accent-green); }
+    .results-matrix-view.good .feedback-headline { color: var(--accent-lime); }
+    .results-matrix-view.fail .feedback-headline { color: var(--accent-red); }
+
+    /* ===== MOBİL ===== */
+    @media (max-width: 768px) {
+        body { padding: 64px 14px 28px !important; }
+        .quiz-wrapper { padding: 26px 20px; border-radius: 14px; }
+        .page-nav { margin-bottom: 10px; }
+    }
+    @media (max-width: 480px) {
+        body { padding: 60px 10px 24px !important; }
+        .quiz-wrapper { padding: 20px 14px; border-radius: 12px; }
+        .progress-wrapper { margin-bottom: 22px; }
+        .progress-meta { flex-wrap: wrap; gap: 4px 12px; font-size: 12px; letter-spacing: 0.5px; }
+        .quiz-title { font-size: 20px; margin-bottom: 18px; }
+        .question-statement { font-size: 16px; margin-bottom: 20px; }
+        .question-statement code { font-size: 13px; padding: 8px 10px; overflow-x: auto; }
+        .options-stack { gap: 10px; margin-bottom: 20px; }
+        .option-node { box-sizing: border-box; padding: 12px 14px; min-height: 52px; font-size: 15px; }
+        .custom-indicator { margin-right: 12px; }
+        .explanation-card { padding: 14px; }
+        .action-control-panel { justify-content: stretch; }
+        .btn-action { width: 100%; padding: 15px 20px; }
+        .score-radial-emitter { width: 120px !important; height: 120px !important; }
+        .score-radial-emitter .score-num { font-size: 36px !important; }
+        .feedback-headline { font-size: 21px !important; }
+        .feedback-subtext { font-size: 14px !important; }
+        .btn-restart { width: 100% !important; padding: 15px 20px !important; }
+    }
+</style>
+
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#quizzes" class="back-button">{{ t('back_to_quiz_lab') }}</a>
+</div>
+
+<div class="quiz-wrapper" data-quiz-id="{{ quiz.id }}" data-code-style="{{ quiz.code_style }}">
+    <div class="progress-wrapper" id="progressSubsystem">
+        <div class="progress-meta">
+            <span class="meta-unit">{{ quiz.unit|safe }}</span>
+            <span class="meta-counter">{{ t('quiz_question') }} <span id="currentIdxLabel">1</span> {{ t('quiz_of') }} <span id="totalCountLabel">{{ quiz.questions|length }}</span></span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+    </div>
+
+    <div class="quiz-viewport" id="quizViewport">
+        <form id="spaQuizEngine" onsubmit="return false;">
+            {% for q in quiz.questions %}
+            {% set qi = loop.index0 %}
+            <div class="question-view{% if loop.first %} active{% endif %}" data-q-idx="{{ loop.index0 }}" data-answer="{{ q.answer }}">
+                <h2 class="quiz-title">{{ q.title|safe }}</h2>
+                <p class="question-statement">{{ q.statement|safe }}</p>
+                <div class="options-stack">
+                    {% for option in q.options %}
+                    <label class="option-node"><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}"><span class="custom-indicator"></span><span class="option-label">{{ option|safe }}</span></label>
+                    {% endfor %}
+                </div>
+                <div class="explanation-card">
+                    <h4>{{ t('quiz_reason') }}</h4>
+                    <p>{{ q.reason|safe }}</p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="action-control-panel">
+                <button type="button" class="btn-action" id="controlActionBtn" disabled>{{ t('quiz_submit') }}</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-matrix-view" id="resultsMatrixView" aria-live="polite">
+        <div class="score-radial-emitter">
+            <span class="score-num" id="finalMetricScore">0/0</span>
+            <span class="score-label">{{ t('quiz_correct_label') }}</span>
+        </div>
+        <h3 class="feedback-headline" id="feedbackHeadline">{{ t('quiz_result_loading_title') }}</h3>
+        <p class="feedback-subtext" id="feedbackSubtext">{{ t('quiz_result_loading_text') }}</p>
+        <button type="button" class="btn-restart" id="restartQuizBtn">{{ t('quiz_restart') }}</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz_engine.js') }}?v={{ static_version }}"></script>
+{% endblock %}

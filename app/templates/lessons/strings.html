@@ -53,61 +53,65 @@
     }
 </style>
 
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>05. Deep Dive into Python Strings, Slicing, Methods, and F-Strings</h1>
+    <h1>{% if lang == 'tr' %}05. Python String'lerine, Dilimlemeye, Metotlara ve F-String'lere Derinlemesine Bakış{% else %}05. Deep Dive into Python Strings, Slicing, Methods, and F-Strings{% endif %}</h1>
 
     <div class="important">
-        <strong>⚠️ GOLDEN RULE: STRINGS ARE IMMUTABLE!</strong><br>
+        {% if lang == 'tr' %}<strong>⚠️ ALTIN KURAL: STRING'LER DEĞİŞTİRİLEMEZDİR!</strong><br> Tüm string metotları YENİ değerler döndürür. Orijinal string'i DEĞİŞTİRMEZLER! Bir string'i kalıcı olarak değiştirmek için sonucu tekrar değişkene atamalısınız.<br><br> <em>Örnek:</em><br> <code>txt = "hello"</code><br> <code>txt = txt.upper()</code> <em># Artık kalıcı olarak değişti!</em>{% else %}<strong>⚠️ GOLDEN RULE: STRINGS ARE IMMUTABLE!</strong><br>
         All string methods return NEW values. They DO NOT modify the original string! To change a string permanently, you must assign it back to the variable.<br><br>
         <em>Example:</em><br>
         <code>txt = "hello"</code><br>
-        <code>txt = txt.upper()</code> <em># Now it is permanently changed!</em>
+        <code>txt = txt.upper()</code> <em># Now it is permanently changed!</em>{% endif %}
     </div>
 
-    <h2>1. Strings are Arrays (Indexing & Loops)</h2>
-    <p>Python does not have a separate "character" data type. Strings are ordered sequences of Unicode characters. Indexing starts at 0.</p>
+    <h2>{% if lang == 'tr' %}1. String'ler Dizidir (İndeksleme ve Döngüler){% else %}1. Strings are Arrays (Indexing & Loops){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python'da ayrı bir "karakter" veri tipi yoktur. String'ler, Unicode karakterlerinden oluşan sıralı dizilerdir. İndeksleme 0'dan başlar.{% else %}Python does not have a separate "character" data type. Strings are ordered sequences of Unicode characters. Indexing starts at 0.{% endif %}</p>
     <pre>a = "Hello, World!"
-print(a[0])  <span class="comment"># Returns: H</span>
-print(a[4])  <span class="comment"># Returns: o</span>
-print(len(a)) <span class="comment"># Returns: 13</span>
+print(a[0])  <span class="comment">{% if lang == 'tr' %}# Döndürür: H{% else %}# Returns: H{% endif %}</span>
+print(a[4])  <span class="comment">{% if lang == 'tr' %}# Döndürür: o{% else %}# Returns: o{% endif %}</span>
+print(len(a)) <span class="comment">{% if lang == 'tr' %}# Döndürür: 13{% else %}# Returns: 13{% endif %}</span>
 
 for character in "cherry":
     print(character)</pre>
 
-    <h2>2. String Slicing (Substring Extraction)</h2>
-    <p>Syntax: <code>string[start_index : end_index]</code>. CRITICAL: Python includes the 'start' index but EXCLUDES the 'end' index!</p>
+    <h2>{% if lang == 'tr' %}2. String Dilimleme (Alt String Çıkarma){% else %}2. String Slicing (Substring Extraction){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Söz dizimi: <code>string[start_index : end_index]</code>. KRİTİK: Python 'start' indeksini DÂHİL eder ancak 'end' indeksini DÂHİL ETMEZ!{% else %}Syntax: <code>string[start_index : end_index]</code>. CRITICAL: Python includes the 'start' index but EXCLUDES the 'end' index!{% endif %}</p>
     <pre>b = "Hello, World!"
-print(b[2:8])   <span class="comment"># Returns: "llo, W"</span>
-print(b[:5])    <span class="comment"># Returns: "Hello"</span>
-print(b[2:])    <span class="comment"># Returns: "llo, World!"</span>
-print(b[-5:-2]) <span class="comment"># Returns: "orl"</span></pre>
+print(b[2:8])   <span class="comment">{% if lang == 'tr' %}# Döndürür: "llo, W"{% else %}# Returns: "llo, W"{% endif %}</span>
+print(b[:5])    <span class="comment">{% if lang == 'tr' %}# Döndürür: "Hello"{% else %}# Returns: "Hello"{% endif %}</span>
+print(b[2:])    <span class="comment">{% if lang == 'tr' %}# Döndürür: "llo, World!"{% else %}# Returns: "llo, World!"{% endif %}</span>
+print(b[-5:-2]) <span class="comment">{% if lang == 'tr' %}# Döndürür: "orl"{% else %}# Returns: "orl"{% endif %}</span></pre>
 
-    <h2>3. Membership Operators</h2>
-    <p>Used to check if a specific phrase or character exists inside a text using <code>in</code> or <code>not in</code>.</p>
+    <h2>{% if lang == 'tr' %}3. Üyelik Operatörleri{% else %}3. Membership Operators{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Belirli bir ifadenin veya karakterin bir metnin içinde olup olmadığını <code>in</code> veya <code>not in</code> ile kontrol etmek için kullanılır.{% else %}Used to check if a specific phrase or character exists inside a text using <code>in</code> or <code>not in</code>.{% endif %}</p>
     <pre>txt = "The best things in life are free!"
-print("free" in txt)      <span class="comment"># Output: True</span>
-print("expensive" not in txt) <span class="comment"># Output: True</span></pre>
+print("free" in txt)      <span class="comment">{% if lang == 'tr' %}# Çıktı: True{% else %}# Output: True{% endif %}</span>
+print("expensive" not in txt) <span class="comment">{% if lang == 'tr' %}# Çıktı: True{% else %}# Output: True{% endif %}</span></pre>
 
-    <h2>4. Most Common String Methods</h2>
+    <h2>{% if lang == 'tr' %}4. En Yaygın String Metotları{% else %}4. Most Common String Methods{% endif %}</h2>
     <pre>sample = "  Hello, World!  "
 print(sample.upper())       <span class="comment"># "  HELLO, WORLD!  "</span>
 print(sample.strip())       <span class="comment"># "Hello, World!"</span>
 print(sample.replace("H", "J")) <span class="comment"># "  Jello, World!  "</span>
 print(sample.split(","))    <span class="comment"># ['  Hello', ' World!  ']</span></pre>
 
-    <h2>5. String Concatenation & F-Strings</h2>
+    <h2>{% if lang == 'tr' %}5. String Birleştirme ve F-String'ler{% else %}5. String Concatenation & F-Strings{% endif %}</h2>
     <pre>age = 19
 intro = f"My name is Kubra, I am {age} years old."
 price = 59
 formatted_price = f"The price is {price:.2f} dollars" <span class="comment"># "The price is 59.00 dollars"</span>
 print(f"Math: {20 * 59}") <span class="comment"># 1180</span></pre>
 
-    <h2>6. Escape Characters</h2>
-    <p>Used to insert characters that are otherwise illegal in a string.</p>
+    <h2>{% if lang == 'tr' %}6. Kaçış Karakterleri{% else %}6. Escape Characters{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir string içinde başka türlü geçersiz olan karakterleri eklemek için kullanılır.{% else %}Used to insert characters that are otherwise illegal in a string.{% endif %}</p>
     <pre>viking_text = "We are the so-called \"Vikings\" from the north."
-<span class="comment"># \" : Double Quote, \n : New Line, \t : Tab, \\ : Backslash</span></pre>
+<span class="comment">{% if lang == 'tr' %}# \" : Çift Tırnak, \n : Yeni Satır, \t : Sekme (Tab), \\ : Ters Eğik Çizgi{% else %}# \" : Double Quote, \n : New Line, \t : Tab, \\ : Backslash{% endif %}</span></pre>
 
-    <h2>7. Appendix: Built-in String Methods</h2>
+    <h2>{% if lang == 'tr' %}7. Ek: Yerleşik String Metotları{% else %}7. Appendix: Built-in String Methods{% endif %}</h2>
     <ul>
         <li><code>capitalize()</code>, <code>casefold()</code>, <code>center()</code>, <code>count()</code></li>
         <li><code>endswith()</code>, <code>find()</code>, <code>index()</code>, <code>isalnum()</code></li>

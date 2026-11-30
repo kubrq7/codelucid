@@ -60,17 +60,21 @@
         }
     </style>
     
-<div class="container">
-    <h1>12. Python Decision-Making Mechanisms (if, elif, else, Short-Hands, and pass)</h1>    
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Core Architecture & Indentation Bounds</h2>
-    <p>Scope is defined entirely by indentation. Falsy values are 0, 0.0, "", None, [], {}, set().</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}12. Python Karar Verme Mekanizmaları (if, elif, else, Kısa Yazımlar ve pass){% else %}12. Python Decision-Making Mechanisms (if, elif, else, Short-Hands, and pass){% endif %}</h1>    
+
+    <h2>{% if lang == 'tr' %}1. Temel Mimari ve Girintileme Sınırları{% else %}1. Core Architecture & Indentation Bounds{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Kapsam tamamen girintilemeyle belirlenir. Falsy değerler: 0, 0.0, "", None, [], {}, set().{% else %}Scope is defined entirely by indentation. Falsy values are 0, 0.0, "", None, [], {}, set().{% endif %}</p>
     <pre>if cpu_load &gt; 80:
     print("WARNING: High CPU utilization detected!")
     print("Please check system resources.")</pre>
 
-    <h2>2. Elif and Else Chain Structures</h2>
-    <p>Python evaluates conditions top to bottom. It executes the FIRST true block and skips the rest.</p>
+    <h2>{% if lang == 'tr' %}2. Elif ve Else Zincir Yapıları{% else %}2. Elif and Else Chain Structures{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python koşulları yukarıdan aşağıya değerlendirir. İlk DOĞRU bloğu çalıştırır ve geri kalanları atlar.{% else %}Python evaluates conditions top to bottom. It executes the FIRST true block and skips the rest.{% endif %}</p>
     <pre>if server_status_code == 200:
     print("Status: OK")
 elif server_status_code == 404:
@@ -78,30 +82,30 @@ elif server_status_code == 404:
 else:
     print("Status: Unknown")</pre>
 
-    <h2>3. Short-Hand (Single Line) Conditional Logic</h2>
+    <h2>{% if lang == 'tr' %}3. Kısa Yazım (Tek Satırlık) Koşullu Mantık{% else %}3. Short-Hand (Single Line) Conditional Logic{% endif %}</h2>
     <pre>if port_number == 80: print("HTTP Protocol active.")
 
-<span class="comment"># Ternary Operator:</span>
+<span class="comment">{% if lang == 'tr' %}# Üçlü (Ternary) Operatör:{% else %}# Ternary Operator:{% endif %}</span>
 access_status = "Access Granted" if user_role == "admin" else "Access Denied"</pre>
 
-    <h2>4. Logical Operators & Evaluation Priority</h2>
-    <p>Precedence order: <code>not</code> first, then <code>and</code>, finally <code>or</code>.</p>
+    <h2>{% if lang == 'tr' %}4. Mantıksal Operatörler ve Değerlendirme Önceliği{% else %}4. Logical Operators & Evaluation Priority{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Öncelik sırası: önce <code>not</code>, sonra <code>and</code>, en son <code>or</code>.{% else %}Precedence order: <code>not</code> first, then <code>and</code>, finally <code>or</code>.{% endif %}</p>
     <pre>if (is_verified and has_token) or bypass_code:
     print("Access Protocol Verified!")</pre>
 
-    <h2>5. Nested If (Deeper Decision Matrixes)</h2>
-    <p>Placing conditional blocks inside others for dependent flows.</p>
+    <h2>{% if lang == 'tr' %}5. İç İçe If (Daha Derin Karar Matrisleri){% else %}5. Nested If (Deeper Decision Matrixes){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Birbirine bağımlı akışlar için koşul bloklarını başka koşulların içine yerleştirme.{% else %}Placing conditional blocks inside others for dependent flows.{% endif %}</p>
     <pre>if api_key_valid:
     if account_balance &gt;= withdrawal_amount:
         ...
     else:
         print("Error: Insufficient Funds.")</pre>
 
-    <h2>6. The Pass Statement (Placeholder Mechanics)</h2>
+    <h2>{% if lang == 'tr' %}6. Pass Deyimi (Yer Tutucu Mekaniği){% else %}6. The Pass Statement (Placeholder Mechanics){% endif %}</h2>
     <div class="important">
-        <strong>⚠️ PLACEHOLDER:</strong> Python code blocks cannot be empty. Use <code>pass</code> as a null operation placeholder to avoid syntax errors.
+        {% if lang == 'tr' %}<strong>⚠️ YER TUTUCU:</strong> Python kod blokları boş olamaz. Söz dizimi hatalarını önlemek için <code>pass</code> deyimini hiçbir şey yapmayan bir yer tutucu olarak kullanın.{% else %}<strong>⚠️ PLACEHOLDER:</strong> Python code blocks cannot be empty. Use <code>pass</code> as a null operation placeholder to avoid syntax errors.{% endif %}
     </div>
     <pre>if debug_mode:
-    pass <span class="comment"># TODO: Implement later</span></pre>
+    pass <span class="comment">{% if lang == 'tr' %}# TODO: Daha sonra uygulanacak{% else %}# TODO: Implement later{% endif %}</span></pre>
 </div>
 {% endblock %}

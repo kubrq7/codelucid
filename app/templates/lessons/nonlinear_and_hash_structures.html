@@ -63,17 +63,21 @@
             margin: 20px 0;
         }
     </style>
-<div class="container">
-    <h1>02. Python DSA Unit - Chapter 2: Non-Linear Data Structures & Hashing</h1>
-    <p>A comprehensive academic guide exploring Hash Tables, Binary Trees, self-balancing AVL Trees, and Graph Network topologies.</p>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Hash Tables & Collision Resolution via Chaining</h2>
-    <p><strong>Academic Overview:</strong></p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}02. Python Veri Yapıları ve Algoritmalar Ünitesi - Bölüm 2: Doğrusal Olmayan Veri Yapıları ve Hash'leme{% else %}02. Python DSA Unit - Chapter 2: Non-Linear Data Structures & Hashing{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Hash Tablolarını, İkili Ağaçları, kendini dengeleyen AVL Ağaçlarını ve Çizge (Graph) ağ topolojilerini inceleyen kapsamlı bir akademik rehber.{% else %}A comprehensive academic guide exploring Hash Tables, Binary Trees, self-balancing AVL Trees, and Graph Network topologies.{% endif %}</p>
+
+    <h2>{% if lang == 'tr' %}1. Hash Tabloları ve Zincirleme (Chaining) ile Çakışma Çözümü{% else %}1. Hash Tables & Collision Resolution via Chaining{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Objective:</strong> To achieve optimal lookups, insertions, and deletions in $O(1)$ average time complexity.</li>
-        <li><strong>Hash Function:</strong> Maps an arbitrary key (e.g., "Bob") to a fixed index within the underlying array.</li>
-        <li><strong>Collision:</strong> Occurs when two distinct keys yield the exact same index (e.g., "Lisa" and "Stuart" mapping to index 3).</li>
-        <li><strong>Chaining Strategy:</strong> Resolves collisions by converting every index (bucket) into a separate linked sub-list. Colliding elements are simply appended to that sub-list chain.</li>
+        <li>{% if lang == 'tr' %}<strong>Amaç:</strong> Arama, ekleme ve silme işlemlerinde ortalama $O(1)$ zaman karmaşıklığıyla en uygun performansı elde etmek.{% else %}<strong>Objective:</strong> To achieve optimal lookups, insertions, and deletions in $O(1)$ average time complexity.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Hash Fonksiyonu:</strong> Rastgele bir anahtarı (ör. "Bob") alttaki dizi içinde sabit bir indekse eşler.{% else %}<strong>Hash Function:</strong> Maps an arbitrary key (e.g., "Bob") to a fixed index within the underlying array.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Çakışma (Collision):</strong> İki farklı anahtar tamamen aynı indeksi ürettiğinde oluşur (ör. "Lisa" ve "Stuart" anahtarlarının 3. indekse eşlenmesi).{% else %}<strong>Collision:</strong> Occurs when two distinct keys yield the exact same index (e.g., "Lisa" and "Stuart" mapping to index 3).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Zincirleme Stratejisi:</strong> Her indeksi (kovayı) ayrı bir bağlı alt listeye dönüştürerek çakışmaları çözer. Çakışan elemanlar o alt liste zincirine eklenir.{% else %}<strong>Chaining Strategy:</strong> Resolves collisions by converting every index (bucket) into a separate linked sub-list. Colliding elements are simply appended to that sub-list chain.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Custom Hash Table via Collision Chaining Mechanism ---"</span>)
@@ -81,25 +85,25 @@
 <span class="keyword">class</span> <span class="text">HashTable</span>:
     <span class="keyword">def</span> <span class="text">__init__</span>(self, size=<span class="number">10</span>):
         self.size = size
-        <span class="comment"># Initializing a list of empty list buckets</span>
+        <span class="comment">{% if lang == 'tr' %}# Boş liste kovalarından oluşan bir liste başlatma{% else %}# Initializing a list of empty list buckets{% endif %}</span>
         self.table = [[] <span class="keyword">for</span> _ <span class="keyword">in</span> range(self.size)]
 
     <span class="keyword">def</span> <span class="text">_hash_function</span>(self, key):
-        <span class="comment">"""Summates the Unicode code points of characters and applies modulo operations."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Karakterlerin Unicode kod noktalarını toplar ve mod işlemi uygular."""{% else %}"""Summates the Unicode code points of characters and applies modulo operations."""{% endif %}</span>
         <span class="keyword">return</span> sum(ord(char) <span class="keyword">for</span> char <span class="keyword">in</span> key) % self.size
 
     <span class="keyword">def</span> <span class="text">add</span>(self, key):
-        <span class="comment">"""Inserts a key into the corresponding bucket. Handles collisions seamlessly."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Bir anahtarı ilgili kovaya ekler. Çakışmaları sorunsuz biçimde yönetir."""{% else %}"""Inserts a key into the corresponding bucket. Handles collisions seamlessly."""{% endif %}</span>
         index = self._hash_function(key)
         <span class="keyword">if</span> key <span class="keyword">not</span> <span class="keyword">in</span> self.table[index]:
-            self.table[index].append(key)  <span class="comment"># Appends to the chain if it doesn't exist</span>
+            self.table[index].append(key)  <span class="comment">{% if lang == 'tr' %}# Zincir yoksa zincire ekler{% else %}# Appends to the chain if it doesn't exist{% endif %}</span>
 
     <span class="keyword">def</span> <span class="text">contains</span>(self, key):
-        <span class="comment">"""Checks for the presence of a key within the localized bucket chain."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Bir anahtarın yerel kova zincirinde var olup olmadığını kontrol eder."""{% else %}"""Checks for the presence of a key within the localized bucket chain."""{% endif %}</span>
         index = self._hash_function(key)
         <span class="keyword">return</span> key <span class="keyword">in</span> self.table[index]
 
-<span class="comment"># Hash Table Demonstration</span>
+<span class="comment">{% if lang == 'tr' %}# Hash Tablosu Gösterimi{% else %}# Hash Table Demonstration{% endif %}</span>
 hash_map = HashTable()
 dataset = [<span class="string">'Bob'</span>, <span class="string">'Pete'</span>, <span class="string">'Jones'</span>, <span class="string">'Lisa'</span>, <span class="string">'Siri'</span>, <span class="string">'Stuart'</span>]
 <span class="keyword">for</span> name <span class="keyword">in</span> dataset:
@@ -108,15 +112,15 @@ dataset = [<span class="string">'Bob'</span>, <span class="string">'Pete'</span>
 <span class="keyword">print</span>(<span class="string">f"Internal Hash Table State: {hash_map.table}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Is 'Pete' registered in Hash Table?: {hash_map.contains('Pete')}"</span>)</pre>
 
-    <h2>2. Binary Trees & Depth-First Search (DFS) Traversals</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. İkili Ağaçlar ve Derinlik Öncelikli Arama (DFS) Gezintileri{% else %}2. Binary Trees & Depth-First Search (DFS) Traversals{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Binary Tree:</strong> A non-linear hierarchical structure where each node has at most two children (designated as Left and Right nodes).</li>
-        <li><strong>DFS Traversals:</strong> Explores tree branches deeply down a vertical axis before shifting horizontally.
+        <li>{% if lang == 'tr' %}<strong>İkili Ağaç (Binary Tree):</strong> Her düğümün en fazla iki çocuğa sahip olduğu (Sol ve Sağ düğümler olarak adlandırılır) doğrusal olmayan hiyerarşik bir yapı.{% else %}<strong>Binary Tree:</strong> A non-linear hierarchical structure where each node has at most two children (designated as Left and Right nodes).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>DFS Gezintileri:</strong> Ağaç dallarını yatay olarak kaymadan önce dikey eksende derinlemesine keşfeder.{% else %}<strong>DFS Traversals:</strong> Explores tree branches deeply down a vertical axis before shifting horizontally.{% endif %}
             <ul>
-                <li><strong>Pre-Order ($\text{Root} \rightarrow \text{Left} \rightarrow \text{Right}$):</strong> Ideal for cloning or duplicating structural tree paths.</li>
-                <li><strong>In-Order ($\text{Left} \rightarrow \text{Root} \rightarrow \text{Right}$):</strong> Natively retrieves sorted values in non-decreasing order from a Binary Search Tree (BST).</li>
-                <li><strong>Post-Order ($\text{Left} \rightarrow \text{Right} \rightarrow \text{Root}$):</strong> Highly optimized for clearing or deleting subtrees and parsing mathematical postfix expressions.</li>
+                <li>{% if lang == 'tr' %}<strong>Pre-Order ($\text{Root} \rightarrow \text{Left} \rightarrow \text{Right}$):</strong> Yapısal ağaç yollarını klonlamak veya çoğaltmak için idealdir.{% else %}<strong>Pre-Order ($\text{Root} \rightarrow \text{Left} \rightarrow \text{Right}$):</strong> Ideal for cloning or duplicating structural tree paths.{% endif %}</li>
+                <li>{% if lang == 'tr' %}<strong>In-Order ($\text{Left} \rightarrow \text{Root} \rightarrow \text{Right}$):</strong> Bir İkili Arama Ağacından (BST) değerleri doğal olarak azalmayan sırada, yani sıralı biçimde elde eder.{% else %}<strong>In-Order ($\text{Left} \rightarrow \text{Root} \rightarrow \text{Right}$):</strong> Natively retrieves sorted values in non-decreasing order from a Binary Search Tree (BST).{% endif %}</li>
+                <li>{% if lang == 'tr' %}<strong>Post-Order ($\text{Left} \rightarrow \text{Right} \rightarrow \text{Root}$):</strong> Alt ağaçları temizlemek veya silmek ve matematiksel postfix ifadelerini ayrıştırmak için yüksek derecede optimize edilmiştir.{% else %}<strong>Post-Order ($\text{Left} \rightarrow \text{Right} \rightarrow \text{Root}$):</strong> Highly optimized for clearing or deleting subtrees and parsing mathematical postfix expressions.{% endif %}</li>
             </ul>
         </li>
     </ul>
@@ -129,7 +133,7 @@ dataset = [<span class="string">'Bob'</span>, <span class="string">'Pete'</span>
         self.left = <span class="keyword">None</span>
         self.right = <span class="keyword">None</span>
 
-<span class="comment"># Recursive Traversal Algorithms</span>
+<span class="comment">{% if lang == 'tr' %}# Özyinelemeli Gezinti Algoritmaları{% else %}# Recursive Traversal Algorithms{% endif %}</span>
 <span class="keyword">def</span> <span class="text">pre_order_traversal</span>(node):
     <span class="keyword">if</span> node:
         <span class="keyword">print</span>(node.data, end=<span class="string">", "</span>)
@@ -148,7 +152,7 @@ dataset = [<span class="string">'Bob'</span>, <span class="string">'Pete'</span>
         post_order_traversal(node.right)
         <span class="keyword">print</span>(node.data, end=<span class="string">", "</span>)
 
-<span class="comment"># Tree Construction (Root: R, Children: A and B)</span>
+<span class="comment">{% if lang == 'tr' %}# Ağaç Oluşturma (Kök: R, Çocuklar: A ve B){% else %}# Tree Construction (Root: R, Children: A and B){% endif %}</span>
 tree_root = TreeNode(<span class="string">'R'</span>)
 tree_root.left = TreeNode(<span class="string">'A'</span>)
 tree_root.right = TreeNode(<span class="string">'B'</span>)
@@ -159,14 +163,14 @@ tree_root.left.right = TreeNode(<span class="string">'D'</span>)
 <span class="keyword">print</span>(<span class="string">"DFS In-Order    (L -> Root -> R): "</span>, end=<span class="string">""</span>); in_order_traversal(tree_root); <span class="keyword">print</span>()
 <span class="keyword">print</span>(<span class="string">"DFS Post-Order  (L -> R -> Root): "</span>, end=<span class="string">""</span>); post_order_traversal(tree_root); <span class="keyword">print</span>()</pre>
 
-    <h2>3. Self-Balancing AVL Trees</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Kendini Dengeleyen AVL Ağaçları{% else %}3. Self-Balancing AVL Trees{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Objective:</strong> Standard Binary Search Trees (BST) can degenerate into highly skewed linear chains costing $O(n)$ time operations. AVL trees actively enforce rigid height balance conditions to guarantee strict $O(\log n)$ efficiency bounds.</li>
-        <li><strong>Balance Factor ($\text{BF}$):</strong> The absolute calculated height difference between the left and right subtrees must strictly satisfy:
-            $$\text{BF} = \text{height}(\text{left}) - \text{height}(\text{right}) \in \{-1, 0, 1\}$$
+        <li>{% if lang == 'tr' %}<strong>Amaç:</strong> Standart İkili Arama Ağaçları (BST), $O(n)$ zaman maliyetli, aşırı eğik doğrusal zincirlere dönüşebilir. AVL ağaçları, katı $O(\log n)$ verimlilik sınırlarını garanti etmek için sıkı yükseklik dengesi koşullarını aktif olarak uygular.{% else %}<strong>Objective:</strong> Standard Binary Search Trees (BST) can degenerate into highly skewed linear chains costing $O(n)$ time operations. AVL trees actively enforce rigid height balance conditions to guarantee strict $O(\log n)$ efficiency bounds.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Denge Faktörü ($\text{BF}$):</strong> Sol ve sağ alt ağaçlar arasındaki hesaplanan mutlak yükseklik farkı kesinlikle şunu sağlamalıdır: $$\text{BF} = \text{height}(\text{left}) - \text{height}(\text{right}) \in \{-1, 0, 1\}$${% else %}<strong>Balance Factor ($\text{BF}$):</strong> The absolute calculated height difference between the left and right subtrees must strictly satisfy:
+            $$\text{BF} = \text{height}(\text{left}) - \text{height}(\text{right}) \in \{-1, 0, 1\}$${% endif %}
         </li>
-        <li><strong>Rotations:</strong> Triggered programmatically during insertion or deletion workflows to neutralize node imbalances ($\text{Left-Left (LL)}$, $\text{Right-Right (RR)}$, $\text{Left-Right (LR)}$, $\text{Right-Left (RL)}$ cases).</li>
+        <li>{% if lang == 'tr' %}<strong>Döndürmeler (Rotations):</strong> Düğüm dengesizliklerini gidermek için ekleme veya silme iş akışları sırasında programatik olarak tetiklenir ($\text{Left-Left (LL)}$, $\text{Right-Right (RR)}$, $\text{Left-Right (LR)}$, $\text{Right-Left (RL)}$ durumları).{% else %}<strong>Rotations:</strong> Triggered programmatically during insertion or deletion workflows to neutralize node imbalances ($\text{Left-Left (LL)}$, $\text{Right-Right (RR)}$, $\text{Left-Right (LR)}$, $\text{Right-Left (RL)}$ cases).{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 3. Self-Balancing AVL Tree Rotational Mechanics ---"</span>)
@@ -188,10 +192,10 @@ tree_root.left.right = TreeNode(<span class="string">'D'</span>)
     <span class="keyword">print</span>(<span class="string">f"[ROTATION] Initiating Single Right Rotation on Node: {y.data}"</span>)
     x = y.left
     T2 = x.right
-    <span class="comment"># Re-linking nodes to restore balance</span>
+    <span class="comment">{% if lang == 'tr' %}# Dengeyi geri kazanmak için düğümleri yeniden bağlama{% else %}# Re-linking nodes to restore balance{% endif %}</span>
     x.right = y
     y.left = T2
-    <span class="comment"># Recalculating heights post-rotation</span>
+    <span class="comment">{% if lang == 'tr' %}# Döndürme sonrası yükseklikleri yeniden hesaplama{% else %}# Recalculating heights post-rotation{% endif %}</span>
     y.height = <span class="number">1</span> + max(get_node_height(y.left), get_node_height(y.right))
     x.height = <span class="number">1</span> + max(get_node_height(x.left), get_node_height(x.right))
     <span class="keyword">return</span> x
@@ -200,16 +204,16 @@ tree_root.left.right = TreeNode(<span class="string">'D'</span>)
     <span class="keyword">print</span>(<span class="string">f"[ROTATION] Initiating Single Left Rotation on Node: {x.data}"</span>)
     y = x.right
     T2 = y.left
-    <span class="comment"># Re-linking nodes to restore balance</span>
+    <span class="comment">{% if lang == 'tr' %}# Dengeyi geri kazanmak için düğümleri yeniden bağlama{% else %}# Re-linking nodes to restore balance{% endif %}</span>
     y.left = x
     x.right = T2
-    <span class="comment"># Recalculating heights post-rotation</span>
+    <span class="comment">{% if lang == 'tr' %}# Döndürme sonrası yükseklikleri yeniden hesaplama{% else %}# Recalculating heights post-rotation{% endif %}</span>
     x.height = <span class="number">1</span> + max(get_node_height(x.left), get_node_height(x.right))
     y.height = <span class="number">1</span> + max(get_node_height(y.left), get_node_height(y.right))
     <span class="keyword">return</span> y
 
 <span class="keyword">def</span> <span class="text">insert_into_avl</span>(node, data):
-    <span class="comment">"""Recursively inserts data and balances the tree on the way back up (Backtracking)."""</span>
+    <span class="comment">{% if lang == 'tr' %}"""Veriyi özyinelemeli olarak ekler ve geri dönüş yolunda ağacı dengeler (Backtracking)."""{% else %}"""Recursively inserts data and balances the tree on the way back up (Backtracking)."""{% endif %}</span>
     <span class="keyword">if</span> <span class="keyword">not</span> node:
         <span class="keyword">return</span> AVLTreeNode(data)
     
@@ -218,58 +222,58 @@ tree_root.left.right = TreeNode(<span class="string">'D'</span>)
     <span class="keyword">else</span>:
         node.right = insert_into_avl(node.right, data)
 
-    <span class="comment"># Height and structural validation updates</span>
+    <span class="comment">{% if lang == 'tr' %}# Yükseklik ve yapısal doğrulama güncellemeleri{% else %}# Height and structural validation updates{% endif %}</span>
     node.height = <span class="number">1</span> + max(get_node_height(node.left), get_node_height(node.right))
     balance_factor = calculate_balance_factor(node)
 
-    <span class="comment"># Case 1: Left-Left (LL) Deviation -> Requires a Single Right Rotation</span>
+    <span class="comment">{% if lang == 'tr' %}# Durum 1: Sol-Sol (LL) Sapması -> Tek Sağ Döndürme Gerektirir{% else %}# Case 1: Left-Left (LL) Deviation -> Requires a Single Right Rotation{% endif %}</span>
     <span class="comment">if</span> balance_factor &gt; <span class="number">1</span> <span class="keyword">and</span> data &lt; node.left.data:
         <span class="keyword">return</span> execute_right_rotation(node)
 
-    <span class="comment"># Case 2: Right-Right (RR) Deviation -> Requires a Single Left Rotation</span>
+    <span class="comment">{% if lang == 'tr' %}# Durum 2: Sağ-Sağ (RR) Sapması -> Tek Sol Döndürme Gerektirir{% else %}# Case 2: Right-Right (RR) Deviation -> Requires a Single Left Rotation{% endif %}</span>
     <span class="comment">if</span> balance_factor &lt; -<span class="number">1</span> <span class="keyword">and</span> data &gt; node.right.data:
         <span class="keyword">return</span> execute_left_rotation(node)
 
     <span class="keyword">return</span> node
 
-<span class="comment"># AVL Stabilization Demo</span>
+<span class="comment">{% if lang == 'tr' %}# AVL Dengeleme Gösterimi{% else %}# AVL Stabilization Demo{% endif %}</span>
 avl_root = <span class="keyword">None</span>
-alphabetical_nodes = [<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'C'</span>] <span class="comment"># Consecutive additions that enforce an RR rotation</span>
+alphabetical_nodes = [<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'C'</span>] <span class="comment">{% if lang == 'tr' %}# RR döndürmesini zorlayan ardışık eklemeler{% else %}# Consecutive additions that enforce an RR rotation{% endif %}</span>
 <span class="keyword">for</span> char <span class="keyword">in</span> alphabetical_nodes:
     avl_root = insert_into_avl(avl_root, char)</pre>
 
-    <h2>4. Graphs & Adjacency Matrix vs List Coupling</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Çizgeler (Graph) ve Komşuluk Matrisi - Komşuluk Listesi Karşılaştırması{% else %}4. Graphs & Adjacency Matrix vs List Coupling{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> A non-linear architectural grid composed of Vertices (nodes) intersected via tracking Edges (connections linking vertices).</li>
-        <li><strong>Classifications:</strong> Can be explicitly configured as Directed (one-way edge paths) or Undirected (bidirectional relationships).</li>
-        <li><strong>Representation:</strong> Most optimally modeled in Python via an <strong>Adjacency List</strong> mapped utilizing dictionaries. This design provides structural $O(V + E)$ space complexity efficiency compared to memory-heavy $O(V^2)$ sequential Adjacency Matrix configurations.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Köşelerden (düğümler) ve köşeleri birbirine bağlayan Kenarlar (bağlantılar) ile kesişen, doğrusal olmayan mimari bir ızgara.{% else %}<strong>Concept:</strong> A non-linear architectural grid composed of Vertices (nodes) intersected via tracking Edges (connections linking vertices).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Sınıflandırmalar:</strong> Açıkça Yönlü (tek yönlü kenar yolları) veya Yönsüz (çift yönlü ilişkiler) olarak yapılandırılabilir.{% else %}<strong>Classifications:</strong> Can be explicitly configured as Directed (one-way edge paths) or Undirected (bidirectional relationships).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Gösterim:</strong> Python'da en uygun şekilde, sözlükler kullanılarak eşlenen bir <strong>Komşuluk Listesi</strong> ile modellenir. Bu tasarım, bellek açısından ağır $O(V^2)$ ardışık Komşuluk Matrisi yapılandırmalarına kıyasla yapısal olarak $O(V + E)$ bellek karmaşıklığı verimliliği sağlar.{% else %}<strong>Representation:</strong> Most optimally modeled in Python via an <strong>Adjacency List</strong> mapped utilizing dictionaries. This design provides structural $O(V + E)$ space complexity efficiency compared to memory-heavy $O(V^2)$ sequential Adjacency Matrix configurations.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 4. Graph Network Map Representation via Adjacency Lists ---"</span>)
 
 <span class="keyword">class</span> <span class="text">Graph</span>:
     <span class="keyword">def</span> <span class="text">__init__</span>(self):
-        self.adjacency_list = {}  <span class="comment"># Using dictionary map to link nodes and list relationships</span>
+        self.adjacency_list = {}  <span class="comment">{% if lang == 'tr' %}# Düğümleri bağlamak ve ilişkileri listelemek için sözlük eşlemesi kullanma{% else %}# Using dictionary map to link nodes and list relationships{% endif %}</span>
 
     <span class="keyword">def</span> <span class="text">add_vertex</span>(self, vertex):
-        <span class="comment">"""Registers a unique vertex point into the network system."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Ağ sistemine benzersiz bir köşe noktası kaydeder."""{% else %}"""Registers a unique vertex point into the network system."""{% endif %}</span>
         <span class="keyword">if</span> vertex <span class="keyword">not</span> <span class="keyword">in</span> self.adjacency_list:
             self.adjacency_list[vertex] = []
 
     <span class="keyword">def</span> <span class="text">add_edge</span>(self, vertex1, vertex2):
-        <span class="comment">"""Constructs a mutual, undirected edge bridge between two target vertices."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""İki hedef köşe arasında karşılıklı, yönsüz bir kenar köprüsü kurar."""{% else %}"""Constructs a mutual, undirected edge bridge between two target vertices."""{% endif %}</span>
         <span class="keyword">if</span> vertex1 <span class="keyword">in</span> self.adjacency_list <span class="keyword">and</span> vertex2 <span class="keyword">in</span> self.adjacency_list:
             self.adjacency_list[vertex1].append(vertex2)
-            self.adjacency_list[vertex2].append(vertex1)  <span class="comment"># Ensures bidirectional coupling</span>
+            self.adjacency_list[vertex2].append(vertex1)  <span class="comment">{% if lang == 'tr' %}# Çift yönlü bağlantıyı garanti eder{% else %}# Ensures bidirectional coupling{% endif %}</span>
 
-<span class="comment"># Network Topology Simulation</span>
+<span class="comment">{% if lang == 'tr' %}# Ağ Topolojisi Simülasyonu{% else %}# Network Topology Simulation{% endif %}</span>
 social_network = Graph()
 users = [<span class="string">"Kubra"</span>, <span class="string">"Ahmet"</span>, <span class="string">"Mehmet"</span>]
 <span class="keyword">for</span> user <span class="keyword">in</span> users:
     social_network.add_vertex(user)
 
-<span class="comment"># Linking network nodes</span>
+<span class="comment">{% if lang == 'tr' %}# Ağ düğümlerini bağlama{% else %}# Linking network nodes{% endif %}</span>
 social_network.add_edge(<span class="string">"Kubra"</span>, <span class="string">"Ahmet"</span>)
 social_network.add_edge(<span class="string">"Ahmet"</span>, <span class="string">"Mehmet"</span>)
 

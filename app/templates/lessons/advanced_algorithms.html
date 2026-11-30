@@ -63,73 +63,77 @@
             margin: 20px 0;
         }
     </style>
-<div class="container">
-    <h1>04. Python DSA Unit - Chapter 4: Advanced & Non-Comparison Sorting</h1>
-    <p>An advanced technical deep-dive into complex logarithmic comparison-based sorts and linear non-comparison distribution sorting mechanics.</p>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Quicksort (Divide-and-Conquer with In-Place Partitioning)</h2>
-    <p><strong>Academic Overview:</strong></p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}04. Python Veri Yapıları ve Algoritmalar Ünitesi - Bölüm 4: Gelişmiş ve Karşılaştırmasız Sıralama{% else %}04. Python DSA Unit - Chapter 4: Advanced & Non-Comparison Sorting{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Karmaşık logaritmik karşılaştırmalı sıralama algoritmalarının ve doğrusal zamanlı, karşılaştırmasız dağıtım sıralamalarının çalışma mantığına ileri düzey teknik bir bakış.{% else %}An advanced technical deep-dive into complex logarithmic comparison-based sorts and linear non-comparison distribution sorting mechanics.{% endif %}</p>
+
+    <h2>{% if lang == 'tr' %}1. Quicksort (Yerinde Bölümleme ile Böl ve Yönet){% else %}1. Quicksort (Divide-and-Conquer with In-Place Partitioning){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> Establishes an arbitrary 'pivot' reference point, grouping all lesser values into a left sub-array and greater elements into a right sub-array before recursively applying the same system to both subsets.</li>
-        <li><strong>Critical Interview Insight:</strong> Selecting the terminal element via standard Lomuto partitioning presents major design flaws. If the dataset arrives already sorted, performance drops to a severe worst-case footprint of $O(n^2)$ due to extremely uneven, highly asymmetrical partition breakdowns.</li>
-        <li><strong>Complexity:</strong> Average $O(n \log n)$, Worst $O(n^2)$. Space Complexity: $O(\log n)$ recursive call stack overhead.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Rastgele bir 'pivot' referans noktası seçer; küçük değerleri sol alt diziye, büyük değerleri sağ alt diziye toplar ve aynı yöntemi her iki alt kümeye özyinelemeli olarak uygular.{% else %}<strong>Concept:</strong> Establishes an arbitrary 'pivot' reference point, grouping all lesser values into a left sub-array and greater elements into a right sub-array before recursively applying the same system to both subsets.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Mülakatlarda Kritik Nokta:</strong> Standart Lomuto bölümlemesiyle son elemanı seçmek ciddi tasarım kusurları doğurur. Veri kümesi zaten sıralı geliyorsa, aşırı dengesiz ve asimetrik bölümlemeler yüzünden performans $O(n^2)$ gibi çok kötü bir en kötü duruma düşer.{% else %}<strong>Critical Interview Insight:</strong> Selecting the terminal element via standard Lomuto partitioning presents major design flaws. If the dataset arrives already sorted, performance drops to a severe worst-case footprint of $O(n^2)$ due to extremely uneven, highly asymmetrical partition breakdowns.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Karmaşıklık:</strong> Ortalama $O(n \log n)$, en kötü $O(n^2)$. Bellek karmaşıklığı: $O(\log n)$ özyinelemeli çağrı yığını yükü.{% else %}<strong>Complexity:</strong> Average $O(n \log n)$, Worst $O(n^2)$. Space Complexity: $O(\log n)$ recursive call stack overhead.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Advanced Sorting: In-Place Quicksort (Lomuto Partition Scheme) ---"</span>)
 
 <span class="keyword">def</span> <span class="text">partition</span>(array, low, high):
-    <span class="comment"># Standard Lomuto scheme picks the rightmost element as pivot</span>
+    <span class="comment">{% if lang == 'tr' %}# Standart Lomuto şeması pivot olarak en sağdaki elemanı seçer{% else %}# Standard Lomuto scheme picks the rightmost element as pivot{% endif %}</span>
     pivot = array[high]
-    i = low - <span class="number">1</span>  <span class="comment"># Index of smaller element</span>
+    i = low - <span class="number">1</span>  <span class="comment">{% if lang == 'tr' %}# Küçük elemanın indeksi{% else %}# Index of smaller element{% endif %}</span>
 
     <span class="keyword">for</span> j <span class="keyword">in</span> range(low, high):
-        <span class="comment"># If current element is smaller than or equal to pivot</span>
+        <span class="comment">{% if lang == 'tr' %}# Mevcut eleman pivota eşit veya ondan küçükse{% else %}# If current element is smaller than or equal to pivot{% endif %}</span>
         <span class="keyword">if</span> array[j] &lt;= pivot:
             i += <span class="number">1</span>
-            <span class="comment"># In-place pointer swap avoiding high-level memory allocations</span>
+            <span class="comment">{% if lang == 'tr' %}# Yüksek seviyeli bellek ayırmalarından kaçınan yerinde (in-place) yer değiştirme{% else %}# In-place pointer swap avoiding high-level memory allocations{% endif %}</span>
             array[i], array[j] = array[j], array[i]
 
-    <span class="comment"># Swap the pivot element with the greater element specified at i + 1</span>
+    <span class="comment">{% if lang == 'tr' %}# Pivotu, i + 1 konumundaki büyük elemanla yer değiştir{% else %}# Swap the pivot element with the greater element specified at i + 1{% endif %}</span>
     array[i + <span class="number">1</span>], array[high] = array[high], array[i + <span class="number">1</span>]
-    <span class="keyword">return</span> i + <span class="number">1</span>  <span class="comment"># Return the partitioning index</span>
+    <span class="keyword">return</span> i + <span class="number">1</span>  <span class="comment">{% if lang == 'tr' %}# Bölümleme indeksini döndür{% else %}# Return the partitioning index{% endif %}</span>
 
 <span class="keyword">def</span> <span class="text">quicksort</span>(array, low=<span class="number">0</span>, high=<span class="keyword">None</span>):
     <span class="keyword">if</span> high <span class="keyword">is</span> <span class="keyword">None</span>:
         high = len(array) - <span class="number">1</span>
 
-    <span class="comment"># Base case: If low index exceeds high, the sub-array is completely sorted</span>
+    <span class="comment">{% if lang == 'tr' %}# Temel durum: alt indeks üst indeksi aşarsa alt dizi tamamen sıralıdır{% else %}# Base case: If low index exceeds high, the sub-array is completely sorted{% endif %}</span>
     <span class="keyword">if</span> low &lt; high:
         pivot_index = partition(array, low, high)
         
-        <span class="comment"># Recursively sort elements before partition and after partition</span>
+        <span class="comment">{% if lang == 'tr' %}# Bölümlemeden önceki ve sonraki elemanları özyinelemeli olarak sırala{% else %}# Recursively sort elements before partition and after partition{% endif %}</span>
         quicksort(array, low, pivot_index - <span class="number">1</span>)
         quicksort(array, pivot_index + <span class="number">1</span>, high)
 
-<span class="comment"># Execution Demo</span>
+<span class="comment">{% if lang == 'tr' %}# Çalıştırma Örneği{% else %}# Execution Demo{% endif %}</span>
 quicksort_target = [<span class="number">64</span>, <span class="number">34</span>, <span class="number">25</span>, <span class="number">5</span>, <span class="number">22</span>, <span class="number">11</span>, <span class="number">90</span>, <span class="number">12</span>]
 quicksort(quicksort_target)
 <span class="keyword">print</span>(<span class="string">f"[Quicksort Output] Sorted Array: {quicksort_target}"</span>)</pre>
 
-    <h2>2. Merge Sort (Recursive and Stable Divide-and-Conquer)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Merge Sort (Özyinelemeli ve Kararlı Böl ve Yönet){% else %}2. Merge Sort (Recursive and Stable Divide-and-Conquer){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> Recursively cuts arrays into individual elements before joining them back together in a structured sorted framework.</li>
-        <li><strong>Advantage:</strong> Guarantees solid, predictable $O(n \log n)$ complexity boundaries across all scenarios (Best, Average, Worst).</li>
-        <li><strong>Disadvantage:</strong> Merge Sort is fundamentally not an in-place engine. It relies heavily on temporary transient slices during recombination phases, resulting in an $O(n)$ auxiliary space profile.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Dizileri tek tek elemanlara kadar özyinelemeli olarak böler, ardından bunları düzenli bir sıralı yapıda yeniden birleştirir.{% else %}<strong>Concept:</strong> Recursively cuts arrays into individual elements before joining them back together in a structured sorted framework.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Avantaj:</strong> Tüm senaryolarda (en iyi, ortalama, en kötü) sağlam ve öngörülebilir $O(n \log n)$ karmaşıklık sınırları garanti eder.{% else %}<strong>Advantage:</strong> Guarantees solid, predictable $O(n \log n)$ complexity boundaries across all scenarios (Best, Average, Worst).{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Dezavantaj:</strong> Merge Sort temelde yerinde (in-place) çalışmaz. Yeniden birleştirme aşamalarında geçici dilimlere yoğun şekilde dayanır; bu da $O(n)$ yardımcı bellek kullanımına yol açar.{% else %}<strong>Disadvantage:</strong> Merge Sort is fundamentally not an in-place engine. It relies heavily on temporary transient slices during recombination phases, resulting in an $O(n)$ auxiliary space profile.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 2. Stable Merge Sort (Recursive Framework) ---"</span>)
 
 <span class="keyword">def</span> <span class="text">merge_sort</span>(arr):
-    <span class="comment"># Base case: single element arrays are implicitly sorted</span>
+    <span class="comment">{% if lang == 'tr' %}# Temel durum: tek elemanlı diziler zaten sıralı kabul edilir{% else %}# Base case: single element arrays are implicitly sorted{% endif %}</span>
     <span class="keyword">if</span> len(arr) &lt;= <span class="number">1</span>:
         <span class="keyword">return</span> arr
 
     mid = len(arr) // <span class="number">2</span>
-    left_half = arr[:mid]   <span class="comment"># O(n) slicing allocation</span>
-    right_half = arr[mid:]  <span class="comment"># O(n) slicing allocation</span>
+    left_half = arr[:mid]   <span class="comment">{% if lang == 'tr' %}# O(n) dilimleme ile bellek ayırma{% else %}# O(n) slicing allocation{% endif %}</span>
+    right_half = arr[mid:]  <span class="comment">{% if lang == 'tr' %}# O(n) dilimleme ile bellek ayırma{% else %}# O(n) slicing allocation{% endif %}</span>
 
-    <span class="comment"># Recursive division of problem space</span>
+    <span class="comment">{% if lang == 'tr' %}# Problem uzayının özyinelemeli olarak bölünmesi{% else %}# Recursive division of problem space{% endif %}</span>
     sorted_left = merge_sort(left_half)
     sorted_right = merge_sort(right_half)
 
@@ -139,35 +143,35 @@ quicksort(quicksort_target)
     result = []
     i = j = <span class="number">0</span>
 
-    <span class="comment"># Linear comparison step - ensures stability</span>
+    <span class="comment">{% if lang == 'tr' %}# Doğrusal karşılaştırma adımı - kararlılığı (stability) sağlar{% else %}# Linear comparison step - ensures stability{% endif %}</span>
     <span class="keyword">while</span> i &lt; len(left) <span class="keyword">and</span> j &lt; len(right):
-        <span class="comment">if</span> left[i] &lt;= right[j]:  <span class="comment"># '&lt;=' maintains stability of equivalent keys</span>
+        <span class="comment">if</span> left[i] &lt;= right[j]:  <span class="comment">{% if lang == 'tr' %}# '&lt;=' eşit anahtarların kararlılığını korur{% else %}# '&lt;=' maintains stability of equivalent keys{% endif %}</span>
             result.append(left[i])
             i += <span class="number">1</span>
         <span class="keyword">else</span>:
             result.append(right[j])
             j += <span class="number">1</span>
 
-    <span class="comment"># Append any leftover structural nodes from either side</span>
+    <span class="comment">{% if lang == 'tr' %}# İki taraftan artakalan elemanları ekle{% else %}# Append any leftover structural nodes from either side{% endif %}</span>
     result.extend(left[i:])
     result.extend(right[j:])
     return result
 
-<span class="comment"># Execution Demo</span>
+<span class="comment">{% if lang == 'tr' %}# Çalıştırma Örneği{% else %}# Execution Demo{% endif %}</span>
 merge_target = [<span class="number">3</span>, <span class="number">7</span>, <span class="number">6</span>, -<span class="number">10</span>, <span class="number">15</span>, <span class="number">23.5</span>, <span class="number">55</span>, -<span class="number">13</span>]
 <span class="keyword">print</span>(<span class="string">f"[Recursive Merge Sort] Sorted Array: {merge_sort(merge_target)}"</span>)</pre>
 
-    <h2>3. Counting Sort (Non-Comparison Linear Time Algorithm)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Counting Sort (Karşılaştırmasız Doğrusal Zamanlı Algoritma){% else %}3. Counting Sort (Non-Comparison Linear Time Algorithm){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> Avoids comparison checks completely by tracking element occurrences inside a map of consecutive indices.</li>
-        <li><strong>Strict Bottlenecks:</strong>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Eleman tekrarlarını ardışık indekslerden oluşan bir harita içinde sayarak karşılaştırma yapmaktan tamamen kaçınır.{% else %}<strong>Concept:</strong> Avoids comparison checks completely by tracking element occurrences inside a map of consecutive indices.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Kesin Sınırlamalar:</strong>{% else %}<strong>Strict Bottlenecks:</strong>{% endif %}
             <ul>
-                <li>Mandates non-negative integer values to cleanly handle index addressing maps.</li>
-                <li>Bounded Range Threshold: If the variation span of values ($k$) wildly outgrows the overall item volume ($n$), memory footprints explode, neutralizing the performance benefits.</li>
+                <li>{% if lang == 'tr' %}İndeks adreslemeyi düzgün yapabilmek için negatif olmayan tam sayı değerleri gerektirir.{% else %}Mandates non-negative integer values to cleanly handle index addressing maps.{% endif %}</li>
+                <li>{% if lang == 'tr' %}Sınırlı Aralık Eşiği: Değerlerin değişim aralığı ($k$) toplam eleman sayısını ($n$) fazlasıyla aşarsa bellek kullanımı patlar ve performans avantajı ortadan kalkar.{% else %}Bounded Range Threshold: If the variation span of values ($k$) wildly outgrows the overall item volume ($n$), memory footprints explode, neutralizing the performance benefits.{% endif %}</li>
             </ul>
         </li>
-        <li><strong>Complexity:</strong> Time Complexity of $O(n + k)$ where $n$ is data volume and $k$ represents the unique element span. Space Complexity: $O(k)$.</li>
+        <li>{% if lang == 'tr' %}<strong>Karmaşıklık:</strong> Zaman karmaşıklığı $O(n + k)$; burada $n$ veri hacmi, $k$ ise benzersiz eleman aralığıdır. Bellek karmaşıklığı: $O(k)$.{% else %}<strong>Complexity:</strong> Time Complexity of $O(n + k)$ where $n$ is data volume and $k$ represents the unique element span. Space Complexity: $O(k)$.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 3. Non-Comparison Counting Sort (Linear Time O(n + k)) ---"</span>)
@@ -177,14 +181,14 @@ merge_target = [<span class="number">3</span>, <span class="number">7</span>, <s
         <span class="keyword">return</span> arr
         
     max_val = max(arr)
-    <span class="comment"># Instantiate counting bucket array populated with zeros</span>
+    <span class="comment">{% if lang == 'tr' %}# Sıfırlarla doldurulmuş sayaç (kova) dizisini oluştur{% else %}# Instantiate counting bucket array populated with zeros{% endif %}</span>
     count_bucket = [<span class="number">0</span>] * (max_val + <span class="number">1</span>)
 
-    <span class="comment"># Populate frequencies without modifying or destroying the source data structure size</span>
+    <span class="comment">{% if lang == 'tr' %}# Kaynak veri yapısının boyutunu değiştirmeden veya bozmadan frekansları doldur{% else %}# Populate frequencies without modifying or destroying the source data structure size{% endif %}</span>
     <span class="keyword">for</span> num <span class="keyword">in</span> arr:
         count_bucket[num] += <span class="number">1</span>
 
-    <span class="comment"># Reconstruct the array sequentially by iterating through frequencies</span>
+    <span class="comment">{% if lang == 'tr' %}# Frekansları dolaşarak diziyi sırayla yeniden oluştur{% else %}# Reconstruct the array sequentially by iterating through frequencies{% endif %}</span>
     write_index = <span class="number">0</span>
     <span class="keyword">for</span> value, frequency <span class="keyword">in</span> enumerate(count_bucket):
         <span class="keyword">while</span> frequency &gt; <span class="number">0</span>:
@@ -197,12 +201,12 @@ merge_target = [<span class="number">3</span>, <span class="number">7</span>, <s
 counting_target = [<span class="number">4</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">6</span>, <span class="number">3</span>, <span class="number">3</span>, <span class="number">1</span>, <span class="number">6</span>, <span class="number">5</span>, <span class="number">2</span>, <span class="number">3</span>]
 <span class="keyword">print</span>(<span class="string">f"[Counting Sort Output] Sorted Array: {optimized_counting_sort(counting_target)}"</span>)</pre>
 
-    <h2>4. Radix Sort (Digit-by-Digit Structural Sorting)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Radix Sort (Basamak Basamak Yapısal Sıralama){% else %}4. Radix Sort (Digit-by-Digit Structural Sorting){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> Processes raw numbers digit-by-digit, moving from the Least Significant Digit ($\text{LSD}$) to the Most Significant Digit ($\text{MSD}$) while sorting intermediate places into sub-buckets.</li>
-        <li><strong>The Stability Imperative:</strong> Radix sort completely depends on a stable underlying sort engine. If identical digits change their relative order during any intermediate run, the structural sequence falls apart.</li>
-        <li><strong>Complexity:</strong> Time Complexity of $O(n \cdot d)$ where $d$ indicates the length of digits in the largest record. Space Complexity: $O(n + \text{base})$.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Ham sayıları, en düşük anlamlı basamaktan ($\text{LSD}$) en yüksek anlamlı basamağa ($\text{MSD}$) doğru basamak basamak işler ve ara basamakları alt kovalara dağıtarak sıralar.{% else %}<strong>Concept:</strong> Processes raw numbers digit-by-digit, moving from the Least Significant Digit ($\text{LSD}$) to the Most Significant Digit ($\text{MSD}$) while sorting intermediate places into sub-buckets.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Kararlılık Zorunluluğu:</strong> Radix sort tamamen kararlı bir alt sıralama algoritmasına dayanır. Aynı basamaktaki öğeler herhangi bir ara turda göreli sıralarını değiştirirse yapısal dizilim bozulur.{% else %}<strong>The Stability Imperative:</strong> Radix sort completely depends on a stable underlying sort engine. If identical digits change their relative order during any intermediate run, the structural sequence falls apart.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Karmaşıklık:</strong> Zaman karmaşıklığı $O(n \cdot d)$; burada $d$ en büyük kayıttaki basamak sayısını gösterir. Bellek karmaşıklığı: $O(n + \text{base})$.{% else %}<strong>Complexity:</strong> Time Complexity of $O(n \cdot d)$ where $d$ indicates the length of digits in the largest record. Space Complexity: $O(n + \text{base})$.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 4. Stable Radix Sort (LSD Approach via Numerical Buckets) ---"</span>)
@@ -212,26 +216,26 @@ counting_target = [<span class="number">4</span>, <span class="number">2</span>,
         <span class="keyword">return</span> arr
 
     max_val = max(arr)
-    exponent = <span class="number">1</span>  <span class="comment"># Signifies current digit place value (1s, 10s, 100s, etc.)</span>
+    exponent = <span class="number">1</span>  <span class="comment">{% if lang == 'tr' %}# Mevcut basamak değerini belirtir (birler, onlar, yüzler vb.){% else %}# Signifies current digit place value (1s, 10s, 100s, etc.){% endif %}</span>
 
-    <span class="comment"># Iterate until processing exceeds the digit size of the maximum element</span>
+    <span class="comment">{% if lang == 'tr' %}# İşlem, en büyük elemanın basamak sayısını aşana kadar yinele{% else %}# Iterate until processing exceeds the digit size of the maximum element{% endif %}</span>
     <span class="keyword">while</span> max_val // exponent &gt; <span class="number">0</span>:
-        <span class="comment"># Create 10 traditional buckets (0-9 decimal system)</span>
+        <span class="comment">{% if lang == 'tr' %}# 10 geleneksel kova oluştur (0-9 onluk sistemi){% else %}# Create 10 traditional buckets (0-9 decimal system){% endif %}</span>
         buckets = [[] <span class="keyword">for</span> _ <span class="keyword">in</span> range(<span class="number">10</span>)]
 
-        <span class="comment"># Distribute items based on the active digit value</span>
+        <span class="comment">{% if lang == 'tr' %}# Elemanları etkin basamak değerine göre dağıt{% else %}# Distribute items based on the active digit value{% endif %}</span>
         <span class="keyword">for</span> num <span class="keyword">in</span> arr:
             digit_bucket_index = (num // exponent) % <span class="number">10</span>
             buckets[digit_bucket_index].append(num)
 
-        <span class="comment"># Flatten buckets back into the master array (preserves stable FIFO order)</span>
+        <span class="comment">{% if lang == 'tr' %}# Kovaları ana diziye geri düzleştir (kararlı FIFO sırasını korur){% else %}# Flatten buckets back into the master array (preserves stable FIFO order){% endif %}</span>
         write_idx = <span class="number">0</span>
         <span class="keyword">for</span> bucket <span class="keyword">in</span> buckets:
             <span class="keyword">for</span> num <span class="keyword">in</span> bucket:
                 arr[write_idx] = num
                 write_idx += <span class="number">1</span>
 
-        exponent *= <span class="number">10</span>  <span class="comment"># Advance to the next significant decimal column</span>
+        exponent *= <span class="number">10</span>  <span class="comment">{% if lang == 'tr' %}# Bir sonraki anlamlı onluk basamağa ilerle{% else %}# Advance to the next significant decimal column{% endif %}</span>
     <span class="keyword">return</span> arr
 
 radix_target = [<span class="number">170</span>, <span class="number">45</span>, <span class="number">75</span>, <span class="number">90</span>, <span class="number">802</span>, <span class="number">24</span>, <span class="number">2</span>, <span class="number">66</span>]

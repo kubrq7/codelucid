@@ -55,17 +55,21 @@
         .string { color: #9ece6a; }
         .number { color: #ff9e64; }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>02. Python Core Module Reference - The Requests HTTP Library</h1>
-    <p>A rigorous architectural reference exploring synchronous network I/O, REST API consumption pipelines, automatic header negotiation, and robust socket timeout enforcement patterns.</p>
+    <h1>{% if lang == 'tr' %}02. Python Çekirdek Modül Başvurusu - Requests HTTP Kütüphanesi{% else %}02. Python Core Module Reference - The Requests HTTP Library{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Eşzamanlı ağ G/Ç'sini, REST API tüketim işlem hatlarını, otomatik başlık (header) müzakeresini ve sağlam soket zaman aşımı uygulama desenlerini inceleyen titiz bir mimari başvuru kaynağı.{% else %}A rigorous architectural reference exploring synchronous network I/O, REST API consumption pipelines, automatic header negotiation, and robust socket timeout enforcement patterns.{% endif %}</p>
 
     <pre><span class="keyword">import</span> requests</pre>
 
-    <h2>1. HTTP GET Requests & Response Status Code Validation</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. HTTP GET İstekleri ve Yanıt Durum Kodu Doğrulaması{% else %}1. HTTP GET Requests & Response Status Code Validation{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Stateless I/O Handshaking:</strong> A <code>GET</code> request issues a synchronous HTTP transaction to pull a resource representation from an endpoint.</li>
-        <li><strong>Defensive Assertion:</strong> Rather than writing manual conditional status evaluations, <code>.raise_for_status()</code> programmatically parses response envelopes, throwing a <code>HTTPError</code> exception if the server answers with a 4xx client issue or 5xx infrastructure failure.</li>
+        <li>{% if lang == 'tr' %}<strong>Durumsuz G/Ç El Sıkışması:</strong> Bir <code>GET</code> isteği, bir uç noktadan kaynak temsili çekmek için eşzamanlı bir HTTP işlemi başlatır.{% else %}<strong>Stateless I/O Handshaking:</strong> A <code>GET</code> request issues a synchronous HTTP transaction to pull a resource representation from an endpoint.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Savunmacı Doğrulama:</strong> Elle koşullu durum değerlendirmeleri yazmak yerine, <code>.raise_for_status()</code> yanıt zarflarını programatik olarak ayrıştırır ve sunucu 4xx istemci sorunu ya da 5xx altyapı hatasıyla yanıt verirse <code>HTTPError</code> istisnası fırlatır.{% else %}<strong>Defensive Assertion:</strong> Rather than writing manual conditional status evaluations, <code>.raise_for_status()</code> programmatically parses response envelopes, throwing a <code>HTTPError</code> exception if the server answers with a 4xx client issue or 5xx infrastructure failure.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: Fetching Web Data (HTTP GET) ---"</span>)
@@ -73,13 +77,13 @@
 BASE_URL = <span class="string">"https://jsonplaceholder.typicode.com/posts"</span>
 
 <span class="keyword">try</span>:
-    <span class="comment"># Sending a standard synchronous GET request to retrieve web resources</span>
+    <span class="comment">{% if lang == 'tr' %}# Web kaynaklarını almak için standart bir eşzamanlı GET isteği gönderme{% else %}# Sending a standard synchronous GET request to retrieve web resources{% endif %}</span>
     response = requests.get(<span class="string">f"{BASE_URL}/1"</span>)
     
-    <span class="comment"># 1. status_code: Validating HTTP server handshake metrics</span>
+    <span class="comment">{% if lang == 'tr' %}# 1. status_code: HTTP sunucu el sıkışma ölçütlerini doğrulama{% else %}# 1. status_code: Validating HTTP server handshake metrics{% endif %}</span>
     <span class="keyword">print</span>(<span class="string">f"[Status Code] Server response output: {response.status_code}"</span>)
     
-    <span class="comment"># raise_for_status() automatically throws an exception for 4xx or 5xx client/server errors</span>
+    <span class="comment">{% if lang == 'tr' %}# raise_for_status(), 4xx veya 5xx istemci/sunucu hataları için otomatik olarak bir istisna fırlatır{% else %}# raise_for_status() automatically throws an exception for 4xx or 5xx client/server errors{% endif %}</span>
     response.raise_for_status()
     <span class="keyword">print</span>(<span class="string">"[Success] HTTP handshake verified successfully."</span>)
 
@@ -87,31 +91,31 @@ BASE_URL = <span class="string">"https://jsonplaceholder.typicode.com/posts"</sp
     <span class="keyword">print</span>(<span class="string">f"[Error] Failed to connect to server endpoint: {network_error}"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>2. JSON Payload Parsing & Structured Data Extraction</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. JSON Yükü Ayrıştırma ve Yapısal Veri Çıkarma{% else %}2. JSON Payload Parsing & Structured Data Extraction{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Stream Decoding:</strong> The <code>.text</code> property decodes raw byte packages into Python string structures using character encodings derived from the HTTP metadata headers.</li>
-        <li><strong>Object Deserialization:</strong> The <code>.json()</code> method invokes an internal parsing routine that converts the raw JSON string payload into a native, high-performance Python dictionary or list structure.</li>
+        <li>{% if lang == 'tr' %}<strong>Akış Çözümleme:</strong> <code>.text</code> özelliği, HTTP üst bilgilerinden türetilen karakter kodlamalarını kullanarak ham bayt paketlerini Python string yapılarına çözer.{% else %}<strong>Stream Decoding:</strong> The <code>.text</code> property decodes raw byte packages into Python string structures using character encodings derived from the HTTP metadata headers.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Nesne Ters Serileştirme:</strong> <code>.json()</code> metodu, ham JSON string yükünü yerel, yüksek performanslı bir Python sözlüğüne veya liste yapısına dönüştüren dahili bir ayrıştırma rutinini çağırır.{% else %}<strong>Object Deserialization:</strong> The <code>.json()</code> method invokes an internal parsing routine that converts the raw JSON string payload into a native, high-performance Python dictionary or list structure.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: JSON Parsing and Text Processing ---"</span>)
 
 <span class="keyword">if</span> response.status_code == <span class="number">200</span>:
-    <span class="comment"># 1. .json(): Converts the raw JSON network stream into a native Python dictionary</span>
+    <span class="comment">{% if lang == 'tr' %}# 1. .json(): Ham JSON ağ akışını yerel bir Python sözlüğüne dönüştürür{% else %}# 1. .json(): Converts the raw JSON network stream into a native Python dictionary{% endif %}</span>
     post_data = response.json()
     <span class="keyword">print</span>(<span class="string">f"[JSON Parsed] Native Object Type: {type(post_data)}"</span>)
     <span class="keyword">print</span>(<span class="string">f" - Title: {post_data.get('title')}"</span>)
     <span class="keyword">print</span>(<span class="string">f" - Body Snippet: {post_data.get('body')[:50]}...\n"</span>)
     
-    <span class="comment"># 2. .text: Accessing the raw string content format directly</span>
+    <span class="comment">{% if lang == 'tr' %}# 2. .text: Ham string içerik biçimine doğrudan erişme{% else %}# 2. .text: Accessing the raw string content format directly{% endif %}</span>
     raw_string_data = response.text
     <span class="keyword">print</span>(<span class="string">f"[Raw Text Content] Sample byte length: {len(raw_string_data)} characters.\n"</span>)</pre>
 
-    <h2>3. HTTP POST Requests & Custom Header Configurations</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. HTTP POST İstekleri ve Özel Başlık Yapılandırmaları{% else %}3. HTTP POST Requests & Custom Header Configurations{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>State Mutation:</strong> A <code>POST</code> action transmits structured data payloads to create new database records under a designated resource domain.</li>
-        <li><strong>Header Orchestration:</strong> Custom header dictionaries let you attach crucial request metadata like explicit authentication vectors (e.g., <code>Bearer Tokens</code>) and payload type identifiers.</li>
+        <li>{% if lang == 'tr' %}<strong>Durum Değişikliği:</strong> Bir <code>POST</code> eylemi, belirlenmiş bir kaynak alanı altında yeni veritabanı kayıtları oluşturmak için yapılandırılmış veri yükleri iletir.{% else %}<strong>State Mutation:</strong> A <code>POST</code> action transmits structured data payloads to create new database records under a designated resource domain.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Başlık Yönetimi:</strong> Özel başlık sözlükleri; açık kimlik doğrulama vektörleri (ör. <code>Bearer Tokens</code>) ve yük tipi tanımlayıcıları gibi kritik istek üst verilerini eklemenize olanak tanır.{% else %}<strong>Header Orchestration:</strong> Custom header dictionaries let you attach crucial request metadata like explicit authentication vectors (e.g., <code>Bearer Tokens</code>) and payload type identifiers.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: Sending Data Payloads (HTTP POST) ---"</span>)
@@ -127,23 +131,23 @@ custom_headers = {
     <span class="string">"Authorization"</span>: <span class="string">"Bearer sample_mock_token_string"</span>
 }
 
-<span class="comment"># Sending a POST transaction request to generate a new data entry on the remote service</span>
+<span class="comment">{% if lang == 'tr' %}# Uzak serviste yeni bir veri girişi oluşturmak için POST işlem isteği gönderme{% else %}# Sending a POST transaction request to generate a new data entry on the remote service{% endif %}</span>
 post_response = requests.post(BASE_URL, json=new_payload, headers=custom_headers)
 
 <span class="keyword">print</span>(<span class="string">f"[Post Status] Entry submission result code: {post_response.status_code}"</span>)
 <span class="keyword">if</span> post_response.status_code == <span class="number">201</span>:
     <span class="keyword">print</span>(<span class="string">f"[Server Echo] Confirmed write tracking ID: {post_response.json().get('id')}\n"</span>)</pre>
 
-    <h2>4. Timeout Configurations & Network Exception Handling</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Zaman Aşımı Yapılandırmaları ve Ağ İstisnası Yönetimi{% else %}4. Timeout Configurations & Network Exception Handling{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Resource Starvation Prevention:</strong> By default, HTTP requests can hang indefinitely if an endpoint becomes unresponsive. Explicit <code>timeout</code> constraints drop dangling sockets if the server fails to complete its handshake within the allocated timeframe.</li>
+        <li>{% if lang == 'tr' %}<strong>Kaynak Tükenmesini Önleme:</strong> Varsayılan olarak HTTP istekleri, uç nokta yanıt vermez hâle gelirse süresiz asılı kalabilir. Açık <code>timeout</code> kısıtları, sunucu el sıkışmasını ayrılan süre içinde tamamlayamazsa askıda kalan soketleri düşürür.{% else %}<strong>Resource Starvation Prevention:</strong> By default, HTTP requests can hang indefinitely if an endpoint becomes unresponsive. Explicit <code>timeout</code> constraints drop dangling sockets if the server fails to complete its handshake within the allocated timeframe.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: Secure Timeout Latency Enforcement ---"</span>)
 
 <span class="keyword">try</span>:
-    <span class="comment"># Setting an explicit timeout boundary (measured in seconds)</span>
+    <span class="comment">{% if lang == 'tr' %}# Açık bir zaman aşımı sınırı belirleme (saniye cinsinden){% else %}# Setting an explicit timeout boundary (measured in seconds){% endif %}</span>
     timed_response = requests.get(BASE_URL, timeout=<span class="number">2.5</span>)
     <span class="keyword">print</span>(<span class="string">f"[Timeout Check] Query returned safely with array item count: {len(timed_response.json())}"</span>)
 

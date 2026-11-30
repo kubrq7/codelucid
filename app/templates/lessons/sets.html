@@ -59,44 +59,48 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>10. Comprehensive Guide to Python Sets & Frozensets (Mathematical Operations)</h1>
+    <h1>{% if lang == 'tr' %}10. Python Kümeleri (Set) ve Frozenset'ler İçin Kapsamlı Rehber (Matematiksel İşlemler){% else %}10. Comprehensive Guide to Python Sets & Frozensets (Mathematical Operations){% endif %}</h1>
 
 
-    <h2>1. Set Core Definition & Truthy Duplicates</h2>
+    <h2>{% if lang == 'tr' %}1. Küme Temel Tanımı ve Truthy Yinelenenler{% else %}1. Set Core Definition & Truthy Duplicates{% endif %}</h2>
     <pre>active_ips = {"192.168.1.1", "10.0.0.5", "172.16.0.2", "192.168.1.1"}
-print(active_ips) <span class="comment"># Duplicates are automatically ignored!</span>
+print(active_ips) <span class="comment">{% if lang == 'tr' %}# Yinelenenler otomatik olarak yok sayılır!{% else %}# Duplicates are automatically ignored!{% endif %}</span>
 
-<span class="comment"># ⚠️ THE BOOLEAN-INTEGER OVERLAP TRAP</span>
-boolean_clash_1 = {"production", True, 1, 55} <span class="comment"># 1 is discarded!</span>
-empty_structure = set() <span class="comment"># Required for empty set</span></pre>
+<span class="comment">{% if lang == 'tr' %}# ⚠️ BOOLEAN-TAM SAYI ÇAKIŞMA TUZAĞI{% else %}# ⚠️ THE BOOLEAN-INTEGER OVERLAP TRAP{% endif %}</span>
+boolean_clash_1 = {"production", True, 1, 55} <span class="comment">{% if lang == 'tr' %}# 1 atıldı!{% else %}# 1 is discarded!{% endif %}</span>
+empty_structure = set() <span class="comment">{% if lang == 'tr' %}# Boş küme için gereklidir{% else %}# Required for empty set{% endif %}</span></pre>
 
-    <h2>2. Accessing Items & Membership Speed</h2>
-    <p>Sets are unindexed. You cannot read them using index brackets like <code>set[0]</code>.</p>
+    <h2>{% if lang == 'tr' %}2. Öğelere Erişim ve Üyelik Hızı{% else %}2. Accessing Items & Membership Speed{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Kümeler indekslenmez. Onları <code>set[0]</code> gibi indeks parantezleriyle okuyamazsınız.{% else %}Sets are unindexed. You cannot read them using index brackets like <code>set[0]</code>.{% endif %}</p>
     <pre>monitored_services = {"Nginx", "Docker", "Redis", "Postgres"}
-print("Docker" in monitored_services) <span class="comment"># O(1) time complexity (lightning fast)</span></pre>
+print("Docker" in monitored_services) <span class="comment">{% if lang == 'tr' %}# O(1) zaman karmaşıklığı (yıldırım hızında){% else %}# O(1) time complexity (lightning fast){% endif %}</span></pre>
 
-    <h2>3. Modification Methods (Add, Discard, Pop)</h2>
+    <h2>{% if lang == 'tr' %}3. Değiştirme Metotları (Add, Discard, Pop){% else %}3. Modification Methods (Add, Discard, Pop){% endif %}</h2>
     <pre>admin_scopes = {"read", "write"}
 admin_scopes.add("execute")
-admin_scopes.discard("ghost_role") <span class="comment"># Safe; no crash if missing</span>
-popped_element = admin_scopes.pop() <span class="comment"># Arbitrary element</span></pre>
+admin_scopes.discard("ghost_role") <span class="comment">{% if lang == 'tr' %}# Güvenli; öğe yoksa çökmez{% else %}# Safe; no crash if missing{% endif %}</span>
+popped_element = admin_scopes.pop() <span class="comment">{% if lang == 'tr' %}# Rastgele bir eleman{% else %}# Arbitrary element{% endif %}</span></pre>
 
-    <h2>4. Mathematical Set Manipulations</h2>
-    <p>Supports Union (|), Intersection (&), Difference (-), and Symmetric Difference (^).</p>
+    <h2>{% if lang == 'tr' %}4. Matematiksel Küme İşlemleri{% else %}4. Mathematical Set Manipulations{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Birleşimi (|), Kesişimi (&), Farkı (-) ve Simetrik Farkı (^) destekler.{% else %}Supports Union (|), Intersection (&), Difference (-), and Symmetric Difference (^).{% endif %}</p>
     <pre>backend_devs = {"Alice", "Bob", "Charlie"}
 cloud_devs = {"Charlie", "David", "Elena"}
 shared_devs_symbol = backend_devs & cloud_devs <span class="comment"># {'Charlie'}</span></pre>
 
-    <h2>5. In-place Mutation Updates</h2>
+    <h2>{% if lang == 'tr' %}5. Yerinde Değişiklik Güncellemeleri{% else %}5. In-place Mutation Updates{% endif %}</h2>
     <pre>prod_packages.intersection_update(dev_packages)</pre>
 
-    <h2>6. Relational Set Checks (Subsets)</h2>
+    <h2>{% if lang == 'tr' %}6. İlişkisel Küme Kontrolleri (Alt Kümeler){% else %}6. Relational Set Checks (Subsets){% endif %}</h2>
     <pre>required_permissions = {"read", "write"}
 print(required_permissions.issubset(user_permissions))</pre>
 
-    <h2>7. The Immutable Frozenset</h2>
-    <p>A set that has been permanently write-protected. Modification commands are disabled.</p>
+    <h2>{% if lang == 'tr' %}7. Değiştirilemez Frozenset{% else %}7. The Immutable Frozenset{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Kalıcı olarak yazmaya karşı korunmuş bir küme. Değiştirme komutları devre dışıdır.{% else %}A set that has been permanently write-protected. Modification commands are disabled.{% endif %}</p>
     <pre>immutable_rules = frozenset({"strict_mode", "allow_cookies", "use_ssl"})</pre>
 </div>
 {% endblock %}

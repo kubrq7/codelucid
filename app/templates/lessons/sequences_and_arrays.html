@@ -60,62 +60,66 @@
     }
 </style>
 
-<div class="container">
-    <h1>15. Unified Guide to Range Sequences and Mutable Array Structures</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. The Immutable Range Sequence Object</h2>
-    <p>The <code>range()</code> constructor returns an immutable sequence object of type 'range'. It is calculated lazily, making it highly memory-efficient for loops.<br>
-    Formula: <code>range(start, stop, step)</code></p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}15. Range Dizileri ve Değiştirilebilir Dizi Yapıları İçin Bütünleşik Rehber{% else %}15. Unified Guide to Range Sequences and Mutable Array Structures{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Değiştirilemez Range Dizi Nesnesi{% else %}1. The Immutable Range Sequence Object{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>range()</code> yapıcısı, 'range' tipinde değiştirilemez bir dizi nesnesi döndürür. Tembel (lazy) şekilde hesaplanır; bu da onu döngüler için bellek açısından çok verimli kılar.<br> Formül: <code>range(start, stop, step)</code>{% else %}The <code>range()</code> constructor returns an immutable sequence object of type 'range'. It is calculated lazily, making it highly memory-efficient for loops.<br>
+    Formula: <code>range(start, stop, step)</code>{% endif %}</p>
     
-    <pre><span class="comment"># Single Argument: Evaluates as the exclusive 'stop' parameter. Default 'start' is 0.</span>
+    <pre><span class="comment">{% if lang == 'tr' %}# Tek Argüman: Dâhil olmayan 'stop' parametresi olarak değerlendirilir. Varsayılan 'start' 0'dır.{% else %}# Single Argument: Evaluates as the exclusive 'stop' parameter. Default 'start' is 0.{% endif %}</span>
 zero_to_nine = <span class="keyword">range</span>(<span class="number">10</span>)
 <span class="keyword">print</span>(<span class="string">f"Type: {</span><span class="keyword">type</span>(zero_to_nine)<span class="string">} | Sequence: {</span>zero_to_nine<span class="string">}"</span>)
 
-<span class="comment"># Two Arguments: Evaluates as (start, exclusive_stop)</span>
+<span class="comment">{% if lang == 'tr' %}# İki Argüman: (start, dâhil_olmayan_stop) olarak değerlendirilir{% else %}# Two Arguments: Evaluates as (start, exclusive_stop){% endif %}</span>
 three_to_nine = <span class="keyword">range</span>(<span class="number">3</span>, <span class="number">10</span>)
 
-<span class="comment"># Three Arguments: Evaluates as (start, exclusive_stop, step_increment)</span>
+<span class="comment">{% if lang == 'tr' %}# Üç Argüman: (start, dâhil_olmayan_stop, adım_artışı) olarak değerlendirilir{% else %}# Three Arguments: Evaluates as (start, exclusive_stop, step_increment){% endif %}</span>
 odd_three_to_nine = <span class="keyword">range</span>(<span class="number">3</span>, <span class="number">10</span>, <span class="number">2</span>)
 
-<span class="comment"># --- Converting Range Sequences to Materialized Lists ---</span>
-<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">5</span>)))          <span class="comment"># Outputs: [0, 1, 2, 3, 4]</span>
-<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">1</span>, <span class="number">6</span>)))       <span class="comment"># Outputs: [1, 2, 3, 4, 5]</span>
-<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">5</span>, <span class="number">20</span>, <span class="number">3</span>)))   <span class="comment"># Outputs: [5, 8, 11, 14, 17]</span>
+<span class="comment">{% if lang == 'tr' %}# --- Range Dizilerini Gerçek Listelere Dönüştürme ---{% else %}# --- Converting Range Sequences to Materialized Lists ---{% endif %}</span>
+<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">5</span>)))          <span class="comment">{% if lang == 'tr' %}# Çıktı: [0, 1, 2, 3, 4]{% else %}# Outputs: [0, 1, 2, 3, 4]{% endif %}</span>
+<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">1</span>, <span class="number">6</span>)))       <span class="comment">{% if lang == 'tr' %}# Çıktı: [1, 2, 3, 4, 5]{% else %}# Outputs: [1, 2, 3, 4, 5]{% endif %}</span>
+<span class="keyword">print</span>(<span class="keyword">list</span>(<span class="keyword">range</span>(<span class="number">5</span>, <span class="number">20</span>, <span class="number">3</span>)))   <span class="comment">{% if lang == 'tr' %}# Çıktı: [5, 8, 11, 14, 17]{% else %}# Outputs: [5, 8, 11, 14, 17]{% endif %}</span>
 
-<span class="comment"># --- Range Operations: Slicing & Membership ---</span>
-numeric_sequence = <span class="keyword">range</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>) <span class="comment"># Generates values: 0, 2, 4, 6, 8</span>
+<span class="comment">{% if lang == 'tr' %}# --- Range İşlemleri: Dilimleme ve Üyelik ---{% else %}# --- Range Operations: Slicing & Membership ---{% endif %}</span>
+numeric_sequence = <span class="keyword">range</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>) <span class="comment">{% if lang == 'tr' %}# Şu değerleri üretir: 0, 2, 4, 6, 8{% else %}# Generates values: 0, 2, 4, 6, 8{% endif %}</span>
 
-<span class="keyword">print</span>(<span class="string">f"Value at index 2: {</span>numeric_sequence[<span class="number">2</span>]<span class="string">}"</span>)  <span class="comment"># Returns concrete value: 4</span>
-<span class="keyword">print</span>(<span class="string">f"Sliced sub-range: {</span>numeric_sequence[:<span class="number">3</span>]<span class="string">}"</span>) <span class="comment"># Returns a new range object: range(0, 6, 2)</span>
+<span class="keyword">print</span>(<span class="string">f"Value at index 2: {</span>numeric_sequence[<span class="number">2</span>]<span class="string">}"</span>)  <span class="comment">{% if lang == 'tr' %}# Somut bir değer döndürür: 4{% else %}# Returns concrete value: 4{% endif %}</span>
+<span class="keyword">print</span>(<span class="string">f"Sliced sub-range: {</span>numeric_sequence[:<span class="number">3</span>]<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Yeni bir range nesnesi döndürür: range(0, 6, 2){% else %}# Returns a new range object: range(0, 6, 2){% endif %}</span>
 
-<span class="comment"># O(1) Constant-Time Membership Testing via 'in'</span>
-<span class="keyword">print</span>(<span class="number">6</span> <span class="keyword">in</span> numeric_sequence) <span class="comment"># Returns True</span>
-<span class="keyword">print</span>(<span class="number">7</span> <span class="keyword">in</span> numeric_sequence) <span class="comment"># Returns False</span>
-<span class="keyword">print</span>(<span class="string">f"Total elements: {</span><span class="keyword">len</span>(numeric_sequence)<span class="string">}"</span>) <span class="comment"># Outputs: 5</span></pre>
+<span class="comment">{% if lang == 'tr' %}# 'in' ile O(1) Sabit Zamanlı Üyelik Testi{% else %}# O(1) Constant-Time Membership Testing via 'in'{% endif %}</span>
+<span class="keyword">print</span>(<span class="number">6</span> <span class="keyword">in</span> numeric_sequence) <span class="comment">{% if lang == 'tr' %}# True döndürür{% else %}# Returns True{% endif %}</span>
+<span class="keyword">print</span>(<span class="number">7</span> <span class="keyword">in</span> numeric_sequence) <span class="comment">{% if lang == 'tr' %}# False döndürür{% else %}# Returns False{% endif %}</span>
+<span class="keyword">print</span>(<span class="string">f"Total elements: {</span><span class="keyword">len</span>(numeric_sequence)<span class="string">}"</span>) <span class="comment">{% if lang == 'tr' %}# Çıktı: 5{% else %}# Outputs: 5{% endif %}</span></pre>
 
-    <h2>2. Lists Deployed as Mutable Arrays</h2>
-    <p>Python does not possess a native primitive 'array' type. Instead, built-in lists are scaled to perform as mutable tracking arrays for single data types.</p>
+    <h2>{% if lang == 'tr' %}2. Değiştirilebilir Dizi Olarak Kullanılan Listeler{% else %}2. Lists Deployed as Mutable Arrays{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python'da yerel, ilkel bir 'array' (dizi) tipi yoktur. Bunun yerine, yerleşik listeler tek veri tipli değiştirilebilir takip dizileri olarak çalışacak şekilde ölçeklenir.{% else %}Python does not possess a native primitive 'array' type. Instead, built-in lists are scaled to perform as mutable tracking arrays for single data types.{% endif %}</p>
     
     <pre>cars = [<span class="string">"Ford"</span>, <span class="string">"Volvo"</span>, <span class="string">"BMW"</span>]
 
-<span class="comment"># Accessing and mutating elements by explicit index position</span>
+<span class="comment">{% if lang == 'tr' %}# Öğelere açık indeks konumuyla erişme ve onları değiştirme{% else %}# Accessing and mutating elements by explicit index position{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Initial Index 0: {</span>cars[<span class="number">0</span>]<span class="string">}"</span>)
 cars[<span class="number">0</span>] = <span class="string">"Toyota"</span>
 <span class="keyword">print</span>(<span class="string">f"Updated Index 0: {</span>cars[<span class="number">0</span>]<span class="string">}"</span>)
 
-<span class="comment"># Appending new data packets to the tail end of the sequence</span>
+<span class="comment">{% if lang == 'tr' %}# Yeni veri paketlerini dizinin sonuna ekleme{% else %}# Appending new data packets to the tail end of the sequence{% endif %}</span>
 cars.append(<span class="string">"Honda"</span>)
 <span class="keyword">print</span>(<span class="string">f"After Append: {</span>cars<span class="string">}"</span>)
 
-<span class="comment"># Popping items out of memory by explicit index tracking</span>
-removed_car = cars.pop(<span class="number">1</span>) <span class="comment"># Extracted index 1 ("Volvo") out of the array</span>
+<span class="comment">{% if lang == 'tr' %}# Öğeleri açık indeks takibiyle bellekten çıkarma (pop){% else %}# Popping items out of memory by explicit index tracking{% endif %}</span>
+removed_car = cars.pop(<span class="number">1</span>) <span class="comment">{% if lang == 'tr' %}# Dizideki 1. indeks ("Volvo") çıkarıldı{% else %}# Extracted index 1 ("Volvo") out of the array{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Popped Element: {</span>removed_car<span class="string">} | Current Array: {</span>cars<span class="string">}"</span>)
 
-<span class="comment"># Explicit value removal (Deletes ONLY the first matching instance encountered)</span>
+<span class="comment">{% if lang == 'tr' %}# Açık değer silme (Karşılaşılan YALNIZCA ilk eşleşen örneği siler){% else %}# Explicit value removal (Deletes ONLY the first matching instance encountered){% endif %}</span>
 cars.remove(<span class="string">"BMW"</span>)
 <span class="keyword">print</span>(<span class="string">f"After Explicit Value Removal: {</span>cars<span class="string">}"</span>)
 
-<span class="comment"># --- Iterating Over Array Elements ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Dizi Elemanları Üzerinde Döngüyle Gezinme ---{% else %}# --- Iterating Over Array Elements ---{% endif %}</span>
 <span class="keyword">for</span> car <span class="keyword">in</span> cars:
     <span class="keyword">print</span>(<span class="string">f"Processing Car: {</span>car<span class="string">}"</span>)</pre>
 </div>

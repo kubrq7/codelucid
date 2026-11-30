@@ -60,59 +60,63 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>02. Code Execution Order, Variables, Data Types & Global/Local Scope</h1>
+    <h1>{% if lang == 'tr' %}02. Kodun Çalışma Sırası, Değişkenler, Veri Tipleri ve Global/Yerel Kapsam{% else %}02. Code Execution Order, Variables, Data Types & Global/Local Scope{% endif %}</h1>
 
-    <h2>1. Code Execution Order (How Python Reads)</h2>
-    <p>Python programs contain multiple statements/lines. Python executes these statements one by one, from <strong>TOP to BOTTOM</strong>, in the exact order they are written.</p>
-    <pre>print("Hello World!")            <span class="comment"># 1st statement: Executed first</span>
-print("Have a good day.")        <span class="comment"># 2nd statement: Executed second</span>
-print("Learning Python is fun!") <span class="comment"># 3rd statement: Executed third</span></pre>
+    <h2>{% if lang == 'tr' %}1. Kodun Çalışma Sırası (Python Nasıl Okur){% else %}1. Code Execution Order (How Python Reads){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python programları birden fazla deyim/satır içerir. Python bu deyimleri yazıldıkları sırayla, <strong>YUKARIDAN AŞAĞIYA</strong> doğru tek tek çalıştırır.{% else %}Python programs contain multiple statements/lines. Python executes these statements one by one, from <strong>TOP to BOTTOM</strong>, in the exact order they are written.{% endif %}</p>
+    <pre>print("Hello World!")            <span class="comment">{% if lang == 'tr' %}# 1. deyim: İlk çalıştırılır{% else %}# 1st statement: Executed first{% endif %}</span>
+print("Have a good day.")        <span class="comment">{% if lang == 'tr' %}# 2. deyim: İkinci olarak çalıştırılır{% else %}# 2nd statement: Executed second{% endif %}</span>
+print("Learning Python is fun!") <span class="comment">{% if lang == 'tr' %}# 3. deyim: Üçüncü olarak çalıştırılır{% else %}# 3rd statement: Executed third{% endif %}</span></pre>
 
-    <h2>2. Creating Variables & Dynamic Typing</h2>
-    <p>A variable is created the moment you assign a value to it for the first time using (=).</p>
+    <h2>{% if lang == 'tr' %}2. Değişken Oluşturma ve Dinamik Tipleme{% else %}2. Creating Variables & Dynamic Typing{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir değişken, (=) kullanılarak ona ilk kez bir değer atadığınız anda oluşturulur.{% else %}A variable is created the moment you assign a value to it for the first time using (=).{% endif %}</p>
     <pre>x = 5
 y = "Max"
 print(x)
 print(y)</pre>
-    <p><strong>Dynamic Typing:</strong> Python variables do not need to be declared with a specific type. Their data types can change even after they have been defined. The latest value wins!</p>
-    <pre>x = 4        <span class="comment"># x is of type int</span>
-x = "Sally"  <span class="comment"># x is now overwritten and becomes a type of str</span></pre>
+    <p>{% if lang == 'tr' %}<strong>Dinamik Tipleme:</strong> Python değişkenlerinin belirli bir tiple bildirilmesi gerekmez. Tanımlandıktan sonra bile veri tipleri değişebilir. Son atanan değer geçerli olur!{% else %}<strong>Dynamic Typing:</strong> Python variables do not need to be declared with a specific type. Their data types can change even after they have been defined. The latest value wins!{% endif %}</p>
+    <pre>x = 4        <span class="comment">{% if lang == 'tr' %}# x, int tipindedir{% else %}# x is of type int{% endif %}</span>
+x = "Sally"  <span class="comment">{% if lang == 'tr' %}# x'in üzerine yazıldı ve artık str tipinde{% else %}# x is now overwritten and becomes a type of str{% endif %}</span></pre>
 
-    <h2>3. Type Casting & The type() Function</h2>
-    <p><strong>A) Type Casting:</strong> Specifying or changing data types explicitly.</p>
-    <pre>x = str(3)    <span class="comment"># x will be '3'</span>
-y = int(3)    <span class="comment"># y will be 3</span>
-z = float(3)  <span class="comment"># z will be 3.0</span></pre>
-    <p><strong>B) The type() Function:</strong> Tells you exactly what data type a variable holds.</p>
-    <pre>print(type(5))   <span class="comment"># Output: &lt;class 'int'&gt;</span>
-print(type("Max")) <span class="comment"># Output: &lt;class 'str'&gt;</span></pre>
+    <h2>{% if lang == 'tr' %}3. Tip Dönüşümü (Type Casting) ve type() Fonksiyonu{% else %}3. Type Casting & The type() Function{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>A) Tip Dönüşümü:</strong> Veri tiplerini açıkça belirleme veya değiştirme.{% else %}<strong>A) Type Casting:</strong> Specifying or changing data types explicitly.{% endif %}</p>
+    <pre>x = str(3)    <span class="comment">{% if lang == 'tr' %}# x '3' olacak{% else %}# x will be '3'{% endif %}</span>
+y = int(3)    <span class="comment">{% if lang == 'tr' %}# y 3 olacak{% else %}# y will be 3{% endif %}</span>
+z = float(3)  <span class="comment">{% if lang == 'tr' %}# z 3.0 olacak{% else %}# z will be 3.0{% endif %}</span></pre>
+    <p>{% if lang == 'tr' %}<strong>B) type() Fonksiyonu:</strong> Bir değişkenin tam olarak hangi veri tipini tuttuğunu söyler.{% else %}<strong>B) The type() Function:</strong> Tells you exactly what data type a variable holds.{% endif %}</p>
+    <pre>print(type(5))   <span class="comment">{% if lang == 'tr' %}# Çıktı: &lt;class 'int'&gt;{% else %}# Output: &lt;class 'int'&gt;{% endif %}</span>
+print(type("Max")) <span class="comment">{% if lang == 'tr' %}# Çıktı: &lt;class 'str'&gt;{% else %}# Output: &lt;class 'str'&gt;{% endif %}</span></pre>
 
-    <h2>4. Variable Names are Case-Sensitive</h2>
-    <p>'a' and 'A' are completely different variables. Capital letters will <strong>NOT</strong> overwrite lowercase variables.</p>
+    <h2>{% if lang == 'tr' %}4. Değişken İsimleri Büyük/Küçük Harfe Duyarlıdır{% else %}4. Variable Names are Case-Sensitive{% endif %}</h2>
+    <p>{% if lang == 'tr' %}'a' ve 'A' tamamen farklı değişkenlerdir. Büyük harfli değişkenler küçük harfli değişkenlerin üzerine <strong>YAZMAZ</strong>.{% else %}'a' and 'A' are completely different variables. Capital letters will <strong>NOT</strong> overwrite lowercase variables.{% endif %}</p>
 
-    <h2>5. Multiple Assignments & Unpacking</h2>
-    <pre><span class="comment"># A) Many Values to Multiple Variables</span>
+    <h2>{% if lang == 'tr' %}5. Çoklu Atama ve Açma (Unpacking){% else %}5. Multiple Assignments & Unpacking{% endif %}</h2>
+    <pre><span class="comment">{% if lang == 'tr' %}# A) Birden Fazla Değere Birden Fazla Değişken{% else %}# A) Many Values to Multiple Variables{% endif %}</span>
 x, y, z = "Apple", "Banana", "Cherry"
 
-<span class="comment"># B) One Value to Multiple Variables</span>
+<span class="comment">{% if lang == 'tr' %}# B) Tek Değeri Birden Fazla Değişkene Atama{% else %}# B) One Value to Multiple Variables{% endif %}</span>
 x = y = z = "strawberry"
 
-<span class="comment"># C) Unpacking a Collection</span>
+<span class="comment">{% if lang == 'tr' %}# C) Bir Koleksiyonu Açma (Unpacking){% else %}# C) Unpacking a Collection{% endif %}</span>
 fruits = ["apple", "banana", "cherry"]
 x, y, z = fruits</pre>
 
-    <h2>6. Global vs Local Variables (Scope)</h2>
-    <p>Variables created <strong>OUTSIDE</strong> a function are GLOBAL. Variables created <strong>INSIDE</strong> a function are LOCAL (they only live inside that block).</p>
+    <h2>{% if lang == 'tr' %}6. Global ve Yerel Değişkenler (Kapsam){% else %}6. Global vs Local Variables (Scope){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir fonksiyonun <strong>DIŞINDA</strong> oluşturulan değişkenler GLOBAL'dir. Bir fonksiyonun <strong>İÇİNDE</strong> oluşturulan değişkenler ise YEREL'dir (yalnızca o blokta yaşarlar).{% else %}Variables created <strong>OUTSIDE</strong> a function are GLOBAL. Variables created <strong>INSIDE</strong> a function are LOCAL (they only live inside that block).{% endif %}</p>
     
     
     
     <div class="important">
-        <strong>Trick Zone:</strong> To understand which variable Python will use, always check whether the 'print' command is <strong>indented</strong> (inside) or <strong>not indented</strong> (outside) the function.
+        {% if lang == 'tr' %}<strong>İpucu Bölgesi:</strong> Python'un hangi değişkeni kullanacağını anlamak için 'print' komutunun fonksiyonun <strong>içinde (girintili)</strong> mi yoksa <strong>dışında (girintisiz)</strong> mi olduğuna her zaman bakın.{% else %}<strong>Trick Zone:</strong> To understand which variable Python will use, always check whether the 'print' command is <strong>indented</strong> (inside) or <strong>not indented</strong> (outside) the function.{% endif %}
     </div>
 
-    <h2>7. Advanced Outputs with print()</h2>
-    <p><strong>Commas (,):</strong> Automatically adds a space. Best for combining different types.</p>
-    <p><strong>Plus (+):</strong> Glues strings together <em>without</em> spaces. <strong>Warning:</strong> Trying to add a string and a number with '+' will crash Python (TypeError)!</p>
+    <h2>{% if lang == 'tr' %}7. print() ile Gelişmiş Çıktılar{% else %}7. Advanced Outputs with print(){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Virgül (,):</strong> Otomatik olarak boşluk ekler. Farklı tipleri birleştirmek için en uygunudur.{% else %}<strong>Commas (,):</strong> Automatically adds a space. Best for combining different types.{% endif %}</p>
+    <p>{% if lang == 'tr' %}<strong>Artı (+):</strong> String'leri boşluk bırakmadan <em>yan yana</em> yapıştırır. <strong>Uyarı:</strong> Bir string ile bir sayıyı '+' ile toplamaya çalışmak Python'u çökertir (TypeError)!{% else %}<strong>Plus (+):</strong> Glues strings together <em>without</em> spaces. <strong>Warning:</strong> Trying to add a string and a number with '+' will crash Python (TypeError)!{% endif %}</p>
 </div>
 {% endblock %}

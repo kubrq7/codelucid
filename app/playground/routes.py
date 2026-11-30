@@ -1,4 +1,6 @@
 from flask import Blueprint, request, jsonify
+
+from app.translations import get_current_lang, get_translation
 import ast, io, multiprocessing, traceback, queue
 from contextlib import redirect_stdout, redirect_stderr
 
@@ -30,9 +32,9 @@ def run():
 
     if p.is_alive():
         p.terminate()
-        return jsonify({"ok": False, "error": "Execution timed out."})
+        return jsonify({"ok": False, "error": get_translation(get_current_lang(), "playground_timeout")})
 
     try:
         return jsonify(q.get(timeout=1))
     except queue.Empty:
-        return jsonify({"ok": False, "error": "No output returned."})
+        return jsonify({"ok": False, "error": get_translation(get_current_lang(), "playground_no_output")})

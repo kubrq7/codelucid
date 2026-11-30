@@ -60,63 +60,69 @@
     }
 </style>
 
-<div class="container">
-    <h1>01. Master Blueprint to Object-Oriented Programming (OOP) in Python</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>PART 1: Classes, Object Instantiation, and the Dunder Methods</h2>
-    <p>A <strong>Class</strong> acts as a structural template. An <strong>Object</strong> is a living copy of that template.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}01. Python'da Nesne Yönelimli Programlama (OOP) İçin Ana Taslak{% else %}01. Master Blueprint to Object-Oriented Programming (OOP) in Python{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}BÖLÜM 1: Sınıflar, Nesne Oluşturma ve Dunder Metotları{% else %}PART 1: Classes, Object Instantiation, and the Dunder Methods{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir <strong>Sınıf (Class)</strong> yapısal bir şablon görevi görür. <strong>Nesne (Object)</strong> ise bu şablonun yaşayan bir kopyasıdır.{% else %}A <strong>Class</strong> acts as a structural template. An <strong>Object</strong> is a living copy of that template.{% endif %}</p>
 
     <pre><span class="keyword">class</span> EmptyTemplate:
-    <span class="comment"># 'pass' prevents an empty block syntax indentation crash</span>
+    <span class="comment">{% if lang == 'tr' %}# 'pass' boş blok söz dizimi/girintileme çökmesini önler{% else %}# 'pass' prevents an empty block syntax indentation crash{% endif %}</span>
     <span class="keyword">pass</span>
 
 
 <span class="keyword">class</span> Person:
-    <span class="comment"># Class Property: Shared globally across every instance generated</span>
+    <span class="comment">{% if lang == 'tr' %}# Sınıf Özelliği: Oluşturulan her örnek (instance) arasında global olarak paylaşılır{% else %}# Class Property: Shared globally across every instance generated{% endif %}</span>
     species = <span class="string">"Human"</span>
 
-    <span class="comment"># The __init__ method is a special 'dunder' (double underscore) initializer.
+    <span class="comment">{% if lang == 'tr' %}# __init__ metodu özel bir 'dunder' (çift alt çizgi) başlatıcıdır.
+    # Yepyeni bir örnek oluşturulduğunda otomatik olarak çalışır.
+    # 'self', o anda oluşturulmakta olan nesnenin benzersiz adres işaretçisini temsil eder.{% else %}# The __init__ method is a special 'dunder' (double underscore) initializer.
     # It executes automatically whenever a brand new instance is being built.
-    # 'self' represents the unique address pointer of the object currently being created.</span>
+    # 'self' represents the unique address pointer of the object currently being created.{% endif %}</span>
     <span class="keyword">def</span> __init__(self, name: <span class="keyword">str</span>, age: <span class="keyword">int</span> = <span class="number">18</span>):
-        <span class="comment"># Instance Properties: Unique, separate values bound to this specific object</span>
+        <span class="comment">{% if lang == 'tr' %}# Örnek Özellikleri: Bu belirli nesneye bağlı benzersiz, ayrı değerler{% else %}# Instance Properties: Unique, separate values bound to this specific object{% endif %}</span>
         self.name = name
         self.age = age
 
-    <span class="comment"># Magic/Dunder method controlling how an object looks when converted into a string</span>
+    <span class="comment">{% if lang == 'tr' %}# Bir nesne string'e dönüştürüldüğünde nasıl görüneceğini kontrol eden sihirli/dunder metot{% else %}# Magic/Dunder method controlling how an object looks when converted into a string{% endif %}</span>
     <span class="keyword">def</span> __str__(self):
         <span class="keyword">return</span> <span class="string">f"Person (Name: {</span>self.name<span class="string">}, Age: {</span>self.age<span class="string">})"</span>
 
-    <span class="comment"># Instance Method: Custom behavior that reads or modifies internal state via 'self'</span>
+    <span class="comment">{% if lang == 'tr' %}# Örnek Metodu: 'self' aracılığıyla iç durumu okuyan veya değiştiren özel davranış{% else %}# Instance Method: Custom behavior that reads or modifies internal state via 'self'{% endif %}</span>
     <span class="keyword">def</span> celebrate_birthday(self):
         self.age += <span class="number">1</span>
         <span class="keyword">print</span>(<span class="string">f"Telemetry Event: {</span>self.name<span class="string">} just aged up to {</span>self.age<span class="string">}."</span>)
 
 
-<span class="comment"># --- Verification Pipeline ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Doğrulama İşlem Hattı ---{% else %}# --- Verification Pipeline ---{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"--- 1. Objects & In-Place Modification ---"</span>)
 p1 = Person(<span class="string">"Emil"</span>, <span class="number">35</span>)
 p2 = Person(<span class="string">"Tobias"</span>, <span class="number">24</span>)
 
-<span class="keyword">print</span>(p1)  <span class="comment"># Triggers __str__ automatically</span>
+<span class="keyword">print</span>(p1)  <span class="comment">{% if lang == 'tr' %}# __str__ metodunu otomatik olarak tetikler{% else %}# Triggers __str__ automatically{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Direct property access: {</span>p1.name<span class="string">} belongs to species: {</span>p1.species<span class="string">}"</span>)
 
-<span class="comment"># Modifying instance properties directly on the fly</span>
+<span class="comment">{% if lang == 'tr' %}# Örnek özelliklerini anında doğrudan değiştirme{% else %}# Modifying instance properties directly on the fly{% endif %}</span>
 p2.age = <span class="number">25</span>
 p2.celebrate_birthday()
 
-<span class="comment"># Dynamically injecting specific unique tracking assets into singular instances only</span>
+<span class="comment">{% if lang == 'tr' %}# Belirli benzersiz takip öğelerini yalnızca tekil örneklere dinamik olarak ekleme{% else %}# Dynamically injecting specific unique tracking assets into singular instances only{% endif %}</span>
 p1.assigned_sector = <span class="string">"Main Lab"</span>
 <span class="keyword">print</span>(<span class="string">f"Instance unique attribute successfully mapped: {</span>p1.assigned_sector<span class="string">}"</span>)
 
-<span class="comment"># Cleanup operations: Purging attributes or whole objects from active tracking memory</span>
-<span class="keyword">del</span> p2.age  <span class="comment"># 'p2.age' is now deleted; accessing it would cause an AttributeError</span>
-<span class="keyword">del</span> p2      <span class="comment"># 'p2' object completely destroyed from runtime stack</span></pre>
+<span class="comment">{% if lang == 'tr' %}# Temizlik işlemleri: Öznitelikleri veya nesnelerin tamamını aktif takip belleğinden temizleme{% else %}# Cleanup operations: Purging attributes or whole objects from active tracking memory{% endif %}</span>
+<span class="keyword">del</span> p2.age  <span class="comment">{% if lang == 'tr' %}# 'p2.age' artık silindi; ona erişmek AttributeError oluşturur{% else %}# 'p2.age' is now deleted; accessing it would cause an AttributeError{% endif %}</span>
+<span class="keyword">del</span> p2      <span class="comment">{% if lang == 'tr' %}# 'p2' nesnesi çalışma zamanı yığınından tamamen yok edildi{% else %}# 'p2' object completely destroyed from runtime stack{% endif %}</span></pre>
 
-    <h2>PART 2: The Four Pillars - Inheritance & Polymorphism</h2>
+    <h2>{% if lang == 'tr' %}BÖLÜM 2: Dört Temel Direk - Kalıtım (Inheritance) ve Çok Biçimlilik (Polymorphism){% else %}PART 2: The Four Pillars - Inheritance & Polymorphism{% endif %}</h2>
     <ul>
-        <li><strong>Inheritance:</strong> Passing parental methods down into specialized child structures.</li>
-        <li><strong>Polymorphism:</strong> Different objects executing identically named methods in their own way.</li>
+        <li>{% if lang == 'tr' %}<strong>Kalıtım (Inheritance):</strong> Üst sınıfın metotlarını özelleşmiş alt yapılara aktarmak.{% else %}<strong>Inheritance:</strong> Passing parental methods down into specialized child structures.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Çok Biçimlilik (Polymorphism):</strong> Farklı nesnelerin aynı isimli metotları kendi yöntemleriyle çalıştırması.{% else %}<strong>Polymorphism:</strong> Different objects executing identically named methods in their own way.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">class</span> Vehicle:
@@ -128,11 +134,11 @@ p1.assigned_sector = <span class="string">"Main Lab"</span>
         <span class="keyword">print</span>(<span class="string">"System Alert: General generic vehicle propulsion activated."</span>)
 
 
-<span class="comment"># Child class inherits everything from parent Vehicle</span>
+<span class="comment">{% if lang == 'tr' %}# Alt sınıf, üst sınıf Vehicle'ın her şeyini devralır{% else %}# Child class inherits everything from parent Vehicle{% endif %}</span>
 <span class="keyword">class</span> Car(Vehicle):
-    <span class="comment"># If no __init__ is defined, it inherits the parent's constructor automatically.</span>
+    <span class="comment">{% if lang == 'tr' %}# Hiç __init__ tanımlanmazsa, üst sınıfın yapıcı metodunu otomatik olarak devralır.{% else %}# If no __init__ is defined, it inherits the parent's constructor automatically.{% endif %}</span>
     <span class="keyword">def</span> move(self):
-        <span class="comment"># Polymorphism via Method Overriding: Changing default parent logic</span>
+        <span class="comment">{% if lang == 'tr' %}# Metot Ezme (Overriding) ile Çok Biçimlilik: Varsayılan üst sınıf mantığını değiştirme{% else %}# Polymorphism via Method Overriding: Changing default parent logic{% endif %}</span>
         <span class="keyword">print</span>(<span class="string">f"Drive! The {</span>self.brand<span class="string">} {</span>self.model<span class="string">} is racing down the highway."</span>)
 
 
@@ -143,7 +149,7 @@ p1.assigned_sector = <span class="string">"Main Lab"</span>
 
 <span class="keyword">class</span> Plane(Vehicle):
     <span class="keyword">def</span> __init__(self, brand: <span class="keyword">str</span>, model: <span class="keyword">str</span>, maximum_altitude: <span class="keyword">int</span>):
-        <span class="comment"># super() references the parent class and safely runs its initializer</span>
+        <span class="comment">{% if lang == 'tr' %}# super(), üst sınıfa başvurur ve başlatıcısını güvenle çalıştırır{% else %}# super() references the parent class and safely runs its initializer{% endif %}</span>
         <span class="keyword">super</span>().__init__(brand, model)
         self.maximum_altitude = maximum_altitude
 
@@ -151,7 +157,7 @@ p1.assigned_sector = <span class="string">"Main Lab"</span>
         <span class="keyword">print</span>(<span class="string">f"Fly! The {</span>self.brand<span class="string">} {</span>self.model<span class="string">} climbed to {</span>self.maximum_altitude<span class="string">} feet."</span>)
 
 
-<span class="comment"># --- Verification Pipeline ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Doğrulama İşlem Hattı ---{% else %}# --- Verification Pipeline ---{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"\n--- 2. Inheritance & Polymorphic Dispatch ---"</span>)
 fleet = [
     Car(<span class="string">"Ford"</span>, <span class="string">"Mustang"</span>),
@@ -159,29 +165,29 @@ fleet = [
     Plane(<span class="string">"Boeing"</span>, <span class="string">"747"</span>, <span class="number">35000</span>)
 ]
 
-<span class="comment"># Polymorphism allows us to execute the same method across entirely different types seamlessly</span>
+<span class="comment">{% if lang == 'tr' %}# Çok biçimlilik, aynı metodu tamamen farklı tipler üzerinde sorunsuzca çalıştırmamızı sağlar{% else %}# Polymorphism allows us to execute the same method across entirely different types seamlessly{% endif %}</span>
 <span class="keyword">for</span> vehicle <span class="keyword">in</span> fleet:
     <span class="keyword">print</span>(<span class="string">f"Unit Metadata: {</span>vehicle.brand<span class="string">} {</span>vehicle.model<span class="string">}"</span>)
-    vehicle.move()  <span class="comment"># Each object responds uniquely using its own version of the method</span></pre>
+    vehicle.move()  <span class="comment">{% if lang == 'tr' %}# Her nesne, metodun kendi sürümünü kullanarak kendine özgü yanıt verir{% else %}# Each object responds uniquely using its own version of the method{% endif %}</span></pre>
 
-    <h2>PART 3: The Four Pillars - Encapsulation & Data Accessibility</h2>
-    <p>Encapsulation safeguards internal variables from rogue external modifications.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 3: Dört Temel Direk - Kapsülleme (Encapsulation) ve Veri Erişilebilirliği{% else %}PART 3: The Four Pillars - Encapsulation & Data Accessibility{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Kapsülleme, iç değişkenleri kontrolsüz dış değişikliklerden korur.{% else %}Encapsulation safeguards internal variables from rogue external modifications.{% endif %}</p>
     <ul>
-        <li><code>_prefix</code> &rarr; Protected attribute (Convention only, please do not alter externally)</li>
-        <li><code>__prefix</code> &rarr; Private attribute (Triggers Name Mangling to strictly lock it out)</li>
+        <li>{% if lang == 'tr' %}<code>_prefix</code> &rarr; Korumalı (protected) öznitelik (yalnızca bir gelenektir, lütfen dışarıdan değiştirmeyin){% else %}<code>_prefix</code> &rarr; Protected attribute (Convention only, please do not alter externally){% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>__prefix</code> &rarr; Özel (private) öznitelik (dışarıdan erişimi kesin olarak engellemek için İsim Karıştırma (Name Mangling) tetikler){% else %}<code>__prefix</code> &rarr; Private attribute (Triggers Name Mangling to strictly lock it out){% endif %}</li>
     </ul>
 
     <pre><span class="keyword">class</span> SecurityVault:
     <span class="keyword">def</span> __init__(self, owner: <span class="keyword">str</span>, initial_funds: <span class="keyword">float</span>):
-        self.owner = owner          <span class="comment"># Public</span>
-        self._clearance_level = <span class="number">2</span>   <span class="comment"># Protected</span>
-        self.__balance = initial_funds  <span class="comment"># Private (Mangled to _SecurityVault__balance)</span>
+        self.owner = owner          <span class="comment">{% if lang == 'tr' %}# Herkese açık (Public){% else %}# Public{% endif %}</span>
+        self._clearance_level = <span class="number">2</span>   <span class="comment">{% if lang == 'tr' %}# Korumalı (Protected){% else %}# Protected{% endif %}</span>
+        self.__balance = initial_funds  <span class="comment">{% if lang == 'tr' %}# Özel (Private) (_SecurityVault__balance olarak karıştırılır){% else %}# Private (Mangled to _SecurityVault__balance){% endif %}</span>
 
-    <span class="comment"># Getter Method: Controlled, read-only extraction interface</span>
+    <span class="comment">{% if lang == 'tr' %}# Getter Metodu: Kontrollü, salt okunur veri çıkarma arayüzü{% else %}# Getter Method: Controlled, read-only extraction interface{% endif %}</span>
     <span class="keyword">def</span> get_balance(self) -> <span class="keyword">float</span>:
         <span class="keyword">return</span> self.__balance
 
-    <span class="comment"># Setter Method: Sanitizes and filters values before modifying internal memory</span>
+    <span class="comment">{% if lang == 'tr' %}# Setter Metodu: İç belleği değiştirmeden önce değerleri temizler ve filtreler{% else %}# Setter Method: Sanitizes and filters values before modifying internal memory{% endif %}</span>
     <span class="keyword">def</span> set_balance(self, new_amount: <span class="keyword">float</span>):
         <span class="keyword">if</span> new_amount &gt;= <span class="number">0</span>:
             self.__balance = new_amount
@@ -190,23 +196,23 @@ fleet = [
             <span class="keyword">print</span>(<span class="string">"[SECURITY DENIED] Negative cash allocation rejected."</span>)
 
 
-<span class="comment"># --- Verification Pipeline ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Doğrulama İşlem Hattı ---{% else %}# --- Verification Pipeline ---{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"\n--- 3. Data Protection & Encapsulation Rules ---"</span>)
 vault = SecurityVault(<span class="string">"Operator-01"</span>, <span class="number">50000.0</span>)
 
-<span class="comment"># print(vault.__balance) # CRASHES! AttributeError: 'SecurityVault' object has no attribute '__balance'</span>
+<span class="comment">{% if lang == 'tr' %}# print(vault.__balance) # ÇÖKER! AttributeError: 'SecurityVault' object has no attribute '__balance'{% else %}# print(vault.__balance) # CRASHES! AttributeError: 'SecurityVault' object has no attribute '__balance'{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Authorized extraction via Getter Interface: {</span>vault.get_balance()<span class="string">}"</span>)
 vault.set_balance(<span class="number">65000.0</span>)
 
-<span class="comment"># Demonstration of Name Mangling structural conversion mechanics</span>
+<span class="comment">{% if lang == 'tr' %}# İsim Karıştırma (Name Mangling) yapısal dönüşüm mekaniğinin gösterimi{% else %}# Demonstration of Name Mangling structural conversion mechanics{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Mangled backdoor override value: {</span>vault._SecurityVault__balance<span class="string">}"</span>)</pre>
 
-    <h2>PART 4: Inner (Nested) Classes</h2>
-    <p>An Inner Class is declared inside a parent Outer Class to model closely bound helper structures.</p>
+    <h2>{% if lang == 'tr' %}BÖLÜM 4: İç (Nested) Sınıflar{% else %}PART 4: Inner (Nested) Classes{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir İç Sınıf, yakından bağlı yardımcı yapıları modellemek için üst Dış Sınıfın içinde tanımlanır.{% else %}An Inner Class is declared inside a parent Outer Class to model closely bound helper structures.{% endif %}</p>
 
     <pre><span class="keyword">class</span> Computer:
     <span class="keyword">def</span> __init__(self, cpu_model: <span class="keyword">str</span>, ram_capacity: <span class="keyword">int</span>):
-        <span class="comment"># Automatically instantiating internal sub-components</span>
+        <span class="comment">{% if lang == 'tr' %}# İç alt bileşenleri otomatik olarak oluşturma{% else %}# Automatically instantiating internal sub-components{% endif %}</span>
         self.cpu = self.CPU(cpu_model)
         self.ram = self.RAM(ram_capacity)
 
@@ -215,7 +221,7 @@ vault.set_balance(<span class="number">65000.0</span>)
         self.cpu.process()
         self.ram.store()
 
-    <span class="comment"># Inner Class Alpha</span>
+    <span class="comment">{% if lang == 'tr' %}# İç Sınıf Alpha{% else %}# Inner Class Alpha{% endif %}</span>
     <span class="keyword">class</span> CPU:
         <span class="keyword">def</span> __init__(self, model: <span class="keyword">str</span>):
             self.model = model
@@ -223,7 +229,7 @@ vault.set_balance(<span class="number">65000.0</span>)
         <span class="keyword">def</span> process(self):
             <span class="keyword">print</span>(<span class="string">f" -> CPU [{</span>self.model<span class="string">}] calculation cores active."</span>)
 
-    <span class="comment"># Inner Class Beta</span>
+    <span class="comment">{% if lang == 'tr' %}# İç Sınıf Beta{% else %}# Inner Class Beta{% endif %}</span>
     <span class="keyword">class</span> RAM:
         <span class="keyword">def</span> __init__(self, capacity: <span class="keyword">int</span>):
             self.capacity = capacity
@@ -232,7 +238,7 @@ vault.set_balance(<span class="number">65000.0</span>)
             <span class="keyword">print</span>(<span class="string">f" -> RAM [{</span>self.capacity<span class="string">}GB] memory grids loaded."</span>)
 
 
-<span class="comment"># --- Verification Pipeline ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- Doğrulama İşlem Hattı ---{% else %}# --- Verification Pipeline ---{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">"\n--- 4. Nested Structural Architectures ---"</span>)
 workstation = Computer(<span class="string">"Intel i9"</span>, <span class="number">64</span>)
 workstation.display_system_profile()</pre>

@@ -63,22 +63,26 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>02. Python Backend Unit - MySQL Operations</h1>
-    <p>A rigorous academic and implementation roadmap exploring relational database engineering via Python using the official <code>mysql-connector-python</code> driver engine.</p>
+    <h1>{% if lang == 'tr' %}02. Python Backend Ünitesi - MySQL İşlemleri{% else %}02. Python Backend Unit - MySQL Operations{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Resmî <code>mysql-connector-python</code> sürücü motorunu kullanarak Python ile ilişkisel veritabanı mühendisliğini inceleyen titiz bir akademik ve uygulama yol haritası.{% else %}A rigorous academic and implementation roadmap exploring relational database engineering via Python using the official <code>mysql-connector-python</code> driver engine.{% endif %}</p>
 
     <pre><span class="keyword">import</span> mysql.connector</pre>
 
-    <h2>1. Connection Setup & Database Creation</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. Bağlantı Kurulumu ve Veritabanı Oluşturma{% else %}1. Connection Setup & Database Creation{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Server Initialization:</strong> Establishes a persistent TCP/IP network handshake with the host engine over the default service port.</li>
-        <li><strong>State Persistence:</strong> Instantiates isolated query workspace cursors tasked with executing consecutive data definition operations.</li>
+        <li>{% if lang == 'tr' %}<strong>Sunucu Başlatma:</strong> Varsayılan servis portu üzerinden ana bilgisayar motoruyla kalıcı bir TCP/IP ağ el sıkışması kurar.{% else %}<strong>Server Initialization:</strong> Establishes a persistent TCP/IP network handshake with the host engine over the default service port.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Durum Kalıcılığı:</strong> Ardışık veri tanımlama işlemlerini yürütmekle görevli, yalıtılmış sorgu çalışma alanı imleçleri (cursor) oluşturur.{% else %}<strong>State Persistence:</strong> Instantiates isolated query workspace cursors tasked with executing consecutive data definition operations.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 1: Connection & Database Setup ---"</span>)
 
-<span class="comment"># Establishing structural connection to local MySQL server host</span>
+<span class="comment">{% if lang == 'tr' %}# Yerel MySQL sunucu ana bilgisayarına yapısal bağlantı kurma{% else %}# Establishing structural connection to local MySQL server host{% endif %}</span>
 db_connection = mysql.connector.connect(
     host=<span class="string">"localhost"</span>,
     user=<span class="string">"root"</span>,
@@ -87,21 +91,21 @@ db_connection = mysql.connector.connect(
 
 db_cursor = db_connection.cursor()
 
-<span class="comment"># Creating a fresh isolated database instance</span>
+<span class="comment">{% if lang == 'tr' %}# Yepyeni, yalıtılmış bir veritabanı örneği oluşturma{% else %}# Creating a fresh isolated database instance{% endif %}</span>
 db_cursor.execute(<span class="string">"CREATE DATABASE IF NOT EXISTS commerce_system"</span>)
 db_cursor.execute(<span class="string">"USE commerce_system"</span>)
 <span class="keyword">print</span>(<span class="string">"[INFO] MySQL connection established and database initialized.\n"</span>)</pre>
 
-    <h2>2. Table Creation (Structural Framework)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Tablo Oluşturma (Yapısal İskelet){% else %}2. Table Creation (Structural Framework){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Relational Schema Design:</strong> Establishes normalized tabular spaces bounding data domains to maintain operational integrity.</li>
-        <li><strong>Integrity Constraints:</strong> Maps explicit <code>PRIMARY KEY</code> targets alongside referencing <code>FOREIGN KEY</code> indicators to construct rigorous parent-child cardinality relations.</li>
+        <li>{% if lang == 'tr' %}<strong>İlişkisel Şema Tasarımı:</strong> Operasyonel bütünlüğü korumak için veri alanlarını sınırlayan normalleştirilmiş tablo alanları kurar.{% else %}<strong>Relational Schema Design:</strong> Establishes normalized tabular spaces bounding data domains to maintain operational integrity.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Bütünlük Kısıtları:</strong> Sıkı ebeveyn-çocuk ilişki sayıları (cardinality) oluşturmak için açık <code>PRIMARY KEY</code> hedeflerini, referans veren <code>FOREIGN KEY</code> göstergeleriyle birlikte tanımlar.{% else %}<strong>Integrity Constraints:</strong> Maps explicit <code>PRIMARY KEY</code> targets alongside referencing <code>FOREIGN KEY</code> indicators to construct rigorous parent-child cardinality relations.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 2: Table Creation Phase ---"</span>)
 
-<span class="comment"># Creating 'categories' table to establish relationship mapping later</span>
+<span class="comment">{% if lang == 'tr' %}# Sonradan ilişki eşlemesi kurmak için 'categories' tablosunu oluşturma{% else %}# Creating 'categories' table to establish relationship mapping later{% endif %}</span>
 db_cursor.execute(<span class="string">"""
     CREATE TABLE IF NOT EXISTS categories (
         category_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -109,7 +113,7 @@ db_cursor.execute(<span class="string">"""
     )
 """</span>)
 
-<span class="comment"># Creating 'products' table with a relational Foreign Key setup</span>
+<span class="comment">{% if lang == 'tr' %}# İlişkisel Yabancı Anahtar (Foreign Key) yapısıyla 'products' tablosunu oluşturma{% else %}# Creating 'products' table with a relational Foreign Key setup{% endif %}</span>
 db_cursor.execute(<span class="string">"""
     CREATE TABLE IF NOT EXISTS products (
         product_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -122,28 +126,28 @@ db_cursor.execute(<span class="string">"""
 """</span>)
 <span class="keyword">print</span>(<span class="string">"[INFO] Relational schema layout built successfully.\n"</span>)</pre>
 
-    <h2>3. Data Insertion Mechanics (Create)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Veri Ekleme Mekanikleri (Create){% else %}3. Data Insertion Mechanics (Create){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Parameterized Directives:</strong> Utilizes explicit token strings (<code>%s</code>) to escape data payloads, immunizing the core execution engine from destructive SQL injection attacks.</li>
-        <li><strong>Transaction Control:</strong> Explicitly implements <code>.commit()</code> invocations to flush cached buffer alterations into physical system disk clusters, satisfying ACID reliability requirements.</li>
+        <li>{% if lang == 'tr' %}<strong>Parametreli Yönergeler:</strong> Veri yüklerini kaçışlamak için açık jeton string'leri (<code>%s</code>) kullanır; böylece çekirdek yürütme motorunu yıkıcı SQL enjeksiyonu saldırılarına karşı bağışık hale getirir.{% else %}<strong>Parameterized Directives:</strong> Utilizes explicit token strings (<code>%s</code>) to escape data payloads, immunizing the core execution engine from destructive SQL injection attacks.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>İşlem (Transaction) Kontrolü:</strong> Önbellekteki tampon değişikliklerini fiziksel sistem diski kümelerine aktarmak ve ACID güvenilirlik gereksinimlerini karşılamak için <code>.commit()</code> çağrılarını açıkça uygular.{% else %}<strong>Transaction Control:</strong> Explicitly implements <code>.commit()</code> invocations to flush cached buffer alterations into physical system disk clusters, satisfying ACID reliability requirements.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 3: Data Insertion Operations ---"</span>)
 
-<span class="comment"># 1. Populating the categories table first</span>
+<span class="comment">{% if lang == 'tr' %}# 1. Önce categories tablosunu doldurma{% else %}# 1. Populating the categories table first{% endif %}</span>
 category_query = <span class="string">"INSERT INTO categories (category_name) VALUES (%s)"</span>
 categories_data = [(<span class="string">"Electronics"</span>,), (<span class="string">"Furniture"</span>,)]
 db_cursor.executemany(category_query, categories_data)
-db_connection.commit()  <span class="comment"># Committing the transactions permanently</span>
+db_connection.commit()  <span class="comment">{% if lang == 'tr' %}# İşlemleri kalıcı olarak onaylama (commit){% else %}# Committing the transactions permanently{% endif %}</span>
 
-<span class="comment"># 2. Populating the products table (Insert One & Insert Many)</span>
+<span class="comment">{% if lang == 'tr' %}# 2. products tablosunu doldurma (Insert One ve Insert Many){% else %}# 2. Populating the products table (Insert One & Insert Many){% endif %}</span>
 product_query = <span class="string">"INSERT INTO products (name, price, stock, category_id) VALUES (%s, %s, %s, %s)"</span>
 
-<span class="comment"># Single insertion demonstration</span>
+<span class="comment">{% if lang == 'tr' %}# Tekli ekleme örneği{% else %}# Single insertion demonstration{% endif %}</span>
 db_cursor.execute(product_query, ("Wireless Mouse", <span class="number">850.00</span>, <span class="number">120</span>, <span class="number">1</span>))
 
-<span class="comment"># Bulk insertion optimization</span>
+<span class="comment">{% if lang == 'tr' %}# Toplu ekleme optimizasyonu{% else %}# Bulk insertion optimization{% endif %}</span>
 bulk_products_data = [
     (<span class="string">"Mechanical Keyboard"</span>, <span class="number">2400.00</span>, <span class="number">45</span>, <span class="number">1</span>),
     (<span class="string">"Gaming Monitor"</span>, <span class="number">6200.00</span>, <span class="number">15</span>, <span class="number">1</span>),
@@ -154,15 +158,15 @@ db_cursor.executemany(product_query, bulk_products_data)
 db_connection.commit()
 <span class="keyword">print</span>(<span class="string">f"[Insert] Row count affected: {db_cursor.rowcount} entries saved.\n"</span>)</pre>
 
-    <h2>4. Query Evaluation & Restrictions (Read)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Sorgu Değerlendirme ve Kısıtlamalar (Read){% else %}4. Query Evaluation & Restrictions (Read){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Query Execution Pipeline:</strong> Projects tabular matrices across complex data channels by chaining conditional filtering, ordering vectors, and limit windows directly within the database optimizer.</li>
+        <li>{% if lang == 'tr' %}<strong>Sorgu Çalıştırma İşlem Hattı:</strong> Koşullu filtrelemeyi, sıralama vektörlerini ve limit pencerelerini doğrudan veritabanı optimize edicisi içinde zincirleyerek karmaşık veri kanalları üzerinde tablo matrisleri oluşturur.{% else %}<strong>Query Execution Pipeline:</strong> Projects tabular matrices across complex data channels by chaining conditional filtering, ordering vectors, and limit windows directly within the database optimizer.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 4: Querying, Filtering, and Sorting Data ---"</span>)
 
-<span class="comment"># Utilizing SELECT, WHERE, ORDER BY, and LIMIT in a cohesive query pipeline</span>
+<span class="comment">{% if lang == 'tr' %}# SELECT, WHERE, ORDER BY ve LIMIT'i bütünleşik bir sorgu işlem hattında kullanma{% else %}# Utilizing SELECT, WHERE, ORDER BY, and LIMIT in a cohesive query pipeline{% endif %}</span>
 advanced_query = <span class="string">"""
     SELECT name, price, stock 
     FROM products 
@@ -178,35 +182,35 @@ query_results = db_cursor.fetchall()
     <span class="keyword">print</span>(<span class="string">f" - Product: {row[0]} | Price: {row[1]} TRY | Available Stock: {row[2]}"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>5. Data Modification & Deletion (Update & Delete)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}5. Veri Değiştirme ve Silme (Update ve Delete){% else %}5. Data Modification & Deletion (Update & Delete){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Mutation Safety:</strong> Performs state alterations on precise targets using rigid <code>WHERE</code> filtering boundaries to guarantee that changes do not affect unintended rows.</li>
+        <li>{% if lang == 'tr' %}<strong>Değişiklik Güvenliği:</strong> Değişikliklerin istenmeyen satırları etkilememesini garanti etmek için, katı <code>WHERE</code> filtre sınırlarıyla kesin hedefler üzerinde durum değişiklikleri yapar.{% else %}<strong>Mutation Safety:</strong> Performs state alterations on precise targets using rigid <code>WHERE</code> filtering boundaries to guarantee that changes do not affect unintended rows.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 5: Modification and Deletion Tasks ---"</span>)
 
-<span class="comment"># Executing an explicit UPDATE query to alter active records</span>
+<span class="comment">{% if lang == 'tr' %}# Etkin kayıtları değiştirmek için açık bir UPDATE sorgusu çalıştırma{% else %}# Executing an explicit UPDATE query to alter active records{% endif %}</span>
 update_query = <span class="string">"UPDATE products SET price = %s WHERE name = %s"</span>
 db_cursor.execute(update_query, (<span class="number">950.00</span>, <span class="string">"Wireless Mouse"</span>))
 db_connection.commit()
 <span class="keyword">print</span>(<span class="string">"[Update] 'Wireless Mouse' pricing matrices adjusted."</span>)
 
-<span class="comment"># Executing a row-level DELETE query safely with parameters</span>
+<span class="comment">{% if lang == 'tr' %}# Satır düzeyinde bir DELETE sorgusunu parametrelerle güvenli şekilde çalıştırma{% else %}# Executing a row-level DELETE query safely with parameters{% endif %}</span>
 delete_query = <span class="string">"DELETE FROM products WHERE stock = %s"</span>
-db_cursor.execute(delete_query, (<span class="number">0</span>,))  <span class="comment"># Deletes products that are out of stock</span>
+db_cursor.execute(delete_query, (<span class="number">0</span>,))  <span class="comment">{% if lang == 'tr' %}# Stokta olmayan ürünleri siler{% else %}# Deletes products that are out of stock{% endif %}</span>
 db_connection.commit()
 <span class="keyword">print</span>(<span class="string">"[Delete] Out-of-stock data purge query executed.\n"</span>)</pre>
 
-    <h2>6. Advanced SQL Join Operation (Relational Linking)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}6. Gelişmiş SQL Join İşlemi (İlişkisel Bağlama){% else %}6. Advanced SQL Join Operation (Relational Linking){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Inner Join Mechanics:</strong> Combines distinct tabular entities into a unified virtual projection by resolving matching keys across table dimensions.</li>
+        <li>{% if lang == 'tr' %}<strong>Inner Join Mekaniği:</strong> Tablo boyutları arasındaki eşleşen anahtarları çözerek ayrı tablo varlıklarını birleşik bir sanal projeksiyonda birleştirir.{% else %}<strong>Inner Join Mechanics:</strong> Combines distinct tabular entities into a unified virtual projection by resolving matching keys across table dimensions.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 6: Relational Joining Layer (INNER JOIN) ---"</span>)
 
-<span class="comment"># Connecting tables using explicit relational intersection keys</span>
+<span class="comment">{% if lang == 'tr' %}# Tabloları açık ilişkisel kesişim anahtarlarıyla bağlama{% else %}# Connecting tables using explicit relational intersection keys{% endif %}</span>
 join_query = <span class="string">"""
     SELECT p.name, p.price, c.category_name 
     FROM products p
@@ -220,21 +224,21 @@ join_results = db_cursor.fetchall()
     <span class="keyword">print</span>(<span class="string">f" - Item Name: {record[0]} | Price: {record[1]} TRY | Sub-Category: {record[2]}"</span>)
 <span class="keyword">print</span>(<span class="string">""</span>)</pre>
 
-    <h2>7. Cleanup & Structural Deconstruction</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}7. Temizlik ve Yapısal Sökme{% else %}7. Cleanup & Structural Deconstruction{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Resource Deallocation:</strong> Safely closes cursors and connection pipelines to prevent memory leaks or exhausting database connection pools.</li>
-        <li><strong>Referential Drop Sequences:</strong> Drops dependent child tables before parent tables to cleanly dismantle entities without violating foreign key constraints.</li>
+        <li>{% if lang == 'tr' %}<strong>Kaynakları Serbest Bırakma:</strong> Bellek sızıntılarını veya veritabanı bağlantı havuzlarının tükenmesini önlemek için imleçleri ve bağlantı hatlarını güvenle kapatır.{% else %}<strong>Resource Deallocation:</strong> Safely closes cursors and connection pipelines to prevent memory leaks or exhausting database connection pools.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Referans Silme Sıralaması:</strong> Yabancı anahtar kısıtlarını ihlal etmeden varlıkları temiz biçimde sökmek için bağımlı alt tabloları ebeveyn tablolardan önce siler.{% else %}<strong>Referential Drop Sequences:</strong> Drops dependent child tables before parent tables to cleanly dismantle entities without violating foreign key constraints.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- Section 7: Destructive Cleanup Phase ---"</span>)
 
-<span class="comment"># Dropping tables sequentially to preserve foreign key constraints</span>
+<span class="comment">{% if lang == 'tr' %}# Yabancı anahtar kısıtlarını korumak için tabloları sırayla silme{% else %}# Dropping tables sequentially to preserve foreign key constraints{% endif %}</span>
 db_cursor.execute(<span class="string">"DROP TABLE IF EXISTS products"</span>)
 db_cursor.execute(<span class="string">"DROP TABLE IF EXISTS categories"</span>)
 <span class="keyword">print</span>(<span class="string">"[Drop] Tables truncated and structural space cleaned up."</span>)
 
-<span class="comment"># Close connection resources cleanly</span>
+<span class="comment">{% if lang == 'tr' %}# Bağlantı kaynaklarını temiz biçimde kapatma{% else %}# Close connection resources cleanly{% endif %}</span>
 db_cursor.close()
 db_connection.close()
 <span class="keyword">print</span>(<span class="string">"\n[SUCCESS] All MySQL operational modules finished with 100% data fidelity."</span>)</pre>

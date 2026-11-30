@@ -60,54 +60,58 @@
         }
     </style>
 
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>09. Master Guide to Python Tuples (Immutability, Unpacking, and Workarounds)</h1>
+    <h1>{% if lang == 'tr' %}09. Python Tuple'ları İçin Ustalık Rehberi (Değiştirilemezlik, Açma ve Çözüm Yolları){% else %}09. Master Guide to Python Tuples (Immutability, Unpacking, and Workarounds){% endif %}</h1>
 
 
-    <h2>1. Tuple Definition & The 4 Core Collections</h2>
+    <h2>{% if lang == 'tr' %}1. Tuple Tanımı ve 4 Temel Koleksiyon{% else %}1. Tuple Definition & The 4 Core Collections{% endif %}</h2>
     <pre>server_config = ("192.168.1.1", "admin", "token_99x", "192.168.1.1")
 print(server_config)       
 print(type(server_config)) # Output: &lt;class 'tuple'&gt;
 print(len(server_config))  # Output: 4
 
-<span class="comment"># ⚠️ THE SINGLE-ITEM TUPLE TRAP</span>
+<span class="comment">{% if lang == 'tr' %}# ⚠️ TEK ÖĞELİ TUPLE TUZAĞI{% else %}# ⚠️ THE SINGLE-ITEM TUPLE TRAP{% endif %}</span>
 invalid_tuple = ("standalone_metric") 
 valid_tuple = ("standalone_metric",)</pre>
 
-    <h2>2. Accessing Elements & Range Slicing</h2>
+    <h2>{% if lang == 'tr' %}2. Öğelere Erişim ve Aralık Dilimleme{% else %}2. Accessing Elements & Range Slicing{% endif %}</h2>
     <pre>telemetry_tuple = ("Altitude", "Velocity", "Temperature", "Pressure", "Humidity", "Latency")
 print(telemetry_tuple[1])    # Output: Velocity
 print(telemetry_tuple[2:5])  # ('Temperature', 'Pressure', 'Humidity')</pre>
 
-    <h2>3. Immutability Workarounds (Updating Tuples)</h2>
+    <h2>{% if lang == 'tr' %}3. Değiştirilemezlik Çözüm Yolları (Tuple'ları Güncelleme){% else %}3. Immutability Workarounds (Updating Tuples){% endif %}</h2>
     <pre>system_ports = (80, 443, 8080)
 temp_list = list(system_ports)
 temp_list[2] = 9000
 system_ports = tuple(temp_list)
 
-<span class="comment"># Concatenating brand-new Tuple</span>
+<span class="comment">{% if lang == 'tr' %}# Yepyeni bir Tuple'ı birleştirme{% else %}# Concatenating brand-new Tuple{% endif %}</span>
 system_ports += (5000,)</pre>
 
-    <h2>4. Packing & Advanced Tuple Unpacking</h2>
+    <h2>{% if lang == 'tr' %}4. Paketleme ve İleri Düzey Tuple Açma (Unpacking){% else %}4. Packing & Advanced Tuple Unpacking{% endif %}</h2>
     <div class="important">
-        <strong>⚡ THE ASTERISK '*' UNPACKING CONTROL:</strong> When unpacking into fewer variables than items, prefix a variable with '*' to catch all excess items.
+        {% if lang == 'tr' %}<strong>⚡ YILDIZ '*' İLE AÇMA KONTROLÜ:</strong> Öğe sayısından daha az değişkene açma yaparken, fazla kalan tüm öğeleri yakalamak için bir değişkenin başına '*' koyun.{% else %}<strong>⚡ THE ASTERISK '*' UNPACKING CONTROL:</strong> When unpacking into fewer variables than items, prefix a variable with '*' to catch all excess items.{% endif %}
     </div>
     <pre>boss, scenario, *inventory = ("Monster_Boss", "Lab_Escape", "Keycard", "Flashlight", "Battery", "Medkit")</pre>
 
-    <h2>5. Looping Algorithms Through Tuples</h2>
+    <h2>{% if lang == 'tr' %}5. Tuple'lar Üzerinde Döngü Algoritmaları{% else %}5. Looping Algorithms Through Tuples{% endif %}</h2>
     <pre>for node in hardware_nodes:
     print(f"Active Element: {node}")</pre>
 
-    <h2>6. Mathematical Joining & Repetition</h2>
+    <h2>{% if lang == 'tr' %}6. Matematiksel Birleştirme ve Tekrarlama{% else %}6. Mathematical Joining & Repetition{% endif %}</h2>
     <pre>merged_tuple = alpha + numeric
 duplicated_pattern = alpha * 3</pre>
 
-    <h2>7. Exclusive Native Tuple Methods</h2>
+    <h2>{% if lang == 'tr' %}7. Tuple'lara Özgü Yerel Metotlar{% else %}7. Exclusive Native Tuple Methods{% endif %}</h2>
     <pre>test_matrix = (12, 45, 78, 12, 90, 12)
 print(test_matrix.count(12)) # Output: 3
 print(test_matrix.index(78)) # Output: 2</pre>
 
-    <h2>🚀 Why use Tuples over Lists?</h2>
-    <p>Performance, Memory Optimization, Data Integrity, and Dictionary Keys compatibility.</p>
+    <h2>{% if lang == 'tr' %}🚀 Neden Listeler Yerine Tuple'lar Kullanılmalı?{% else %}🚀 Why use Tuples over Lists?{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Performans, Bellek Optimizasyonu, Veri Bütünlüğü ve Sözlük Anahtarlarıyla uyumluluk.{% else %}Performance, Memory Optimization, Data Integrity, and Dictionary Keys compatibility.{% endif %}</p>
 </div>
 {% endblock %}

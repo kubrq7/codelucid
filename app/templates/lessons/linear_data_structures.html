@@ -63,28 +63,32 @@
             margin: 20px 0;
         }
     </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>01. Python DSA Unit - Chapter 1: Linear Data Structures</h1>
-    <p>A comprehensive master guide to Dynamic Arrays, Stacks, Queues, and Linked Lists with fully production-ready implementations.</p>
+    <h1>{% if lang == 'tr' %}01. Python Veri Yapıları ve Algoritmalar Ünitesi - Bölüm 1: Doğrusal Veri Yapıları{% else %}01. Python DSA Unit - Chapter 1: Linear Data Structures{% endif %}</h1>
+    <p>{% if lang == 'tr' %}Dinamik Diziler, Yığınlar (Stack), Kuyruklar (Queue) ve Bağlı Listeler için, üretime hazır uygulamalarla kapsamlı bir ustalık rehberi.{% else %}A comprehensive master guide to Dynamic Arrays, Stacks, Queues, and Linked Lists with fully production-ready implementations.{% endif %}</p>
 
     <pre><span class="keyword">from</span> collections <span class="keyword">import</span> deque</pre>
 
-    <h2>1. Dynamic Arrays & Search Optimization</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}1. Dinamik Diziler ve Arama Optimizasyonu{% else %}1. Dynamic Arrays & Search Optimization{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Dynamic Array:</strong> Python lists are implemented as dynamic arrays. When the list fills up, Python automatically allocates a larger contiguous memory block and copies the elements over.</li>
-        <li><strong>Linear Search:</strong> Scanning elements one by one sequentially down the line. Time Complexity is $O(n)$.</li>
+        <li>{% if lang == 'tr' %}<strong>Dinamik Dizi:</strong> Python listeleri dinamik diziler olarak uygulanmıştır. Liste dolduğunda Python otomatik olarak daha büyük bir bitişik bellek bloğu ayırır ve elemanları oraya kopyalar.{% else %}<strong>Dynamic Array:</strong> Python lists are implemented as dynamic arrays. When the list fills up, Python automatically allocates a larger contiguous memory block and copies the elements over.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Doğrusal Arama:</strong> Elemanları sırayla tek tek taramak. Zaman karmaşıklığı $O(n)$'dir.{% else %}<strong>Linear Search:</strong> Scanning elements one by one sequentially down the line. Time Complexity is $O(n)$.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"--- 1. Dynamic Arrays & Linear Search Optimization ---"</span>)
 
-<span class="comment"># Using built-in Python list methods</span>
+<span class="comment">{% if lang == 'tr' %}# Python'un yerleşik liste metotlarını kullanma{% else %}# Using built-in Python list methods{% endif %}</span>
 numbers_array = [<span class="number">9</span>, <span class="number">12</span>, <span class="number">7</span>, <span class="number">4</span>, <span class="number">11</span>]
-numbers_array.append(<span class="number">8</span>)   <span class="comment"># Amortized Time Complexity: O(1)</span>
-numbers_array.sort()      <span class="comment"># Uses Timsort Algorithm: O(n log n)</span>
+numbers_array.append(<span class="number">8</span>)   <span class="comment">{% if lang == 'tr' %}# Amorti Edilmiş Zaman Karmaşıklığı: O(1){% else %}# Amortized Time Complexity: O(1){% endif %}</span>
+numbers_array.sort()      <span class="comment">{% if lang == 'tr' %}# Timsort algoritmasını kullanır: O(n log n){% else %}# Uses Timsort Algorithm: O(n log n){% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"[Built-in Method] Sorted List: {numbers_array}"</span>)
 
-<span class="comment"># Custom Algorithm: Finding the minimum value (Time Complexity: O(n))</span>
+<span class="comment">{% if lang == 'tr' %}# Özel Algoritma: En küçük değeri bulma (Zaman Karmaşıklığı: O(n)){% else %}# Custom Algorithm: Finding the minimum value (Time Complexity: O(n)){% endif %}</span>
 <span class="keyword">def</span> <span class="text">find_minimum_value</span>(target_list):
     <span class="keyword">if</span> <span class="keyword">not</span> target_list:
         <span class="keyword">raise</span> <span class="text">ValueError</span>(<span class="string">"Error: Cannot find the minimum value of an empty list!"</span>)
@@ -98,44 +102,44 @@ numbers_array.sort()      <span class="comment"># Uses Timsort Algorithm: O(n lo
 my_array = [<span class="number">7</span>, <span class="number">12</span>, <span class="number">9</span>, <span class="number">4</span>, <span class="number">11</span>, <span class="number">8</span>]
 <span class="keyword">print</span>(<span class="string">f"[Custom Algorithm] Lowest value found: {find_minimum_value(my_array)}"</span>)</pre>
 
-    <h2>2. Stacks (LIFO Principle)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}2. Yığınlar (Stack) (LIFO Prensibi){% else %}2. Stacks (LIFO Principle){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> LIFO (Last In First Out). Insertion and deletion operations occur explicitly only at the designated 'Top' element interface.</li>
-        <li><strong>Complexity:</strong> Push, Pop, and Peek operations all natively guarantee $O(1)$ time complexity structures.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> LIFO (Last In First Out - Son Giren İlk Çıkar). Ekleme ve silme işlemleri yalnızca belirlenmiş 'Top' (Tepe) eleman arayüzünde gerçekleşir.{% else %}<strong>Concept:</strong> LIFO (Last In First Out). Insertion and deletion operations occur explicitly only at the designated 'Top' element interface.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Karmaşıklık:</strong> Push, Pop ve Peek işlemlerinin tümü doğal olarak $O(1)$ zaman karmaşıklığını garanti eder.{% else %}<strong>Complexity:</strong> Push, Pop, and Peek operations all natively guarantee $O(1)$ time complexity structures.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 2. Class-Based Stack Architecture ---"</span>)
 
 <span class="keyword">class</span> <span class="text">Stack</span>:
     <span class="keyword">def</span> <span class="text">__init__</span>(self):
-        self.storage = []  <span class="comment"># Using a standard internal list for stack storage</span>
+        self.storage = []  <span class="comment">{% if lang == 'tr' %}# Yığın depolaması için standart bir dahili liste kullanma{% else %}# Using a standard internal list for stack storage{% endif %}</span>
 
     <span class="keyword">def</span> <span class="text">push</span>(self, element):
-        <span class="comment">"""Adds a new element to the top of the stack."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Yığının tepesine yeni bir eleman ekler."""{% else %}"""Adds a new element to the top of the stack."""{% endif %}</span>
         self.storage.append(element)
 
     <span class="keyword">def</span> <span class="text">pop</span>(self):
-        <span class="comment">"""Removes and returns the top element of the stack."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Yığının tepesindeki elemanı kaldırır ve döndürür."""{% else %}"""Removes and returns the top element of the stack."""{% endif %}</span>
         <span class="keyword">if</span> self.is_empty():
             <span class="keyword">return</span> <span class="string">"Error: Stack Underflow! The stack is empty."</span>
         <span class="keyword">return</span> self.storage.pop()
 
     <span class="keyword">def</span> <span class="text">peek</span>(self):
-        <span class="comment">"""Returns the top element without removing it."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Tepedeki elemanı kaldırmadan döndürür."""{% else %}"""Returns the top element without removing it."""{% endif %}</span>
         <span class="keyword">if</span> self.is_empty():
             <span class="keyword">return</span> <span class="string">"Error: The stack is empty. No element to peek."</span>
         <span class="keyword">return</span> self.storage[-<span class="number">1</span>]
 
     <span class="keyword">def</span> <span class="text">is_empty</span>(self):
-        <span class="comment">"""Checks if the stack contains no elements."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Yığının hiç eleman içermediğini kontrol eder."""{% else %}"""Checks if the stack contains no elements."""{% endif %}</span>
         <span class="keyword">return</span> len(self.storage) == <span class="number">0</span>
 
     <span class="keyword">def</span> <span class="text">get_size</span>(self):
-        <span class="comment">"""Returns the current number of elements inside the stack."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Yığının içindeki mevcut eleman sayısını döndürür."""{% else %}"""Returns the current number of elements inside the stack."""{% endif %}</span>
         <span class="keyword">return</span> len(self.storage)
 
-<span class="comment"># Implementation Test</span>
+<span class="comment">{% if lang == 'tr' %}# Uygulama Testi{% else %}# Implementation Test{% endif %}</span>
 text_editor_history = Stack()
 text_editor_history.push(<span class="string">"State 1: Initial text typed."</span>)
 text_editor_history.push(<span class="string">"State 2: Function definition added."</span>)
@@ -146,25 +150,25 @@ text_editor_history.push(<span class="string">"State 3: Syntactical bug fixed."<
 <span class="keyword">print</span>(<span class="string">f"Undo Triggered (Pop): {text_editor_history.pop()}"</span>)
 <span class="keyword">print</span>(<span class="string">f"New Top Element After Pop: {text_editor_history.peek()}"</span>)</pre>
 
-    <h2>3. Queues (FIFO Principle)</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}3. Kuyruklar (Queue) (FIFO Prensibi){% else %}3. Queues (FIFO Principle){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> FIFO (First In First Out). Element insertion takes place at the 'Rear', whereas element deletion is performed at the 'Front'.</li>
-        <li><strong>Optimal Solution:</strong> Utilizing a raw Python list means front extraction shifts all items, resulting in a costly $O(n)$ footprint. Integrating <code>collections.deque</code> cleanly ensures perfect $O(1)$ time complexity for front removal (popleft).</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> FIFO (First In First Out - İlk Giren İlk Çıkar). Eleman ekleme 'Rear' (Arka) uçta, eleman silme ise 'Front' (Ön) uçta yapılır.{% else %}<strong>Concept:</strong> FIFO (First In First Out). Element insertion takes place at the 'Rear', whereas element deletion is performed at the 'Front'.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>En İyi Çözüm:</strong> Ham bir Python listesi kullanmak, öndeki elemanın çıkarılmasında tüm öğelerin kaymasına yol açar ve maliyetli bir $O(n)$ yük getirir. <code>collections.deque</code> kullanmak, öndeki elemanın kaldırılması (popleft) için mükemmel $O(1)$ zaman karmaşıklığını temiz biçimde sağlar.{% else %}<strong>Optimal Solution:</strong> Utilizing a raw Python list means front extraction shifts all items, resulting in a costly $O(n)$ footprint. Integrating <code>collections.deque</code> cleanly ensures perfect $O(1)$ time complexity for front removal (popleft).{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 3. Optimized Queue Architecture via collections.deque ---"</span>)
 
 <span class="keyword">class</span> <span class="text">Queue</span>:
     <span class="keyword">def</span> <span class="text">__init__</span>(self):
-        self.storage = deque()  <span class="comment"># Double-ended queue integration for O(1) performance</span>
+        self.storage = deque()  <span class="comment">{% if lang == 'tr' %}# O(1) performans için çift uçlu kuyruk (deque) entegrasyonu{% else %}# Double-ended queue integration for O(1) performance{% endif %}</span>
 
     <span class="keyword">def</span> <span class="text">enqueue</span>(self, element):
-        <span class="comment">"""Appends a new element to the rear of the queue."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Kuyruğun arkasına yeni bir eleman ekler."""{% else %}"""Appends a new element to the rear of the queue."""{% endif %}</span>
         self.storage.append(element)
 
     <span class="keyword">def</span> <span class="text">dequeue</span>(self):
-        <span class="comment">"""Removes and returns the front element of the queue in O(1) time."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Kuyruğun önündeki elemanı O(1) sürede kaldırır ve döndürür."""{% else %}"""Removes and returns the front element of the queue in O(1) time."""{% endif %}</span>
         <span class="keyword">if</span> self.is_empty():
             <span class="keyword">return</span> <span class="string">"Error: Queue Underflow! The queue is empty."</span>
         <span class="keyword">return</span> self.storage.popleft()
@@ -175,7 +179,7 @@ text_editor_history.push(<span class="string">"State 3: Syntactical bug fixed."<
     <span class="keyword">def</span> <span class="text">get_size</span>(self):
         <span class="keyword">return</span> len(self.storage)
 
-<span class="comment"># Implementation Test</span>
+<span class="comment">{% if lang == 'tr' %}# Uygulama Testi{% else %}# Implementation Test{% endif %}</span>
 network_printer = Queue()
 network_printer.enqueue(<span class="string">"Financial_Report.pdf"</span>)
 network_printer.enqueue(<span class="string">"Architecture_Diagram.png"</span>)
@@ -185,12 +189,12 @@ network_printer.enqueue(<span class="string">"Employment_Contract.docx"</span>)
 <span class="keyword">print</span>(<span class="string">f"Printing and removing from queue: {network_printer.dequeue()}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Remaining documents in queue: {network_printer.get_size()}"</span>)</pre>
 
-    <h2>4. Linked Lists & Memory Management</h2>
-    <p><strong>Academic Overview:</strong></p>
+    <h2>{% if lang == 'tr' %}4. Bağlı Listeler ve Bellek Yönetimi{% else %}4. Linked Lists & Memory Management{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<strong>Akademik Genel Bakış:</strong>{% else %}<strong>Academic Overview:</strong>{% endif %}</p>
     <ul>
-        <li><strong>Concept:</strong> A non-contiguous linear structure where elements (Nodes) are explicitly linked using memory pointers.</li>
-        <li><strong>Advantages:</strong> Dynamic storage allocation. Inserting or deleting pointer links achieves high $O(1)$ algorithmic efficiency.</li>
-        <li><strong>Disadvantages:</strong> No random access (indexing capabilities). Sequential element traversal requires an $O(n)$ lookup path.</li>
+        <li>{% if lang == 'tr' %}<strong>Kavram:</strong> Elemanların (Düğümlerin) bellek işaretçileriyle açıkça birbirine bağlandığı, bitişik olmayan doğrusal bir yapı.{% else %}<strong>Concept:</strong> A non-contiguous linear structure where elements (Nodes) are explicitly linked using memory pointers.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Avantajlar:</strong> Dinamik depolama ayırma. İşaretçi bağlantılarını eklemek veya silmek yüksek $O(1)$ algoritmik verimlilik sağlar.{% else %}<strong>Advantages:</strong> Dynamic storage allocation. Inserting or deleting pointer links achieves high $O(1)$ algorithmic efficiency.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Dezavantajlar:</strong> Rastgele erişim (indeksleme) yoktur. Elemanları sırayla gezmek $O(n)$ arama yolu gerektirir.{% else %}<strong>Disadvantages:</strong> No random access (indexing capabilities). Sequential element traversal requires an $O(n)$ lookup path.{% endif %}</li>
     </ul>
 
     <pre><span class="keyword">print</span>(<span class="string">"\n--- 4. Singly Linked List Implementation and Pointer Modification ---"</span>)
@@ -205,7 +209,7 @@ network_printer.enqueue(<span class="string">"Employment_Contract.docx"</span>)
         self.head = <span class="keyword">None</span>
 
     <span class="keyword">def</span> <span class="text">traverse_and_print</span>(self):
-        <span class="comment">"""Traverses the list sequentially and displays the node values."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Listeyi sırayla gezer ve düğüm değerlerini gösterir."""{% else %}"""Traverses the list sequentially and displays the node values."""{% endif %}</span>
         current_node = self.head
         <span class="keyword">while</span> current_node:
             <span class="keyword">print</span>(current_node.data, end=<span class="string">" -> "</span>)
@@ -213,7 +217,7 @@ network_printer.enqueue(<span class="string">"Employment_Contract.docx"</span>)
         <span class="keyword">print</span>(<span class="string">"Null"</span>)
 
     <span class="keyword">def</span> <span class="text">insert_at_position</span>(self, data, position):
-        <span class="comment">"""Inserts a new node at a specific position safely."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Belirli bir konuma yeni bir düğümü güvenli şekilde ekler."""{% else %}"""Inserts a new node at a specific position safely."""{% endif %}</span>
         new_node = LinkedListNode(data)
         
         <span class="keyword">if</span> position == <span class="number">1</span>:
@@ -232,7 +236,7 @@ network_printer.enqueue(<span class="string">"Employment_Contract.docx"</span>)
             current_node.next = new_node
 
     <span class="keyword">def</span> <span class="text">delete_node_by_value</span>(self, target_value):
-        <span class="comment">"""Disconnects a node containing the target value from the memory chain."""</span>
+        <span class="comment">{% if lang == 'tr' %}"""Hedef değeri içeren bir düğümü bellek zincirinden ayırır."""{% else %}"""Disconnects a node containing the target value from the memory chain."""{% endif %}</span>
         current_node = self.head
 
         <span class="keyword">if</span> current_node <span class="keyword">and</span> current_node.data == target_value:
@@ -245,7 +249,7 @@ network_printer.enqueue(<span class="string">"Employment_Contract.docx"</span>)
         <span class="keyword">if</span> current_node <span class="keyword">and</span> current_node.next <span class="keyword">is</span> <span class="keyword">not</span> <span class="keyword">None</span>:
             current_node.next = current_node.next.next
 
-<span class="comment"># Implementation Test</span>
+<span class="comment">{% if lang == 'tr' %}# Uygulama Testi{% else %}# Implementation Test{% endif %}</span>
 linked_list = SinglyLinkedList()
 linked_list.head = LinkedListNode(<span class="number">7</span>)
 second_node = LinkedListNode(<span class="number">11</span>)

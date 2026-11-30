@@ -60,16 +60,20 @@
     }
 </style>
 
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>14. Advanced Master Guide to Python Functions, Scope, and Decorators</h1>
+    <h1>{% if lang == 'tr' %}14. Python Fonksiyonları, Kapsam ve Dekoratörler İçin İleri Düzey Ustalık Rehberi{% else %}14. Advanced Master Guide to Python Functions, Scope, and Decorators{% endif %}</h1>
 
     <pre><span class="keyword">import</span> functools</pre>
 
-    <h2>1. Core Function Architecture & Arguments</h2>
-    <p>Functions eliminate repetition by creating reusable blocks of logic.</p>
+    <h2>{% if lang == 'tr' %}1. Temel Fonksiyon Mimarisi ve Argümanlar{% else %}1. Core Function Architecture & Arguments{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Fonksiyonlar, yeniden kullanılabilir mantık blokları oluşturarak tekrarı ortadan kaldırır.{% else %}Functions eliminate repetition by creating reusable blocks of logic.{% endif %}</p>
     <ul>
-        <li><strong>Parameter:</strong> The variable definition inside the function signature.</li>
-        <li><strong>Argument:</strong> The concrete value sent to the function during invocation.</li>
+        <li>{% if lang == 'tr' %}<strong>Parametre:</strong> Fonksiyon imzasının içindeki değişken tanımı.{% else %}<strong>Parameter:</strong> The variable definition inside the function signature.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>Argüman:</strong> Fonksiyon çağrılırken ona gönderilen somut değer.{% else %}<strong>Argument:</strong> The concrete value sent to the function during invocation.{% endif %}</li>
     </ul>
     <pre><span class="keyword">def</span> calculate_thermal_efficiency(fahrenheit: <span class="keyword">float</span>) -> <span class="keyword">float</span>:
     <span class="string">"""Converts Fahrenheit inputs to Celsius returns."""</span>
@@ -78,11 +82,11 @@
 <span class="keyword">print</span>(<span class="string">f"77°F Efficiency: {</span>calculate_thermal_efficiency(<span class="number">77</span>)<span class="string">}"</span>)
 <span class="keyword">print</span>(<span class="string">f"95°F Efficiency: {</span>calculate_thermal_efficiency(<span class="number">95</span>)<span class="string">}"</span>)</pre>
 
-    <h2>2. Strict Position / Keyword Parameter Bounds</h2>
-    <p>You can force parameters to follow positional or keyword laws using <code>/</code> and <code>*</code>.</p>
+    <h2>{% if lang == 'tr' %}2. Kesin Konumsal / Anahtar Kelime Parametre Sınırları{% else %}2. Strict Position / Keyword Parameter Bounds{% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>/</code> ve <code>*</code> kullanarak parametrelerin konumsal veya anahtar kelime kurallarına uymasını zorunlu kılabilirsiniz.{% else %}You can force parameters to follow positional or keyword laws using <code>/</code> and <code>*</code>.{% endif %}</p>
     <ul>
-        <li><strong>Before '/':</strong> Arguments MUST be strictly Positional Only.</li>
-        <li><strong>After '*':</strong> Arguments MUST be strictly Keyword Only.</li>
+        <li>{% if lang == 'tr' %}<strong>'/' Öncesi:</strong> Argümanlar KESİNLİKLE yalnızca Konumsal olmalıdır.{% else %}<strong>Before '/':</strong> Arguments MUST be strictly Positional Only.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<strong>'*' Sonrası:</strong> Argümanlar KESİNLİKLE yalnızca Anahtar Kelime olmalıdır.{% else %}<strong>After '*':</strong> Arguments MUST be strictly Keyword Only.{% endif %}</li>
     </ul>
     <pre><span class="keyword">def</span> provision_cluster_node(node_id, /, host_ip, *, sec_group, active=<span class="keyword">True</span>):
     <span class="string">"""
@@ -93,19 +97,21 @@
     """</span>
     <span class="keyword">return</span> <span class="string">f"Node {</span>node_id<span class="string">} at {</span>host_ip<span class="string">} running under group: {</span>sec_group<span class="string">}"</span>
 
-<span class="comment"># Correct Execution:</span>
+<span class="comment">{% if lang == 'tr' %}# Doğru Çalıştırma:{% else %}# Correct Execution:{% endif %}</span>
 response = provision_cluster_node(<span class="string">"srv-01"</span>, <span class="string">"192.168.1.5"</span>, sec_group=<span class="string">"prod-firewall"</span>)
 <span class="keyword">print</span>(response)
 
-<span class="comment"># ❌ ILLEGAL SYNTAX INVOCATIONS (Will trigger runtime TypeErrors):
+<span class="comment">{% if lang == 'tr' %}# ❌ GEÇERSİZ SÖZ DİZİMLİ ÇAĞRILAR (Çalışma zamanında TypeError oluşturur):
+# provision_cluster_node(node_id="srv-01", host_ip="192.168.1.5", sec_group="prod-fw")
+# provision_cluster_node("srv-01", "192.168.1.5", "prod-firewall"){% else %}# ❌ ILLEGAL SYNTAX INVOCATIONS (Will trigger runtime TypeErrors):
 # provision_cluster_node(node_id="srv-01", host_ip="192.168.1.5", sec_group="prod-fw") 
-# provision_cluster_node("srv-01", "192.168.1.5", "prod-firewall")</span></pre>
+# provision_cluster_node("srv-01", "192.168.1.5", "prod-firewall"){% endif %}</span></pre>
 
-    <h2>3. Dynamic Packing (*args & **kwargs)</h2>
-    <p>Used when the absolute amount of passing arguments cannot be forecasted beforehand.</p>
+    <h2>{% if lang == 'tr' %}3. Dinamik Paketleme (*args ve **kwargs){% else %}3. Dynamic Packing (*args & **kwargs){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Aktarılacak argüman sayısının önceden kesin olarak tahmin edilemediği durumlarda kullanılır.{% else %}Used when the absolute amount of passing arguments cannot be forecasted beforehand.{% endif %}</p>
     <ul>
-        <li><code>*args</code> packs loose positional arguments into an immutable <strong>Tuple</strong>.</li>
-        <li><code>**kwargs</code> packs loose keyword arguments into a mutable <strong>Dictionary</strong>.</li>
+        <li>{% if lang == 'tr' %}<code>*args</code>, tek tek gelen konumsal argümanları değiştirilemez bir <strong>Tuple</strong> içinde paketler.{% else %}<code>*args</code> packs loose positional arguments into an immutable <strong>Tuple</strong>.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>**kwargs</code>, tek tek gelen anahtar kelime argümanlarını değiştirilebilir bir <strong>Sözlükte (Dictionary)</strong> paketler.{% else %}<code>**kwargs</code> packs loose keyword arguments into a mutable <strong>Dictionary</strong>.{% endif %}</li>
     </ul>
     <pre><span class="keyword">def</span> dispatch_telemetry_payload(system, *metrics, **metadata):
     <span class="keyword">print</span>(<span class="string">f"\nSystem Target: {</span>system<span class="string">}"</span>)
@@ -114,7 +120,7 @@ response = provision_cluster_node(<span class="string">"srv-01"</span>, <span cl
 
 dispatch_telemetry_payload(<span class="string">"Database_Cluster"</span>, <span class="number">94.2</span>, <span class="number">108.5</span>, environment=<span class="string">"Production"</span>, region=<span class="string">"EU-West"</span>)
 
-<span class="comment"># --- Unpacking Operations via * and ** ---</span>
+<span class="comment">{% if lang == 'tr' %}# --- * ve ** ile Açma (Unpacking) İşlemleri ---{% else %}# --- Unpacking Operations via * and ** ---{% endif %}</span>
 <span class="keyword">def</span> map_coordinates(x, y, z):
     <span class="keyword">return</span> <span class="string">f"X:{</span>x<span class="string">}, Y:{</span>y<span class="string">}, Z:{</span>z<span class="string">}"</span>
 
@@ -124,11 +130,11 @@ payload_dict = {<span class="string">"x"</span>: <span class="number">55</span>,
 <span class="keyword">print</span>(map_coordinates(*vector_list)) 
 <span class="keyword">print</span>(map_coordinates(**payload_dict))</pre>
 
-    <h2>4. Scope Boundaries & LEGB Execution Rule</h2>
-    <p>Python resolves scopes using the LEGB hierarchy: <strong>Local -> Enclosing -> Global -> Built-in</strong>.</p>
+    <h2>{% if lang == 'tr' %}4. Kapsam Sınırları ve LEGB Çalışma Kuralı{% else %}4. Scope Boundaries & LEGB Execution Rule{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python kapsamları LEGB hiyerarşisiyle çözer: <strong>Local -> Enclosing -> Global -> Built-in</strong> (Yerel -> Çevreleyen -> Global -> Yerleşik).{% else %}Python resolves scopes using the LEGB hierarchy: <strong>Local -> Enclosing -> Global -> Built-in</strong>.{% endif %}</p>
     <ul>
-        <li><code>global</code>: Forces a local function variable to point directly to the module level.</li>
-        <li><code>nonlocal</code>: Forces a nested local variable to target its parent outer function scope.</li>
+        <li>{% if lang == 'tr' %}<code>global</code>: Yerel bir fonksiyon değişkenini doğrudan modül düzeyindeki değişkene yönlendirmeye zorlar.{% else %}<code>global</code>: Forces a local function variable to point directly to the module level.{% endif %}</li>
+        <li>{% if lang == 'tr' %}<code>nonlocal</code>: İç içe yerel bir değişkeni, üst (dış) fonksiyonun kapsamını hedeflemeye zorlar.{% else %}<code>nonlocal</code>: Forces a nested local variable to target its parent outer function scope.{% endif %}</li>
     </ul>
     <pre>system_token = <span class="string">"global_sys_01"</span> 
 
@@ -148,19 +154,19 @@ payload_dict = {<span class="string">"x"</span>: <span class="number">55</span>,
 initialize_auth_sequence()
 <span class="keyword">print</span>(<span class="string">f"Injected Scope Flag Check: {</span>global_flag<span class="string">}"</span>)</pre>
 
-    <h2>5. Lambda Expressions (Anonymous Inlines)</h2>
-    <p>Small, throwaway single-line expressions. Syntactically bounded to a single return line.<br>
-    Formula: <code>lambda parameters : expression</code></p>
+    <h2>{% if lang == 'tr' %}5. Lambda İfadeleri (Anonim Satır İçi Fonksiyonlar){% else %}5. Lambda Expressions (Anonymous Inlines){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Küçük, tek kullanımlık tek satırlık ifadeler. Söz dizimi olarak tek bir return satırıyla sınırlıdır.<br> Formül: <code>lambda parameters : expression</code>{% else %}Small, throwaway single-line expressions. Syntactically bounded to a single return line.<br>
+    Formula: <code>lambda parameters : expression</code>{% endif %}</p>
     <pre>compute_power = <span class="keyword">lambda</span> base, exponent: base ** exponent
 <span class="keyword">print</span>(<span class="string">f"Inline Lambda Result: {</span>compute_power(<span class="number">2</span>, <span class="number">3</span>)<span class="string">}"</span>)
 
-<span class="comment"># High performance combinations with map(), filter(), and sorted()</span>
+<span class="comment">{% if lang == 'tr' %}# map(), filter() ve sorted() ile yüksek performanslı kombinasyonlar{% else %}# High performance combinations with map(), filter(), and sorted(){% endif %}</span>
 workers = [(<span class="string">"Dev_A"</span>, <span class="number">4</span>), (<span class="string">"Dev_B"</span>, <span class="number">2</span>), (<span class="string">"Dev_C"</span>, <span class="number">5</span>)]
 sorted_workers = <span class="keyword">sorted</span>(workers, key=<span class="keyword">lambda</span> worker: worker[<span class="number">1</span>]) 
 <span class="keyword">print</span>(<span class="string">f"Sorted via Lambda: {</span>sorted_workers<span class="string">}"</span>)</pre>
 
-    <h2>6. Function Decorators</h2>
-    <p>Decorators intercept, modify, or extend function behaviors cleanly without altering the underlying function's core source text block.</p>
+    <h2>{% if lang == 'tr' %}6. Fonksiyon Dekoratörleri{% else %}6. Function Decorators{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Dekoratörler, altta yatan fonksiyonun çekirdek kaynak kod bloğunu değiştirmeden fonksiyon davranışlarını temiz bir şekilde yakalar, değiştirir veya genişletir.{% else %}Decorators intercept, modify, or extend function behaviors cleanly without altering the underlying function's core source text block.{% endif %}</p>
     <pre><span class="keyword">def</span> sanitize_logger(func):
     <span class="string">"""Advanced decorator that monitors, log traces, and uppercase outputs safely."""</span>
     <span class="keyword">@functools.wraps</span>(func) 
@@ -178,15 +184,15 @@ sorted_workers = <span class="keyword">sorted</span>(workers, key=<span class="k
 <span class="keyword">print</span>(compile_report(<span class="string">"kubra_dev"</span>))
 <span class="keyword">print</span>(<span class="string">f"Metadata Integrity Verification Check: {</span>compile_report.__name__<span class="string">}"</span>)</pre>
 
-    <h2>7. Algorithmic Recursion Mechanics</h2>
+    <h2>{% if lang == 'tr' %}7. Algoritmik Özyineleme (Recursion) Mekaniği{% else %}7. Algorithmic Recursion Mechanics{% endif %}</h2>
     <div class="important">
-        <strong>CRUCIAL REQUIREMENT:</strong> Recursion occurs when a function invokes itself directly. It MUST feature a strict <strong>Base Case</strong> to block stack overflow crashes.
+        {% if lang == 'tr' %}<strong>ÖNEMLİ GEREKLİLİK:</strong> Özyineleme, bir fonksiyonun kendisini doğrudan çağırmasıyla oluşur. Yığın taşması (stack overflow) çökmelerini engellemek için MUTLAKA kesin bir <strong>Taban Durumu (Base Case)</strong> içermelidir.{% else %}<strong>CRUCIAL REQUIREMENT:</strong> Recursion occurs when a function invokes itself directly. It MUST feature a strict <strong>Base Case</strong> to block stack overflow crashes.{% endif %}
     </div>
     <pre><span class="keyword">def</span> calculate_factorial(n: <span class="keyword">int</span>) -> <span class="keyword">int</span>:
-    <span class="comment"># 1. Base Case (Halting Anchor)</span>
+    <span class="comment">{% if lang == 'tr' %}# 1. Taban Durumu (Durdurma Çıpası){% else %}# 1. Base Case (Halting Anchor){% endif %}</span>
     <span class="keyword">if</span> n == <span class="number">0</span> <span class="keyword">or</span> n == <span class="number">1</span>:
         <span class="keyword">return</span> <span class="number">1</span>
-    <span class="comment"># 2. Recursive Case</span>
+    <span class="comment">{% if lang == 'tr' %}# 2. Özyinelemeli Durum{% else %}# 2. Recursive Case{% endif %}</span>
     <span class="keyword">return</span> n * calculate_factorial(n - <span class="number">1</span>)
 
 <span class="keyword">print</span>(<span class="string">f"Factorial of 5: {</span>calculate_factorial(<span class="number">5</span>)<span class="string">}"</span>)</pre>

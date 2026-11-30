@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 
+{% block body_class %}page-dashboard{% endblock %}
+
 {% block content %}
-<button id="menu-toggle" class="menu-toggle">
-    ☰
-</button>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="{{ t('menu_open') }}" data-label-open="{{ t('menu_open') }}" data-label-close="{{ t('menu_close') }}">☰</button>
+<div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 <style>
     /* Orijinal temaya ve yazı biçimlerine sadık kalınmıştır */
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -134,6 +135,22 @@
     margin-bottom: 0 !important;
 }
 
+/* Ana sayfa (önceden satır içi stillerdi; masaüstü görünümü aynıdır) */
+.home-hero { text-align: center; padding: 120px 20px; }
+.home-title { font-size: 56px; color: #fff; margin-bottom: 20px; }
+.home-sub { font-size: 22px; color: #8A96A8; margin-bottom: 40px; font-weight: 300; }
+.home-cta { padding: 18px 50px; background: #7C9060; border: none; color: white; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.home-footer { text-align: center; padding: 40px; color: #4A5568; font-size: 14px; border-top: 1px solid #1E232D; margin-top: 50px; }
+
+/* Kod Yazarak Öğren (önceden satır içi stillerdi) */
+.learn-grid { display: flex; gap: 20px; height: 500px; width: 100%; box-sizing: border-box; }
+.learn-grid .doc-card { min-width: 0; }
+.editor-box { display: flex; flex-grow: 1; background: #0D0F14; border: 1px solid #2D3748; border-radius: 8px; overflow: hidden; height: 100%; }
+.run-btn { margin-top: 15px; background: #7C9060; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; }
+
+.main-content { min-width: 0; }
+.doc-text, .doc-title { overflow-wrap: anywhere; }
+
 /* Gri butonların sağa doğru tam genişlik uzamasını sağlar */
 #quizzes .sub-nav-link {
     width: 100% !important;
@@ -142,31 +159,30 @@
 
 </style>
 <div class="app-shell">
-    <aside class="sidebar" style="display: flex; flex-direction: column;">
+    <aside id="sidebar" class="sidebar" style="display: flex; flex-direction: column;">
         <div class="brand">CODELUCID</div>
         <button class="nav-btn active" onclick="show('home', this)">{{ L("Home ", "Ana Sayfa ") }}</button>
         <button class="nav-btn" onclick="show('whatis', this)">{{ L("What is Python?", "Python Nedir?") }}</button>
         <button class="nav-btn" onclick="show('lessons', this)">{{ L("Lessons", "Dersler") }}</button>
-        <button class="nav-btn" onclick="show('quizzes', this)">{{ L("Quiz Lab", "Quiz Laboratuvarı") }}</button>
+        <button class="nav-btn" onclick="show('quizzes', this)">{{ L("Quiz Lab", "Soru Laboratuvarı") }}</button>
         <button class="nav-btn" onclick="show('learn', this)">{{ L("Learn with Code", "Kod Yazarak Öğren") }}</button>
         <button class="nav-btn" onclick="show('about', this)">{{ L("About Me & Contact", "Hakkımda ve İletişim") }}</button>
     </aside>
     <main class="main-content">
         
 <div id="home" class="section-container active">
-    <div style="text-align: center; padding: 120px 20px;">
-        <h1 style="font-size: 56px; color: #fff; margin-bottom: 20px;">
+    <div class="home-hero">
+        <h1 class="home-title">
             {{ L("Learn Python.", "Python Öğren.") }}<br>
             <span style="color: #7C9060;">{{ L("By Building.", "İnşa Ederek.") }}</span>
         </h1>
-        <p style="font-size: 22px; color: #8A96A8; margin-bottom: 40px; font-weight: 300;">
+        <p class="home-sub">
             {{ L("Master the fundamentals. Build the future.", "Temellerde ustalaş. Geleceği inşa et.") }}
         </p>
-        <button onclick="show('lessons', document.querySelector('[onclick*=\'lessons\']'))" 
-                style="padding: 18px 50px; background: #7C9060; border: none; color: white; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+        <button class="home-cta" onclick="show('lessons', document.querySelector('[onclick*=\'lessons\']'))">
             {{ L("Start Learning", "Öğrenmeye Başla") }}
         </button>
-        <footer style="text-align: center; padding: 40px; color: #4A5568; font-size: 14px; border-top: 1px solid #1E232D; margin-top: 50px;">
+        <footer class="home-footer">
     <p>{{ L("Created by", "Hazırlayan") }} <strong>Kübra Aktaş</strong> | {{ L("July 2026", "Temmuz 2026") }}</p>
     <p style="margin-top: 10px;">
         <a href="{{ url_for('main.privacy') }}" style="color: #7C9060; text-decoration: none; margin: 0 10px;">{{ L("Privacy Policy", "Gizlilik Politikası") }}</a> | 
@@ -355,12 +371,12 @@ print(sys.version)</code>
         <div id="learn" class="section-container">
             <h1 class="doc-title">{{ L("Learn with Code", "Kod Yazarak Öğren") }}</h1>
             
-            <div style="display: flex; gap: 20px; height: 500px; width: 100%; box-sizing: border-box;">
+            <div class="learn-grid">
                 <div class="doc-card" style="flex: 1; margin-bottom: 0; display: flex; flex-direction: column; box-sizing: border-box;">
                     <h2 style="color: #A3C78B; font-size: 18px; margin-top: 0; margin-bottom: 10px;">{{ L("✍️ Write your code", "✍️ Kodunu yaz") }}</h2>
                     <div class="doc-text" style="margin-bottom: 15px;">{{ L("You can write your Python code here:", "Python kodunu buraya yazabilirsin:") }}</div>
                     
-                    <div style="display: flex; flex-grow: 1; background: #0D0F14; border: 1px solid #2D3748; border-radius: 8px; overflow: hidden; height: 100%;">
+                    <div class="editor-box">
                         <div id="lineNumbers" style="width: 40px; background: #090B0E; color: #4A5568; padding: 15px 8px 15px 0; text-align: right; user-select: none; border-right: 1px solid #1E232D; overflow: hidden; font-family: 'Consolas', monospace; font-size: 15px; line-height: 22px; box-sizing: border-box;">1<br>2<br>3</div>
                         <textarea id="codeEditor" spellcheck="false" oninput="updateLineNumbers()" onscroll="syncScroll()" style="flex-grow: 1; background: transparent; color: #8FBF8F; padding: 15px 15px 15px 10px; border: none; resize: none; outline: none; white-space: pre; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 15px; line-height: 22px; margin: 0; box-sizing: border-box;">
 print("Hello")</textarea>
@@ -373,7 +389,7 @@ print("Hello")</textarea>
                     
                     <pre id="consoleOutput" style="background: #000; color: #7C9060; padding: 15px; border-radius: 6px; font-family: 'Consolas', monospace; flex-grow: 1; margin: 0; overflow-y: auto; white-space: pre-wrap; font-size: 15px; border: 1px solid #1A1D24;">> </pre>
                     
-                    <button onclick="executePythonSimulation()" style="margin-top: 15px; background: #7C9060; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px;">{{ L("Run Code", "Kodu Çalıştır") }}</button>
+                    <button class="run-btn" onclick="executePythonSimulation()">{{ L("Run Code", "Kodu Çalıştır") }}</button>
                 </div>
             </div>
         </div>
@@ -409,14 +425,51 @@ print("Hello")</textarea>
 <script>
     // Ana Menü Geçişleri
     function show(id, btn) {
+        const targetSection = document.getElementById(id);
+        if (!targetSection || !targetSection.classList.contains('section-container')) return;
+
         document.querySelectorAll('.section-container').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        
-        const targetSection = document.getElementById(id);
-        if(targetSection) targetSection.classList.add('active');
-        
-        btn.classList.add('active');
+
+        targetSection.classList.add('active');
+        if (!btn) btn = document.querySelector(".nav-btn[onclick*=\"'" + id + "'\"]");
+        if (btn) btn.classList.add('active');
+
+        // Aktif bölüm adreste (#lessons gibi) tutulur: dil değişince, sayfa yenilenince veya
+        // bir dersten "geri" dönünce kullanıcı aynı bölümde kalır.
+        try { history.replaceState(null, '', '#' + id); } catch (e) { /* yoksay */ }
+
+        closeSidebar();
+        const main = document.querySelector('.main-content');
+        if (main) main.scrollTop = 0;
     }
+
+    // Mobil menü
+    const menuToggle = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+
+    function setSidebar(open) {
+        sidebar.classList.toggle("active", open);
+        backdrop.classList.toggle("active", open);
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menuToggle.setAttribute("aria-label", menuToggle.getAttribute(open ? "data-label-close" : "data-label-open"));
+        menuToggle.textContent = open ? "✕" : "☰";
+    }
+    function closeSidebar() { if (sidebar && sidebar.classList.contains("active")) setSidebar(false); }
+
+    menuToggle.addEventListener("click", () => setSidebar(!sidebar.classList.contains("active")));
+    backdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSidebar(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 768) closeSidebar(); });
+
+    // Açılışta adresteki bölüme git (#lessons, #quizzes ...)
+    function showFromHash() {
+        const id = (window.location.hash || "").replace("#", "");
+        if (id) show(id, null);
+    }
+    window.addEventListener("hashchange", showFromHash);
+    showFromHash();
 
     // Quiz Cevap Kontrolü
     function checkAnswer(optionElement, isCorrect, feedbackText) {
@@ -508,15 +561,5 @@ print("Hello")</textarea>
         }
     };
 
-    const menuToggle = document.getElementById("menu-toggle");
-const sidebar = document.querySelector(".sidebar");
-
-menuToggle.addEventListener("click", () => {
-    sidebar.classList.toggle("active");
-});
-
 </script>
 {% endblock %}
-
-
-#claudedakini yapıştırmadım (3 hata verdi)

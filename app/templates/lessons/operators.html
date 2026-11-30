@@ -60,37 +60,41 @@
         }
     </style>
     
-<div class="container">
-    <h1>07. Ultimate Guide to Python Operators, Precedence, and Shortcuts</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Arithmetic Operators & The Division Duo</h2>
+<div class="container">
+    <h1>{% if lang == 'tr' %}07. Python Operatörleri, Öncelik Sırası ve Kısayollar İçin Kesin Rehber{% else %}07. Ultimate Guide to Python Operators, Precedence, and Shortcuts{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Aritmetik Operatörler ve Bölme İkilisi{% else %}1. Arithmetic Operators & The Division Duo{% endif %}</h2>
     <pre>x / y   # Standard Division (float)
 x // y  # Floor Division (round down)
 x % y   # Modulus (remainder)
 x ** y  # Exponentiation</pre>
 
-    <h2>2. Assignment Operators & Special Structures</h2>
-    <p>Shortcuts: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>//=</code>.</p>
+    <h2>{% if lang == 'tr' %}2. Atama Operatörleri ve Özel Yapılar{% else %}2. Assignment Operators & Special Structures{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Kısayollar: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>//=</code>.{% else %}Shortcuts: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>//=</code>.{% endif %}</p>
     
     <div class="important">
-        <strong>🚀 WALRUS OPERATOR (:=):</strong> Assigns a value within an expression. <code>if (count := len(numbers)) > 3:</code>
+        {% if lang == 'tr' %}<strong>🚀 WALRUS OPERATÖRÜ (:=):</strong> Bir ifade içinde değer atar. <code>if (count := len(numbers)) > 3:</code>{% else %}<strong>🚀 WALRUS OPERATOR (:=):</strong> Assigns a value within an expression. <code>if (count := len(numbers)) > 3:</code>{% endif %}
     </div>
 
-    <p><strong>⚡ TERNARY OPERATOR:</strong> <code>value_if_true if condition else value_if_false</code></p>
+    <p>{% if lang == 'tr' %}<strong>⚡ ÜÇLÜ (TERNARY) OPERATÖR:</strong> <code>value_if_true if condition else value_if_false</code>{% else %}<strong>⚡ TERNARY OPERATOR:</strong> <code>value_if_true if condition else value_if_false</code>{% endif %}</p>
 
-    <h2>3. Comparison Operators & Chaining</h2>
-    <p>Python allows natural chaining: <code>1 < val < 10</code></p>
+    <h2>{% if lang == 'tr' %}3. Karşılaştırma Operatörleri ve Zincirleme{% else %}3. Comparison Operators & Chaining{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Python doğal zincirlemeye izin verir: <code>1 < val < 10</code>{% else %}Python allows natural chaining: <code>1 < val < 10</code>{% endif %}</p>
 
-    <h2>4. Logical Operators</h2>
+    <h2>{% if lang == 'tr' %}4. Mantıksal Operatörler{% else %}4. Logical Operators{% endif %}</h2>
     <p><code>and</code>, <code>or</code>, <code>not</code>.</p>
 
-    <h2>5. Identity (is vs ==) & Membership (in)</h2>
-    <p><code>==</code> checks equality of value, <code>is</code> checks memory address identity.</p>
+    <h2>{% if lang == 'tr' %}5. Kimlik (is - ==) ve Üyelik (in){% else %}5. Identity (is vs ==) & Membership (in){% endif %}</h2>
+    <p>{% if lang == 'tr' %}<code>==</code> değerlerin eşitliğini kontrol eder, <code>is</code> ise bellek adresi kimliğini kontrol eder.{% else %}<code>==</code> checks equality of value, <code>is</code> checks memory address identity.{% endif %}</p>
 
-    <h2>6. Bitwise Operators</h2>
-    <p>Operates on binary digits: <code>&</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code><<</code>, <code>>></code>.</p>
+    <h2>{% if lang == 'tr' %}6. Bit Düzeyi (Bitwise) Operatörler{% else %}6. Bitwise Operators{% endif %}</h2>
+    <p>{% if lang == 'tr' %}İkili basamaklar üzerinde çalışır: <code>&</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code><<</code>, <code>>></code>.{% else %}Operates on binary digits: <code>&</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code><<</code>, <code>>></code>.{% endif %}</p>
 
-    <h2>7. Operator Precedence</h2>
-    <p>Order of execution: Parentheses <code>()</code> first, then Exponents <code>**</code>, followed by Multiplication/Division, and lastly Logical OR.</p>
+    <h2>{% if lang == 'tr' %}7. Operatör Önceliği{% else %}7. Operator Precedence{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Çalışma sırası: Önce Parantezler <code>()</code>, ardından Üs Alma <code>**</code>, sonra Çarpma/Bölme ve en son Mantıksal OR.{% else %}Order of execution: Parentheses <code>()</code> first, then Exponents <code>**</code>, followed by Multiplication/Division, and lastly Logical OR.{% endif %}</p>
 </div>
 {% endblock %}

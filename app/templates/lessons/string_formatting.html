@@ -60,29 +60,34 @@
     }
 </style>
 
-<div class="container">
-    <h1>20. Comprehensive Guide to Modern F-Strings and Legacy String Formatting</h1>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
 
-    <h2>1. Modern F-Strings (Python 3.6+)</h2>
-    <p>Prefixing strings with 'f' or 'F' opens direct evaluation expressions inside curly braces <code>{}</code>.</p>
+<div class="container">
+    <h1>{% if lang == 'tr' %}20. Modern F-String'ler ve Eski Tip String Biçimlendirme İçin Kapsamlı Rehber{% else %}20. Comprehensive Guide to Modern F-Strings and Legacy String Formatting{% endif %}</h1>
+
+    <h2>{% if lang == 'tr' %}1. Modern F-String'ler (Python 3.6+){% else %}1. Modern F-Strings (Python 3.6+){% endif %}</h2>
+    <p>{% if lang == 'tr' %}String'lerin başına 'f' veya 'F' koymak, süslü parantezler <code>{}</code> içinde doğrudan ifade değerlendirmeyi açar.{% else %}Prefixing strings with 'f' or 'F' opens direct evaluation expressions inside curly braces <code>{}</code>.{% endif %}</p>
 
     <pre>price = <span class="number">59</span>
 tax_rate = <span class="number">0.25</span>
 fruit = <span class="string">"apples"</span>
 
-<span class="comment"># A) Raw Variables & Mathematical Computations Directly Inside Placeholders</span>
+<span class="comment">{% if lang == 'tr' %}# A) Yer Tutucuların Doğrudan İçinde Ham Değişkenler ve Matematiksel Hesaplamalar{% else %}# A) Raw Variables & Mathematical Computations Directly Inside Placeholders{% endif %}</span>
 basic_invoice = <span class="string">f"The standard unit price is {</span>price<span class="string">} dollars."</span>
 calculated_invoice = <span class="string">f"Total with taxes applied: {</span>price + (price * tax_rate)<span class="string">} dollars."</span>
 <span class="keyword">print</span>(<span class="string">"--- F-String Calculations ---"</span>)
 <span class="keyword">print</span>(basic_invoice)
 <span class="keyword">print</span>(calculated_invoice)
 
-<span class="comment"># B) Executing Inline Conditionals (Ternary Operators)
-# Syntax: {true_value if condition else false_value}</span>
+<span class="comment">{% if lang == 'tr' %}# B) Satır İçi Koşulları (Ternary Operatörleri) Çalıştırma
+# Söz dizimi: {true_value if condition else false_value}{% else %}# B) Executing Inline Conditionals (Ternary Operators)
+# Syntax: {true_value if condition else false_value}{% endif %}</span>
 pricing_evaluation = <span class="string">f"Target product stock is {</span><span class="string">'Expensive'</span> <span class="keyword">if</span> price &gt; <span class="number">50</span> <span class="keyword">else</span> <span class="string">'Cheap'</span><span class="string">}."</span>
 <span class="keyword">print</span>(pricing_evaluation)
 
-<span class="comment"># C) Function & Method Invocations</span>
+<span class="comment">{% if lang == 'tr' %}# C) Fonksiyon ve Metot Çağrıları{% else %}# C) Function & Method Invocations{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Formatted Product Title: {</span>fruit.upper()<span class="string">}"</span>)
 
 <span class="keyword">def</span> feet_to_meters_converter(feet_value):
@@ -91,46 +96,50 @@ pricing_evaluation = <span class="string">f"Target product stock is {</span><spa
 flight_alt_log = <span class="string">f"The plane status tracking altitude: {</span>feet_to_meters_converter(<span class="number">30000</span>)<span class="string">:.2f} meters."</span>
 <span class="keyword">print</span>(flight_alt_log)</pre>
 
-    <h2>2. Formatting Specifiers & Modifiers</h2>
-    <p>Modifiers are added after a colon symbol (<code>:</code>) inside placeholders to control text rendering.</p>
+    <h2>{% if lang == 'tr' %}2. Biçim Belirteçleri ve Değiştiriciler{% else %}2. Formatting Specifiers & Modifiers{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Metnin nasıl görüntüleneceğini kontrol etmek için, yer tutucuların içinde iki nokta sembolünden (<code>:</code>) sonra değiştiriciler eklenir.{% else %}Modifiers are added after a colon symbol (<code>:</code>) inside placeholders to control text rendering.{% endif %}</p>
 
     <pre>large_currency = <span class="number">5900000.768</span>
 
-<span class="comment"># :.2f -> Renders a float fixed-point number rounded strictly to 2 decimal places</span>
+<span class="comment">{% if lang == 'tr' %}# :.2f -> Sabit noktalı bir ondalıklı sayıyı tam olarak 2 ondalık basamağa yuvarlayarak gösterir{% else %}# :.2f -> Renders a float fixed-point number rounded strictly to 2 decimal places{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Fixed decimal representation: {</span>large_currency<span class="string">:.2f}"</span>)
 
-<span class="comment"># :, -> Adds a standard comma symbol as a thousands separation marker</span>
+<span class="comment">{% if lang == 'tr' %}# :, -> Binlik ayırıcı olarak standart virgül sembolü ekler{% else %}# :, -> Adds a standard comma symbol as a thousands separation marker{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Thousands comma format: {</span>large_currency<span class="string">:,}"</span>)
 
-<span class="comment"># Combined Modifier: Commas for thousands and rounded to 2 decimal places</span>
+<span class="comment">{% if lang == 'tr' %}# Birleşik Değiştirici: Binlikler için virgül ve 2 ondalık basamağa yuvarlama{% else %}# Combined Modifier: Commas for thousands and rounded to 2 decimal places{% endif %}</span>
 <span class="keyword">print</span>(<span class="string">f"Fully sanitized ledger value: {</span>large_currency<span class="string">:,.2f}"</span>)
 
-<span class="comment"># --- Common Structural Modifiers ---
+<span class="comment">{% if lang == 'tr' %}# --- Yaygın Yapısal Değiştiriciler ---
+# :b  -> İkili (binary) biçimlendirme gösterimi
+# :x  -> Küçük harfli onaltılık (hexadecimal) gösterim dönüşümü
+# :%  -> Otomatik yüzde dönüşümü ölçeklemesi (100 ile çarpar ve % ekler){% else %}# --- Common Structural Modifiers ---
 # :b  -> Binary formatting translation representation
 # :x  -> Lowercase Hexadecimal representation conversion
-# :%  -> Automatic percentage conversion scaling (multiplies by 100 and appends %)</span>
+# :%  -> Automatic percentage conversion scaling (multiplies by 100 and appends %){% endif %}</span>
 integer_value = <span class="number">42</span>
 percentage_ratio = <span class="number">0.756</span>
 <span class="keyword">print</span>(<span class="string">f"Decimal {</span>integer_value<span class="string">} in Binary layout: {</span>integer_value<span class="string">:b}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Decimal {</span>integer_value<span class="string">} in Hex layout: {</span>integer_value<span class="string">:x}"</span>)
 <span class="keyword">print</span>(<span class="string">f"Ratio turned to percentage string: {</span>percentage_ratio<span class="string">:.1%}"</span>)</pre>
 
-    <h2>3. The Legacy .format() Syntax Protocols</h2>
-    <p>Used primarily prior to Python 3.6, the <code>.format()</code> engine uses distinct positional modes.</p>
+    <h2>{% if lang == 'tr' %}3. Eski Tip .format() Söz Dizimi Protokolleri{% else %}3. The Legacy .format() Syntax Protocols{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Çoğunlukla Python 3.6'dan önce kullanılan <code>.format()</code> motoru, birbirinden farklı konumsal modlar kullanır.{% else %}Used primarily prior to Python 3.6, the <code>.format()</code> engine uses distinct positional modes.{% endif %}</p>
 
     <pre>quantity, item_id, cost = <span class="number">3</span>, <span class="number">567</span>, <span class="number">49.95</span>
 
-<span class="comment"># A) Blank Positional Mapping (Passed sequentially left to right)</span>
+<span class="comment">{% if lang == 'tr' %}# A) Boş Konumsal Eşleme (Soldan sağa sırayla aktarılır){% else %}# A) Blank Positional Mapping (Passed sequentially left to right){% endif %}</span>
 order_template_alpha = <span class="string">"Order Intent: Buy {} units of item #{} for {} dollars."</span>
 <span class="keyword">print</span>(order_template_alpha.format(quantity, item_id, cost))
 
-<span class="comment"># B) Explicit Index Mapping (Allows out-of-order calls and duplicate re-use)
-# Index 0 -> age | Index 1 -> name</span>
+<span class="comment">{% if lang == 'tr' %}# B) Açık İndeks Eşleme (Sırasız çağrılara ve tekrar kullanıma izin verir)
+# İndeks 0 -> age | İndeks 1 -> name{% else %}# B) Explicit Index Mapping (Allows out-of-order calls and duplicate re-use)
+# Index 0 -> age | Index 1 -> name{% endif %}</span>
 age, name = <span class="number">36</span>, <span class="string">"John"</span>
 reused_index_string = <span class="string">"Identity Record: His name is {1}. {1} is {0} years old."</span>
 <span class="keyword">print</span>(reused_index_string.format(age, name))
 
-<span class="comment"># C) Named Keyword Parameter Mapping (Highly descriptive key-value tracking)</span>
+<span class="comment">{% if lang == 'tr' %}# C) İsimli Anahtar Kelime Parametre Eşleme (Yüksek derecede açıklayıcı anahtar-değer takibi){% else %}# C) Named Keyword Parameter Mapping (Highly descriptive key-value tracking){% endif %}</span>
 custom_car_profile = <span class="string">"Inventory Match: Brand is {brand_name}, Model variant: {model_code}."</span>
 <span class="keyword">print</span>(custom_car_profile.format(brand_name=<span class="string">"Ford"</span>, model_code=<span class="string">"Mustang"</span>))</pre>
 </div>

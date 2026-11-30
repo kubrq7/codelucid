@@ -53,50 +53,54 @@
         margin: 20px 0;
     }
 </style>
+<div class="page-nav">
+    <a href="{{ url_for('main.dashboard') }}#lessons" class="back-button">{{ t('back_to_lessons') }}</a>
+</div>
+
 <div class="container">
-    <h1>11. Master Guide to Python Dictionaries (Key-Value, Views, and Nesting)</h1>
+    <h1>{% if lang == 'tr' %}11. Python Sözlükleri (Dictionary) Ustalık Rehberi (Anahtar-Değer, Görünümler ve İç İçe Yapılar){% else %}11. Master Guide to Python Dictionaries (Key-Value, Views, and Nesting){% endif %}</h1>
     
 
-    <h2>1. Core Architecture & The Order Evolution</h2>
-    <p>Dictionaries are ordered, mutable, and prevent duplicate keys.</p>
+    <h2>{% if lang == 'tr' %}1. Temel Mimari ve Sıralamanın Evrimi{% else %}1. Core Architecture & The Order Evolution{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Sözlükler sıralıdır, değiştirilebilirdir ve yinelenen anahtarlara izin vermez.{% else %}Dictionaries are ordered, mutable, and prevent duplicate keys.{% endif %}</p>
     <pre>app_status = {
     "host_ip": "10.0.4.15",
     "ssl_enabled": True,
     "max_connections": 5000
 }
-<span class="comment"># Duplicate Key Override: Second definition overwrites the first!</span></pre>
+<span class="comment">{% if lang == 'tr' %}# Yinelenen Anahtarın Üzerine Yazma: İkinci tanım birincinin üzerine yazar!{% else %}# Duplicate Key Override: Second definition overwrites the first!{% endif %}</span></pre>
 
-    <h2>2. Reading Elements & Dynamic Dict Views</h2>
-    <p>Use <code>.get()</code> for safe lookups that return <code>None</code> instead of crashing.</p>
+    <h2>{% if lang == 'tr' %}2. Öğeleri Okuma ve Dinamik Sözlük Görünümleri{% else %}2. Reading Elements & Dynamic Dict Views{% endif %}</h2>
+    <p>{% if lang == 'tr' %}Hata vererek çökmek yerine <code>None</code> döndüren güvenli aramalar için <code>.get()</code> kullanın.{% else %}Use <code>.get()</code> for safe lookups that return <code>None</code> instead of crashing.{% endif %}</p>
     <pre>captured_keys = server_metrics.keys()
 captured_vals = server_metrics.values()
 captured_pairs = server_metrics.items()</pre>
 
-    <h2>3. Mutating & Updating Data Vals</h2>
+    <h2>{% if lang == 'tr' %}3. Verileri Değiştirme ve Güncelleme{% else %}3. Mutating & Updating Data Vals{% endif %}</h2>
     <pre>db_cluster = {"cluster_name": "alpha_db", "shards": 4}
 db_cluster["shards"] = 8 
 db_cluster.update({"shards": 16, "location": "izmir"})</pre>
 
-    <h2>4. Removing Dictionary Elements Safely</h2>
-    <pre>api_payload.pop("latency")    <span class="comment"># Extract and drop</span>
-api_payload.popitem()         <span class="comment"># Drop last inserted</span>
-del api_payload["payload"]    <span class="comment"># Direct deletion</span></pre>
+    <h2>{% if lang == 'tr' %}4. Sözlük Öğelerini Güvenle Silme{% else %}4. Removing Dictionary Elements Safely{% endif %}</h2>
+    <pre>api_payload.pop("latency")    <span class="comment">{% if lang == 'tr' %}# Çıkar ve at{% else %}# Extract and drop{% endif %}</span>
+api_payload.popitem()         <span class="comment">{% if lang == 'tr' %}# Son eklenen öğeyi at{% else %}# Drop last inserted{% endif %}</span>
+del api_payload["payload"]    <span class="comment">{% if lang == 'tr' %}# Doğrudan silme{% else %}# Direct deletion{% endif %}</span></pre>
 
-    <h2>5. Iteration Loops Over Key-Values</h2>
-    <p>The most efficient approach is using <code>.items()</code> for tuple unpacking.</p>
+    <h2>{% if lang == 'tr' %}5. Anahtar-Değerler Üzerinde Döngüyle Gezinme{% else %}5. Iteration Loops Over Key-Values{% endif %}</h2>
+    <p>{% if lang == 'tr' %}En verimli yaklaşım, tuple açma (unpacking) için <code>.items()</code> kullanmaktır.{% else %}The most efficient approach is using <code>.items()</code> for tuple unpacking.{% endif %}</p>
     <pre>for user_id, secure_token in identity_tokens.items():
     print(f"User Identification: {user_id} maps to Key: {secure_token}")</pre>
 
-    <h2>6. Memory Refresh Copies</h2>
+    <h2>{% if lang == 'tr' %}6. Bellekte Yeniden Kopyalama{% else %}6. Memory Refresh Copies{% endif %}</h2>
     <div class="important">
-        <strong>⚠️ POINTER TRAP:</strong> <code>copy_config = source_config</code> creates a reference link. Use <code>source_config.copy()</code> for an isolated copy.
+        {% if lang == 'tr' %}<strong>⚠️ İŞARETÇİ TUZAĞI:</strong> <code>copy_config = source_config</code> bir referans bağlantısı oluşturur. Bağımsız bir kopya için <code>source_config.copy()</code> kullanın.{% else %}<strong>⚠️ POINTER TRAP:</strong> <code>copy_config = source_config</code> creates a reference link. Use <code>source_config.copy()</code> for an isolated copy.{% endif %}
     </div>
 
-    <h2>7. High-Level Nested Dictionaries</h2>
-    <p>Access nested values sequentially: <code>network_infrastructure["backup_node"]["device_name"]</code></p>
+    <h2>{% if lang == 'tr' %}7. Üst Düzey İç İçe Sözlükler{% else %}7. High-Level Nested Dictionaries{% endif %}</h2>
+    <p>{% if lang == 'tr' %}İç içe değerlere sırayla erişin: <code>network_infrastructure["backup_node"]["device_name"]</code>{% else %}Access nested values sequentially: <code>network_infrastructure["backup_node"]["device_name"]</code>{% endif %}</p>
 
-    <h2>🚀 Bonus: The Powerful .setdefault()</h2>
-    <p>Looks up a key. If it doesn't exist, it inserts it with a default value automatically!</p>
+    <h2>{% if lang == 'tr' %}🚀 Bonus: Güçlü .setdefault() Metodu{% else %}🚀 Bonus: The Powerful .setdefault(){% endif %}</h2>
+    <p>{% if lang == 'tr' %}Bir anahtarı arar. Anahtar yoksa, onu varsayılan bir değerle otomatik olarak ekler!{% else %}Looks up a key. If it doesn't exist, it inserts it with a default value automatically!{% endif %}</p>
     <pre>cache_status.setdefault("misses", 0)</pre>
 </div>
 {% endblock %}
